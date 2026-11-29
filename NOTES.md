@@ -4741,3 +4741,6 @@ Remove the 3.3V power option.  It's not going to be that useful.
 Reworked the PA output filter layout a bit.  Get rid of the zero-ohm
 resistor on the PA output, it didn't really do anything.  This let
 things be spaced out a little better on the rest of the filter.
+
+Switch the oscillator back to a TG2520SMN 16.0000M-MCGNNM3 and add a
+circuit to convert from clipped sine wave to CMOS.

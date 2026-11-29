@@ -501,7 +501,7 @@ what parts are installed.
 
 A diplexer is available that allows a dual band antenna to be used
 instead of two single band antennas.  The loss is small (about .1dB)
-and it works with dual-board fault tolerance and as a single board.
+and it works with dual-board fault tolerance and on a single board.
 
 To use it:
 * Populate R138, C172, C112, L35, C129, L49, L44, R124, l45, R123, and
