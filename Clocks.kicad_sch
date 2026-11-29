@@ -1948,9 +1948,9 @@
 		)
 		(uuid "b1c36ff1-3be1-4535-8dd0-ddd0af091156")
 	)
-	(text "Some oscillators use the VC input as an enable,\nsome use it as a voltage control, and some don't\nuse it and require it to float.  The current\nrequires it to float, but leave R25 here in\ncase the oscillator needs to change."
+	(text "Some oscillators use the VC input as an enable,\nsome use it as a voltage control, and some don't\nuse it and require it to float or be grounded.\nThe current requires it to be grounded, but leave\nR25 here in case the oscillator needs to change."
 		(exclude_from_sim no)
-		(at 53.594 86.614 0)
+		(at 53.594 83.058 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2046,6 +2046,12 @@
 		(uuid "a2cb35d8-a1f6-48ab-a1c7-8e4d60a3e678")
 	)
 	(junction
+		(at 91.44 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a891114b-f7e7-4c91-972b-45ed637548f4")
+	)
+	(junction
 		(at 213.36 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2086,6 +2092,16 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f8f02ea0-726b-48ce-a471-782bf211ac55")
+	)
+	(wire
+		(pts
+			(xy 91.44 106.68) (xy 91.44 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "049aac43-f2c2-4b81-b55d-33f41ac2aad4")
 	)
 	(wire
 		(pts
@@ -2146,6 +2162,16 @@
 			(type default)
 		)
 		(uuid "10331bd0-e384-4525-9486-0973fec86216")
+	)
+	(wire
+		(pts
+			(xy 91.44 128.27) (xy 91.44 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "125ee962-4480-4181-b4b9-6663c1ca3a2f")
 	)
 	(wire
 		(pts
@@ -4479,7 +4505,7 @@
 				)
 			)
 		)
-		(property "Value" "TG2520SMN 16.0000M-MCGNNM3"
+		(property "Value" "UCE4031035LK005000-16.0M"
 			(at 91.186 114.808 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4489,7 +4515,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_2.5x2.0mm"
+		(property "Footprint" "Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_3.2x2.5mm"
 			(at 107.95 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -5705,6 +5731,163 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/a735fef7-c3fa-4339-b3a6-fbce810c3c4b"
 					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 91.44 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e1b3febd-530e-4bf5-b4b3-41ce785e714e")
+		(property "Reference" "R94"
+			(at 93.218 120.7516 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0Ω"
+			(at 93.218 123.063 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 89.662 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 91.44 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7dfbf495-514a-44e7-8432-a12273deb14d")
+		)
+		(pin "2"
+			(uuid "ca70d9f9-f0f3-4b41-a419-66b240d135f9")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/a735fef7-c3fa-4339-b3a6-fbce810c3c4b"
+					(reference "R94")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 91.44 128.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f5558dfd-e3d5-4376-8a0c-64e85ac53cae")
+		(property "Reference" "#PWR0405"
+			(at 91.44 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 91.44 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 91.44 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3caa83f3-078d-4bdb-b063-77ec738abf60")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/a735fef7-c3fa-4339-b3a6-fbce810c3c4b"
+					(reference "#PWR0405")
 					(unit 1)
 				)
 			)

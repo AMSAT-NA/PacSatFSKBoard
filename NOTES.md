@@ -12,18 +12,6 @@ some point.
 
 # TODO
 
-For a more accurate clock than 2.5ppm, for quartz oscillators only
-clipped sine wave output is available, at least at the moment.  To use
-one, you would need a driver like the Microchip PL130-07.  The other
-possible option is to use a 3.2x2.5mm part.  SiTime is coming out with
-parts that are extremely accurate (down to 0.1ppm).  They are 8-pin
-parts, but they might be designed to work in a standard 4-pin
-footprint of that size, since their larger parts did that.  Or perhaps
-combine the advice of
-https://e2e.ti.com/support/logic-group/logic/f/logic-forum/1213554/sn74aup1g14-sine-wave-or-clipped-to-square-wave-for-fpga-clock
-and
-https://www.crystek.com/documents/appnotes/ClippedSinewaveToCMOSConversionCircuit.pdf
-
 Adding a conformal coating will change values, primarily the
 capacitance of things; this needs to be thought through.
 
@@ -1372,6 +1360,19 @@ debug mode during operation.  If pulled down it will not go into debug
 mode ever.  It has a weak pull down inside.  Perhaps remove it after
 final programming for flight. - Add a weak pull down and a stronger
 pull up and remove the stronger pull up after final programming.
+
+For a more accurate clock than 2.5ppm, for quartz oscillators only
+clipped sine wave output is available, at least at the moment.  To use
+one, you would need a driver like the Microchip PL130-07.  The other
+possible option is to use a 3.2x2.5mm part.  SiTime is coming out with
+parts that are extremely accurate (down to 0.1ppm).  They are 8-pin
+parts, but they might be designed to work in a standard 4-pin
+footprint of that size, since their larger parts did that.  Or perhaps
+combine the advice of
+https://e2e.ti.com/support/logic-group/logic/f/logic-forum/1213554/sn74aup1g14-sine-wave-or-clipped-to-square-wave-for-fpga-clock
+and
+https://www.crystek.com/documents/appnotes/ClippedSinewaveToCMOSConversionCircuit.pdf
+- This is implemented using a combination of the schematics.
 
 # Not going to do
 
@@ -4744,3 +4745,7 @@ things be spaced out a little better on the rest of the filter.
 
 Switch the oscillator back to a TG2520SMN 16.0000M-MCGNNM3 and add a
 circuit to convert from clipped sine wave to CMOS.
+
+Well, the TG2520SMN 16.0000M-MCGNNM3 wasn't easily available, switch
+to a 3.2x2.5mm part UCE4031035LK005000-16.0M which is readily
+available at multiple places.
