@@ -4032,10 +4032,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "707d6fa7-e5f7-4b64-9574-784aadb4e9ed")
 		(property "Reference" "R25"
 			(at 93.218 99.1616 0)
@@ -4530,7 +4530,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "500kΩ"
+		(property "Value" "510kΩ"
 			(at 167.386 117.602 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5141,7 +5141,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "500kΩ"
+		(property "Value" "510kΩ"
 			(at 150.876 117.602 90)
 			(show_name no)
 			(do_not_autoplace no)
