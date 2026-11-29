@@ -497,6 +497,13 @@ Some GPIO/ADC lines and an I2C bus also go the PC104 from the ACP.
 The board has a large number of options for configuration depending on
 what parts are installed.
 
+## Oscillator
+
+The oscillator in place is a 3.2x2.5mm standard footprint.  The one in
+the schematic is 0.5ppm, but more accurate ones may be available.  It
+has a clipped sine wave to CMOS circuit, but that circuit can also
+take a normal CMOS input.  So substitutions can be easily made.
+
 ## Diplexer
 
 A diplexer is available that allows a dual band antenna to be used
