@@ -614,6 +614,9 @@ supervisor are run to ADC1IN[0] and ADC1IN[19] respectively.
 The voltage reference for the TMS570 ADC is now at 3.0V.  This will
 require some software changes for things using the ADC.
 
+The FEED\_WATCHDOG and ABF0\_N lines are switched.  ABF0\_N needs a
+pull up by default.
+
 # IO Connections on the PacSat AFSK processor
 
 These are the pins on the TMS570 processor, where they go, what they
@@ -688,7 +691,7 @@ used as a GPIO.
 |57		|VCC					|						|  | |
 |58		|AD1IN[16] / AD2IN[0]	|\*						|  |Thermsistor near the processor |
 |59		|AD1IN[17] / AD2IN[01]	|						|  |Board Number |
-|60		|AD1IN[0]				|SSPA\_VCC\_ILM			|  |Power reading from the PA current limiter |
+|60		|AD1IN[00]				|SSPA\_VCC\_ILM			|  |Power reading from the PA current limiter |
 |61		|AD1IN[07]				|PWR\_FLAG\_AX5043		|  |Power flag from the AX5043 current limiter |
 |62		|AD1IN[18] / AD2IN[02]	|						|  |External Control |
 |63		|AD1IN[19] / AD2IN[03]	|ANT\_POW\_FLT\_N		|  |Fault line from the antenna power supervisor |

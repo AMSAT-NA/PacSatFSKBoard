@@ -4743,9 +4743,18 @@ Reworked the PA output filter layout a bit.  Get rid of the zero-ohm
 resistor on the PA output, it didn't really do anything.  This let
 things be spaced out a little better on the rest of the filter.
 
+## 2026-11-28
+
 Switch the oscillator back to a TG2520SMN 16.0000M-MCGNNM3 and add a
 circuit to convert from clipped sine wave to CMOS.
 
 Well, the TG2520SMN 16.0000M-MCGNNM3 wasn't easily available, switch
 to a 3.2x2.5mm part UCE4031035LK005000-16.0M which is readily
 available at multiple places.
+
+## 2026-11-29
+
+Switch the FEED\_WATCHDOG and ABF0\_N lines.  ABF0\_N needs to be
+pulled up at reset because it's a line possibly shared with other
+devices and a pull down would be wrong.  Pull direction doesn't matter
+for FEED\_WATCHDOG.
