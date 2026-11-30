@@ -500,9 +500,10 @@ what parts are installed.
 ## Oscillator
 
 The oscillator in place is a 3.2x2.5mm standard footprint.  The one in
-the schematic is 0.5ppm, but more accurate ones may be available.  It
-has a clipped sine wave to CMOS circuit, but that circuit can also
-take a normal CMOS input.  So substitutions can be easily made.
+the schematic is 0.5ppm, but more accurate ones may become available
+from SiTime in the near future.  It has a clipped sine wave to CMOS
+circuit, but that circuit can also take a normal CMOS input.  So
+substitutions can be easily made.
 
 ## Diplexer
 

@@ -617,6 +617,12 @@ require some software changes for things using the ADC.
 The FEED\_WATCHDOG and ABF0\_N lines are switched.  ABF0\_N needs a
 pull up by default.
 
+Switch AX5043\_SEL\_TX\_N, AX5043\_SEL1\_N, and AX5043\_SEL4\_N with
+AX5043\_EN\_RX1, AX5043\_EN\_RX2 and AX5043\_EN\_RX3.  It's important
+for the selects to be pull down at reset to avoid power flowing back
+into the AX5043s.  It's not important with the enable lines, as the
+power is off to those devices, anyway, at startup.
+
 # IO Connections on the PacSat AFSK processor
 
 These are the pins on the TMS570 processor, where they go, what they
@@ -663,10 +669,10 @@ used as a GPIO.
 |30		|N2HET1[02]				|						|OD|Green LED |
 |31		|N2HET1[05]				|LNA\_ENABLE			|OD|Used to enable the LNA |
 |32		|MIBSPI5NCS[0]			|CAN\_A\_EN\_N			|OU|CAN bus A transceiver enable |
-|33		|N2HET1[07]				|AX5043\_EN\_RX3		|OD|Power enable for AX5043 RX 3 |
+|33		|N2HET1[07]				|AX5043\_SEL\_TX\_N		|OD|SPI chip select for AX5043 TX |
 |34		|TEST					|					    |  | |
-|35		|N2HET1[09]				|AX5043\_EN\_RX2		|OD|Power enable for AX5043 RX 2 |
-|36		|N2HET1[04]				|AX5043\_EN\_RX1		|OD|Power enable for AX5043 RX 1 |
+|35		|N2HET1[09]				|AX5043\_SEL4\_N		|OD|SPI chip select for AX5043 RX4 |
+|36		|N2HET1[04]				|AX5043\_SEL1\_N		|OD|SPI chip select for AX5043 RX1 |
 ||||||
 |37		|MIBSPI3NCS[1]			|MRAM\_NCS3				|OU| |
 |38		|N2HET1[06]				|UART\_RX1				|ID|PC104 pin 92 |
@@ -722,14 +728,14 @@ used as a GPIO.
 |87		|VCC					|						|  | |
 |88		|VSS					|						|  | |
 |89		|CAN1TX					|AX5043\_EN\_TX			|OU|Power enable for AX5043 TX |
-|90		|CAN1RX					|AX5043\_SEL1\_N		|OU|SPI chip select for AX5043 RX1 |
+|90		|CAN1RX					|AX5043\_EN\_RX1		|OU|Power enable for AX5043 RX 1 |
 |91		|N2HET1[24]				|AX5043\_SEL2\_N		|OD|SPI chip select for AX5043 RX2 |
 |92		|N2HET1[26]				|AX5043\_SEL3\_N		|OD|SPI chip select for AX5043 RX3 |
 |93		|MIBSPI1SIMO			|AX5043\_MOSI			|IU|SPI MOSI for all AX5043s |
 |94		|MIBSPI1SOMI			|AX5043\_SIMO			|OU|SPI SIMO for all AX5043s |
 |95		|MIBSPI1CLK				|AX5043\_CLK			|OU|SPI clock for all AX5043s |
-|96		|MIBSPI1NENA			|AX5043\_SEL4\_N		|OU|SPI chip select for AX5043 RX4 |
-|97		|MIBSPI5NENA			|AX5043\_SEL\_TX\_N		|OU|SPI chip select for AX5043 TX |
+|96		|MIBSPI1NENA			|AX5043\_EN\_RX2		|OU|Power enable for AX5043 RX 2 |
+|97		|MIBSPI5NENA			|AX5043\_EN\_RX3		|OU|Power enable for AX5043 RX 3 |
 |98		|MIBSPI5SOMI[0]			|ANT\_SPI\_SOMI			| U|SPI for the antenna controller |
 |99		|MIBSPI5SIMO[0]			|ANT\_SPI\_SIMO			| U|SPI for the antenna controller) |
 |100	|MIBSPI5CLK				|ANT\_SPI\_CLK			| U|SPI for the antenna controller) |

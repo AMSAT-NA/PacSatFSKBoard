@@ -4783,3 +4783,16 @@ PA output was measured through a 40dB attenuator to a spectrum
 analyzer in channel measurement mode.  Receive sensitivity was
 measured using the AX5043s RSSI measurement.  Not good for absolute
 measurements, but good for relative measurements.
+
+As part of the measurement, I used FSK at 1200 bps.  I measured
+32.5dBm out of the PA.  So all the struggles to get power out of the
+PA may have been due to the AFSK modulation and the measurement error
+it causes.
+
+## 2026-11-30
+
+Switch AX5043\_SEL\_TX\_N, AX5043\_SEL1\_N, and AX5043\_SEL4\_N with
+AX5043\_EN\_RX1, AX5043\_EN\_RX2 and AX5043\_EN\_RX3.  It's important
+for the selects to be pull down at reset to avoid power flowing back
+into the AX5043s.  It's not important with the enable lines, as the
+power is off to those devices, anyway, at startup.
