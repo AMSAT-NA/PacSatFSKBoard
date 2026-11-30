@@ -1160,11 +1160,6 @@ that is an inexpensive programming interface that can do JTAG.
 
 See the Design document for details.
 
-# Board Configuration
-
-The PacSat board has a large number of configurations that can be
-done.  See "Board Configuration" in the design document
-
 # CAN Bus Messages
 
 TBD

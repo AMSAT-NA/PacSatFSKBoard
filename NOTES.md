@@ -4710,7 +4710,7 @@ de-sense one another.
 
 Looked for instability in the LNA area, since it's a high gain
 wideband amplifier between two reflective filters.  I found some noise
-between 1.5 and 2.4GHz, but that turned out to be coming from the USB
+between 1.5 and 2.5GHz, but that turned out to be coming from the USB
 connection, probably host noise.  I couldn't find anything.  I added
 an option to add a high-frequency shunt later at the LNA output.  It's
 DNP for now, but if there's instability it's easy to fix later.
@@ -4755,6 +4755,10 @@ Well, the TG2520SMN 16.0000M-MCGNNM3 wasn't easily available, switch
 to a 3.2x2.5mm part UCE4031035LK005000-16.0M which is readily
 available at multiple places.
 
+Looked at the 1.5GHz to 2.5GHz noise when powered by a lab supply.  It
+was still there with USB turned off, so it's not USB.  Maybe the buck
+regulators are doing that, but it's pretty high frequency for that.
+
 ## 2026-11-29
 
 Switch the FEED\_WATCHDOG and ABF0\_N lines.  ABF0\_N needs to be
@@ -4766,7 +4770,7 @@ Tested the board under heat.  Heated the board up to 80C using a heat
 gun measured with an infrared thermometer and the on-board
 thermsistors.  The PA output was down 1dB from the measurement at 26C.
 I could see no appreciable different in RF sensitivity from 26C up to
-80C.
+80C.  Power usage went up by a few milliamps.
 
 Tested the board under cold.  Cooled the board by sandwiching it
 between to no sweat gel ice packs.  Got down to about 0C in the RF

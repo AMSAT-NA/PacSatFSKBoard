@@ -1155,12 +1155,6 @@ configuration.  These are:
   - BOARD\_NUM - Remove resistor R91 for board 1 or simplex, populate
     for board 2.
 
-  - EXTERN\_CONTROL - Remove resistor R94 if the board pair manage
-    their own activity and power state.  Populate if another entity
-    controls power and the active lines on a board pair.  This should
-    generally not be populated on a simplex board, it will always be
-    active and some other entity controls its power signal.
-	
   - RF\_SWITCH\_EN - Removing the resistor R105 to +3.3VAL will
     disable all the RF switches into high impedance mode.  Then the
     zero ohm resistors to bypass the switches, R107 and R96 must be
@@ -1224,12 +1218,6 @@ The lines from the other board become OTHER\_PRESENCE\_N,
 OTHER\_FAULT, OTHER\_ACTIVE, and OTHER\_HW\_POWER\_OFF on a
 board.  The lines for this board become PRESENCE\_N, FAULT,
 ACTIVE, and HW\_POWER\_OFF\_N.
-
-The active board may also be externally controlled.  If the
-EXTERN\_CONTROL line is pulled high, the board will assume that some
-other external entity will choose which board is active.  In this
-case, the ACTIVE\_N line becomes an input and the processor monitors
-that line to know if it should be active or not.
 
 The ACTIVE1\_N line also controls several RF switches on board 1.
 There is a second set of SMA connectors that connect from board 1 to
