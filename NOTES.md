@@ -4796,3 +4796,8 @@ AX5043\_EN\_RX1, AX5043\_EN\_RX2 and AX5043\_EN\_RX3.  It's important
 for the selects to be pull down at reset to avoid power flowing back
 into the AX5043s.  It's not important with the enable lines, as the
 power is off to those devices, anyway, at startup.
+
+Switch AX5043\_EN\_TX and UMBILICAL\_ATTACHED\_N.  It is important
+that UMBILICAL\_ATTACHED\_N be a pull up at reset to avoid causing
+issued on the shared umbilical line.  The AX5043\_EN\_TX doesn't
+matter, as all AX5043 power is off at startup.

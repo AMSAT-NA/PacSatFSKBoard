@@ -623,6 +623,11 @@ for the selects to be pull down at reset to avoid power flowing back
 into the AX5043s.  It's not important with the enable lines, as the
 power is off to those devices, anyway, at startup.
 
+Switch AX5043\_EN\_TX and UMBILICAL\_ATTACHED\_N.  It is important
+that UMBILICAL\_ATTACHED\_N be a pull up at reset to avoid causing
+issued on the shared umbilical line.  The AX5043\_EN\_TX doesn't
+matter, as all AX5043 power is off at startup.
+
 # IO Connections on the PacSat AFSK processor
 
 These are the pins on the TMS570 processor, where they go, what they
@@ -642,7 +647,7 @@ used as a GPIO.
 |3		|MIBSPI3NCS[3]			|I2C\_SCL				|OU|RTC control (MAX31331TETB+) |
 |4		|MIBSPI3NCS[2]			|I2C\_SDA				|BU|RTC control (MAX31331TETB+) |
 |5		|GIOA[1]				|AX5043\_IRQ\_RX1		|ID|Interrupt from AX5043 RX1 |
-|6		|N2HET1[11]				|UMBILICAL\_ATTACHED\_N	|ID|An umbilical is attached somewhere.|
+|6		|N2HET1[11]				|AX5043\_EN\_TX			|OD|Power enable for AX5043 TX |
 |7		|FLTP1					|						|  | |
 |8		|FLTP2					|						|  | |
 |9		|GIOA[2]				|ANT\_IRQ\_N			|ID|Interrupt from the antenna control chip |
@@ -727,7 +732,7 @@ used as a GPIO.
 |86		|AD1EVT					|OTHER\_PRESENCE\_N		|ID|Presence line from other board |
 |87		|VCC					|						|  | |
 |88		|VSS					|						|  | |
-|89		|CAN1TX					|AX5043\_EN\_TX			|OU|Power enable for AX5043 TX |
+|89		|CAN1TX					|UMBILICAL\_ATTACHED\_N	|IU|An umbilical is attached somewhere.|
 |90		|CAN1RX					|AX5043\_EN\_RX1		|OU|Power enable for AX5043 RX 1 |
 |91		|N2HET1[24]				|AX5043\_SEL2\_N		|OD|SPI chip select for AX5043 RX2 |
 |92		|N2HET1[26]				|AX5043\_SEL3\_N		|OD|SPI chip select for AX5043 RX3 |
