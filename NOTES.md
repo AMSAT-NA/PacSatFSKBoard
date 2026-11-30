@@ -19,8 +19,6 @@ Think about the default configuration of board 1 and board 2 and the RF
 switches.  It's currently a little inconsistent, P26 and P24 are DNP
 but the rest of the board is configured for board 1.
 
-Need to apply whatever ABF/RBF design the other teams come up with.
-
 Look at doing a full magnesium shield for the board.  This would
 require rework to give the shield a full ground on the edges.  If a
 fully shielded board is done, the connector for the ADCs is going to
@@ -1373,6 +1371,11 @@ https://e2e.ti.com/support/logic-group/logic/f/logic-forum/1213554/sn74aup1g14-s
 and
 https://www.crystek.com/documents/appnotes/ClippedSinewaveToCMOSConversionCircuit.pdf
 - This is implemented using a combination of the schematics.
+
+Need to apply whatever ABF/RBF design the other teams come up with. -
+The ABF line on the system being used will become an umbilical
+attached line, negative logic.  What's there should work without
+issue.
 
 # Not going to do
 
@@ -4758,3 +4761,21 @@ Switch the FEED\_WATCHDOG and ABF0\_N lines.  ABF0\_N needs to be
 pulled up at reset because it's a line possibly shared with other
 devices and a pull down would be wrong.  Pull direction doesn't matter
 for FEED\_WATCHDOG.
+
+Tested the board under heat.  Heated the board up to 80C using a heat
+gun measured with an infrared thermometer and the on-board
+thermsistors.  The PA output was down 1dB from the measurement at 26C.
+I could see no appreciable different in RF sensitivity from 26C up to
+80C.
+
+Tested the board under cold.  Cooled the board by sandwiching it
+between to no sweat gel ice packs.  Got down to about 0C in the RF
+section measured by the on-board thermsistors.  PA output went down
+about 2dB from 26C.  Receive sensitivity went down maybe 1dB at that
+temperature.  Note that the temperature on the other parts of the
+board didn't get below 4C; presumably due to heat generation.
+
+PA output was measured through a 40dB attenuator to a spectrum
+analyzer in channel measurement mode.  Receive sensitivity was
+measured using the AX5043s RSSI measurement.  Not good for absolute
+measurements, but good for relative measurements.
