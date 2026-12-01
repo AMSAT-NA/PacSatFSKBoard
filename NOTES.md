@@ -4801,3 +4801,5 @@ Switch AX5043\_EN\_TX and UMBILICAL\_ATTACHED\_N.  It is important
 that UMBILICAL\_ATTACHED\_N be a pull up at reset to avoid causing
 issued on the shared umbilical line.  The AX5043\_EN\_TX doesn't
 matter, as all AX5043 power is off at startup.
+
+Move the 3.3V ILM line from the extra ADC to a TMS570 ADC input.

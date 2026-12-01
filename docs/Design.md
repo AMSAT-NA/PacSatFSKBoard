@@ -628,6 +628,10 @@ that UMBILICAL\_ATTACHED\_N be a pull up at reset to avoid causing
 issued on the shared umbilical line.  The AX5043\_EN\_TX doesn't
 matter, as all AX5043 power is off at startup.
 
+Current measurements (ILM lines) are run from the 3.3V and SPPA\_VCC
+current limiters to TMS570 ADC inputs.  The antenna power current
+limiter runs to an extra ADC input in the antenna control section.
+
 # IO Connections on the PacSat AFSK processor
 
 These are the pins on the TMS570 processor, where they go, what they
@@ -702,8 +706,8 @@ used as a GPIO.
 |57		|VCC					|						|  | |
 |58		|AD1IN[16] / AD2IN[0]	|						|  |Thermsistor near the processor |
 |59		|AD1IN[17] / AD2IN[01]	|BOARD\_NUM				|  |Board Number |
-|60		|AD1IN[00]				|SSPA\_VCC\_ILM			|  |Power reading from the PA current limiter |
-|61		|AD1IN[07]				|PWR\_FLAG\_AX5043		|  |Power flag from the AX5043 current limiter |
+|60		|AD1IN[00]				|SSPA\_VCC\_ILM(8)		|  |Power reading from the PA current limiter |
+|61		|AD1IN[07]				|PWR\_FLAG\_AX5043(7)	|  |Power flag from the AX5043 current limiter |
 |62		|AD1IN[18] / AD2IN[02]	|						|  | |
 |63		|AD1IN[19] / AD2IN[03]	|ANT\_POW\_FLT\_N		|  |Fault line from the antenna power supervisor |
 |64		|AD1IN[20] / AD2IN[04]	|VER\_BIT0				|  |Board version number bit 0 |
@@ -714,17 +718,17 @@ used as a GPIO.
 |69		|VCCAD					|						|  | |
 |70		|AD1IN[09] / AD2IN[09]	|OSC\_TEMP(5)			|  |Thermsistor by the oscillator |
 |71		|AD1IN[01]				|VBAT					|  |Voltage from the battery rail divided by 19 |
-|72		|AD1IN[10] / AD2IN[10]	|PWR\_FLAG\_5VAL		|  |Power flag from the +5VAL current limiter |
+|72		|AD1IN[10] / AD2IN[10]	|PWR\_FLAG\_5VAL(7)		|  |Power flag from the +5VAL current limiter |
 ||||||
 |73		|AD1IN[02]				|REV\_PWR(4)			|  |Reverse RF TX Power |
 |74		|AD1IN[03]				|FWD\_PWR(4)			|  |Forward RF TX Power |
-|75		|AD1IN[11] / AD2IN[11]	|PWR\_FLAG\_LNA			|  |Power flag from the LNA current limiter |
-|76		|AD1IN[04]				|PWR\_FLAG\_SSPA		|  |Power flag from the PA current limiter |
+|75		|AD1IN[11] / AD2IN[11]	|PWR\_FLAG\_LNA(7)		|  |Power flag from the LNA current limiter |
+|76		|AD1IN[04]				|PWR\_FLAG\_SSPA(7)		|  |Power flag from the PA current limiter |
 |77		|AD1IN[12] / AD2IN[12]	|						|  |+5V power measure, linear from 0-2.5V |
-|78		|AD1IN[05]				|PWR\_FLAG\_5V			|  |Power flag from the +5V current limiter |
+|78		|AD1IN[05]				|PWR\_FLAG\_5V(7)		|  |Power flag from the +5V current limiter |
 |79		|AD1IN[13] / AD2IN[13]	|						|  |+1.2V power measure, 0-1.2V |
 |80		|AD1IN[06]				|						|  |+3.3V power measure, 0-1.65V |
-|81		|AD1IN[22] / AD2IN[06]	|						|  | |
+|81		|AD1IN[22] / AD2IN[06]	|3.3V\_ILM(8)			|  |Power reading from the 3.3V current limiter |
 |82		|AD1IN[14] / AD2IN[14]	|VER\_BIT2				|  |Board version number bit 2 |
 |83		|AD1IN[08] / AD2IN[08]	|POWER\_TEMP(5)			|  |Thermsistor in power conversion section |
 |84		|AD1IN[23] / AD2IN[07]	|PA\_TEMP(5)			|  |Thermsistor near the PA |
@@ -838,15 +842,22 @@ temperatures on the board.  Resistance varies from 534 ohms (125C) to
 (125C) to 3.13V (-40C) voltage range.  It is supposed to be fairly
 linear, but does require compensation by software.
 
-(6) The 1.2V power converter has a power good output pin, and the 1.2V
-current limiter has a power good pin, all open collector.  These are
-wire-or-ed to the processor power on reset reset pin.  When any of
-them senses there is a power issue, they will pull that reset pin.
-After the 1.2V current limiter turns on (which takes a little bit of
-time, it is inrush limited) it will wait 50us and before releasing the
+(6) Power converters and current limiters that feed the CPU have their
+power good outputs wire-or-ed to the processor power on reset pin.
+When any of them senses there is a power issue, they will pull that
 reset pin, so reset should happen automatically on any power up or
-power problem.  The main processor reset is only driven by the USB
-chip for access during development.
+power problem.  As well, a power monitor sits on this line and holds
+it low for 10ms after the 3.3V power is good.  The main processor
+reset is only driven by the USB chip for access during development.
+
+(7) The power flags are the active low fault/flag outputs from various
+power converters.  These are binary outputs but read through the ADC
+due to lack of GPIOs.
+
+(8) The 3.3V, SPPA\_VCC, and external antenna power limiters have
+an ILM output which lets you measure current draw through them.
+The 3.3V and SPPA ones are on the main processor, the external
+antenna power is on the extra ADC.
 
 ## Interrupts and GPIOs
 
