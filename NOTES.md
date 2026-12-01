@@ -4818,3 +4818,7 @@ slew rate needs to be reduced.
 
 Add optional damping circuits on the 3.3V and 5V inputs. See: Optimal
 Single Resistor Damping of Input Filters by Robert W. Erickson
+
+Add an RC filter to the LNA power input to keep power supply noise
+from transmit from affecting the receiver.  Also re-arrange the
+LNA power area a bit.
