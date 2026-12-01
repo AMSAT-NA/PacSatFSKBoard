@@ -4807,3 +4807,6 @@ Move the 3.3V ILM line from the extra ADC to a TMS570 ADC input.
 Add 1k series resistors on the J10 inputs for some protection from
 short circuits.  This adds a very minimal voltage drop on the ADC
 inputs because the input impedance is so high.
+
+Add pull downs on PC104\_SER\_EN and PC104\_I2C\_EN to be sure those
+lines don't glitch.
