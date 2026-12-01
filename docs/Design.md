@@ -656,7 +656,7 @@ used as a GPIO.
 |12		|CAN3RX					|CAN\_A\_RX				|IU|CAN bus transceiver |
 |13		|CAN3TX					|CAN\_A\_TX				|OU|CAN bus transceiver |
 |14		|GIOA[5]				|AX5043\_IRQ\_RX4		|ID|Interrupt from AX5043 RX4 |
-|15		|N2HET1[22]				|PC104\_ABF0			|ID|PC104 Pin H2-50 through a MOSFET|
+|15		|N2HET1[22]				|FEED\_WATCHDOG(3)		|OD|Resets the hardware watchdog timer |
 |16		|GIOA[6]				|OTHER\_ACTIVE			|ID|Active line from other board |
 |17		|VCC					|						|  | |
 |18		|OSCIN					|						|  | |
@@ -672,23 +672,23 @@ used as a GPIO.
 |28		|VSS					|						|  | |
 |29		|VCC					|						|  | |
 |30		|N2HET1[02]				|						|OD|Green LED |
-|31		|N2HET1[05]				|LNA\_ENABLE			|OD|Used to enable the LNA |
-|32		|MIBSPI5NCS[0]			|CAN\_A\_EN\_N			|OU|CAN bus A transceiver enable |
-|33		|N2HET1[07]				|AX5043\_SEL\_TX\_N		|OD|SPI chip select for AX5043 TX |
+|31		|N2HET1[05]				|LNA\_ENABLE(1)			|OD|Used to enable the LNA |
+|32		|MIBSPI5NCS[0]			|CAN\_A\_EN\_N(2)		|OU|CAN bus A transceiver enable |
+|33		|N2HET1[07]				|AX5043\_SEL\_TX\_N(1)	|OD|SPI chip select for AX5043 TX |
 |34		|TEST					|					    |  | |
-|35		|N2HET1[09]				|AX5043\_SEL4\_N		|OD|SPI chip select for AX5043 RX4 |
-|36		|N2HET1[04]				|AX5043\_SEL1\_N		|OD|SPI chip select for AX5043 RX1 |
+|35		|N2HET1[09]				|AX5043\_SEL4\_N(1)		|OD|SPI chip select for AX5043 RX4 |
+|36		|N2HET1[04]				|AX5043\_SEL1\_N(1)		|OD|SPI chip select for AX5043 RX1 |
 ||||||
-|37		|MIBSPI3NCS[1]			|MRAM\_NCS3				|OU| |
-|38		|N2HET1[06]				|UART\_RX1				|ID|PC104 pin 92 |
-|39		|N2HET1[13]				|UART\_TX1				|OD|PC104 pin 88 |
-|40		|MIBSPI1NCS[2]			|MRAM\_NCS2				|OU| |
+|37		|MIBSPI3NCS[1]			|MRAM\_NCS3(2)			|OU| |
+|38		|N2HET1[06]				|CPU\_RX				|ID|PC104 pin 92 |
+|39		|N2HET1[13]				|CPU\_TX				|OD|PC104 pin 88 |
+|40		|MIBSPI1NCS[2]			|MRAM\_NCS2(2)			|OU| |
 |41		|N2HET1[15]				|ANT\_SPI\_CS			|OD|SPI select for the antenna controller |
 |42		|VCCIO					|						|  | |
 |43		|VSS					|						|  | |
 |44		|VSS					|						|  | |
 |45		|VCC					|						|  | |
-|46		|nPORRST				|Power\_Reset\_N		|  | |
+|46		|nPORRST				|Power\_Reset\_N(6)		|  |Power on reset line. |
 |47		|VSS					|						|  | |
 |48		|VCC					|						|  | |
 |49		|VCC					|						|  | |
@@ -696,15 +696,15 @@ used as a GPIO.
 |51		|MIBSPI3SOMI			|MRAM\_MISO				|IU| |
 |52		|MIBSPI3SIMO			|MRAM\_MOSI				|OU| |
 |53		|MIBSPI3CLK				|MRAM\_CLK				|OU| |
-|54		|MIBSPI3NENA			|MRAM\_NCS1				|OU| |
-|55		|MIBSPI3NCS[0]			|MRAM\_NCS0				|OU| |
+|54		|MIBSPI3NENA			|MRAM\_NCS1(2)			|OU| |
+|55		|MIBSPI3NCS[0]			|MRAM\_NCS0(2)			|OU| |
 |56		|VSS					|						|  | |
 |57		|VCC					|						|  | |
-|58		|AD1IN[16] / AD2IN[0]	|\*						|  |Thermsistor near the processor |
-|59		|AD1IN[17] / AD2IN[01]	|						|  |Board Number |
+|58		|AD1IN[16] / AD2IN[0]	|						|  |Thermsistor near the processor |
+|59		|AD1IN[17] / AD2IN[01]	|BOARD\_NUM				|  |Board Number |
 |60		|AD1IN[00]				|SSPA\_VCC\_ILM			|  |Power reading from the PA current limiter |
 |61		|AD1IN[07]				|PWR\_FLAG\_AX5043		|  |Power flag from the AX5043 current limiter |
-|62		|AD1IN[18] / AD2IN[02]	|						|  |External Control |
+|62		|AD1IN[18] / AD2IN[02]	|						|  | |
 |63		|AD1IN[19] / AD2IN[03]	|ANT\_POW\_FLT\_N		|  |Fault line from the antenna power supervisor |
 |64		|AD1IN[20] / AD2IN[04]	|VER\_BIT0				|  |Board version number bit 0 |
 |65		|AD1IN[21] / AD2IN[05]	|VER\_BIT1				|  |Board version number bit 1 |
@@ -712,45 +712,45 @@ used as a GPIO.
 |67		|ADREFLO				|						|  | |
 |68		|VSSAD					|						|  | |
 |69		|VCCAD					|						|  | |
-|70		|AD1IN[09] / AD2IN[09]	|						|  |Thermsistor by the oscillator |
+|70		|AD1IN[09] / AD2IN[09]	|OSC\_TEMP(5)			|  |Thermsistor by the oscillator |
 |71		|AD1IN[01]				|VBAT					|  |Voltage from the battery rail divided by 19 |
 |72		|AD1IN[10] / AD2IN[10]	|PWR\_FLAG\_5VAL		|  |Power flag from the +5VAL current limiter |
 ||||||
-|73		|AD1IN[02]				|REV\_PWR				|  |\*Reverse RF TX Power |
-|74		|AD1IN[03]				|FWD\_PWR				|  |\*Forward RF TX Power |
+|73		|AD1IN[02]				|REV\_PWR(4)			|  |Reverse RF TX Power |
+|74		|AD1IN[03]				|FWD\_PWR(4)			|  |Forward RF TX Power |
 |75		|AD1IN[11] / AD2IN[11]	|PWR\_FLAG\_LNA			|  |Power flag from the LNA current limiter |
 |76		|AD1IN[04]				|PWR\_FLAG\_SSPA		|  |Power flag from the PA current limiter |
 |77		|AD1IN[12] / AD2IN[12]	|						|  |+5V power measure, linear from 0-2.5V |
 |78		|AD1IN[05]				|PWR\_FLAG\_5V			|  |Power flag from the +5V current limiter |
 |79		|AD1IN[13] / AD2IN[13]	|						|  |+1.2V power measure, 0-1.2V |
 |80		|AD1IN[06]				|						|  |+3.3V power measure, 0-1.65V |
-|81		|AD1IN[22] / AD2IN[06]	|PC104\_ADC3			|  |ADC to PC104 H1-09|
-|82		|AD1IN[14] / AD2IN[14]	|						|  |Board version number bit 2 |
-|83		|AD1IN[08] / AD2IN[08]	|\*POWER\_TEMP			|  |Thermsistor in power conversion section |
-|84		|AD1IN[23] / AD2IN[07]	|\*PA\_TEMP				|  |Thermsistor near the PA |
-|85		|AD1IN[15] / AD2IN[15]	|						|  |Board version number bit 3 |
+|81		|AD1IN[22] / AD2IN[06]	|						|  | |
+|82		|AD1IN[14] / AD2IN[14]	|VER\_BIT2				|  |Board version number bit 2 |
+|83		|AD1IN[08] / AD2IN[08]	|POWER\_TEMP(5)			|  |Thermsistor in power conversion section |
+|84		|AD1IN[23] / AD2IN[07]	|PA\_TEMP(5)			|  |Thermsistor near the PA |
+|85		|AD1IN[15] / AD2IN[15]	|VER\_BIT3				|  |Board version number bit 3 |
 |86		|AD1EVT					|OTHER\_PRESENCE\_N		|ID|Presence line from other board |
 |87		|VCC					|						|  | |
 |88		|VSS					|						|  | |
-|89		|CAN1TX					|UMBILICAL\_ATTACHED\_N	|IU|An umbilical is attached somewhere.|
+|89		|CAN1TX					|UMBILICAL\_ATTACHED\_N(2)	|IU|An umbilical is attached somewhere.|
 |90		|CAN1RX					|AX5043\_EN\_RX1		|OU|Power enable for AX5043 RX 1 |
-|91		|N2HET1[24]				|AX5043\_SEL2\_N		|OD|SPI chip select for AX5043 RX2 |
-|92		|N2HET1[26]				|AX5043\_SEL3\_N		|OD|SPI chip select for AX5043 RX3 |
-|93		|MIBSPI1SIMO			|AX5043\_MOSI			|IU|SPI MOSI for all AX5043s |
-|94		|MIBSPI1SOMI			|AX5043\_SIMO			|OU|SPI SIMO for all AX5043s |
-|95		|MIBSPI1CLK				|AX5043\_CLK			|OU|SPI clock for all AX5043s |
+|91		|N2HET1[24]				|AX5043\_SEL2\_N(1)		|OD|SPI chip select for AX5043 RX2 |
+|92		|N2HET1[26]				|AX5043\_SEL3\_N(1)		|OD|SPI chip select for AX5043 RX3 |
+|93		|MIBSPI1SIMO			|ANT\_SPI\_SIMO			| U|SPI MOSI for the antenna controller |
+|94		|MIBSPI1SOMI			|ANT\_SPI\_SOMI			| U|SPI SIMO for the antenna controller |
+|95		|MIBSPI1CLK				|ANT\_SPI\_CLK			| U|SPI clock for the antenna controller |
 |96		|MIBSPI1NENA			|AX5043\_EN\_RX2		|OU|Power enable for AX5043 RX 2 |
 |97		|MIBSPI5NENA			|AX5043\_EN\_RX3		|OU|Power enable for AX5043 RX 3 |
-|98		|MIBSPI5SOMI[0]			|ANT\_SPI\_SOMI			| U|SPI for the antenna controller |
-|99		|MIBSPI5SIMO[0]			|ANT\_SPI\_SIMO			| U|SPI for the antenna controller) |
-|100	|MIBSPI5CLK				|ANT\_SPI\_CLK			| U|SPI for the antenna controller) |
+|98		|MIBSPI5SOMI[0]			|AX5043\_MISO			| U|SPI MISO for the AX5043s |
+|99		|MIBSPI5SIMO[0]			|AX5043\_MOSI			| U|SPI MOSI for the AX5043s |
+|100	|MIBSPI5CLK				|ANT\_SPI\_CLK			| U|SPI clock for the AX5043s |
 |101	|VCC					|						|  | |
 |102	|VSS					|						|  | |
 |103	|VSS					|						|  | |
 |104	|VCCIO					|						|  | |
-|105	|MIBSPI1NCS[0]			|CAN\_B\_EN\_N			|OU|CAN bus B transceiver enable |
-|106	|N2HET1[08]				|ANT\_EN				|OD|Power control for the antenna chip|
-|107	|N2HET1[28]				|PA\_DAC\_SEL\_N		|OD|Select pin for the PA DAC Iref, on the AC5043 SPI bus |
+|105	|MIBSPI1NCS[0]			|CAN\_B\_EN\_N(2)		|OU|CAN bus B transceiver enable |
+|106	|N2HET1[08]				|ANT\_EN(1)				|OD|Power control for the antenna chip|
+|107	|N2HET1[28]				|PA\_DAC\_SEL\_N(1)		|OD|Select pin for the PA DAC Iref, on the AC5043 SPI bus |
 |108	|TMS					|JTAG pin				|  | |
 ||||||
 |109	|TRST					|JTAG pin				|  | |
@@ -760,21 +760,21 @@ used as a GPIO.
 |113	|TCK					|JTAG pin				|  | |
 |114	|VCC					|						|  | |
 |115	|VSS					|						|  | |
-|116	|nRST					|\*Processor\_Reset		|  |Main reset pin for the processor |
+|116	|nRST					|Processor\_Reset(6)	|  |Main reset pin for the processor |
 |117	|nERROR					|FAULT\_N				|  |Output ERROR line from the processor|
-|118	|N2HET1[10]				|OTHER\_HW\_POWER\_OFF  |OD|Power off the other board |
-|119	|ECLK					|PC104\_GPIO14_EN		|ID|PC104 pin H2-18 |
+|118	|N2HET1[10]				|OTHER\_HW\_POWER\_OFF(1)|OD|Power off the other board |
+|119	|ECLK					|PC104\_GPIO14_EN(1)	|ID|PC104 pin H2-18 |
 |120	|VCCIO					|						|  | |
 |121	|VSS					|						|  | |
 |122	|VSS					|						|  | |
 |123	|VCC					|						|  | |
-|124	|H2HET1[12]				|POW\_MEAS\_EN			|OD|\*TX power measurement enable |
-|125	|H2HET1[14]				|PA\_PWR\_ON			|OD|Enable PA power |
+|124	|H2HET1[12]				|POW\_MEAS\_EN(1)(4)	|OD|TX power measurement enable |
+|125	|H2HET1[14]				|PA\_PWR\_ON(1)			|OD|Enable PA power |
 |126	|GIOB[0]				|AX5043\_IRQ\_RX2		|ID|Interrupt from AX5043 RX2 |
-|127	|N2HET1[30]				|PC104\_SER\_EN			|OD|Connect the 2nd serial port to the PC104|
+|127	|N2HET1[30]				|PC104\_SER\_EN(1)		|OD|Connect the 2nd serial port to the PC104|
 |128	|CAN2TX					|CAN\_B\_TX				|OU|CAN bus B transmit |
 |129	|CAN2RX					|CAN\_B\_RX				|IU|CAN bus B receive |
-|130	|MIBSPI1NCS[1]			|\*FEED\_WATCHDOG		|OU|Resets the hardware watchdog timer |
+|130	|MIBSPI1NCS[1]			|ABF0\_N(2)(7)			|IU|PC104 Pin H2-50 |
 |131	|LINRX					|PC104\_RX				|IU|PC104 Pin H2-23 |
 |132	|LINTX					|PC104\_TX				|OU|PC104 Pin H2-24 |
 |133	|GIOB[1]				|PC104\_GPIO4			|OD| |
@@ -783,17 +783,72 @@ used as a GPIO.
 |136	|VCCIO					|						|  | |
 |137	|VCC					|						|  | |
 |138	|VSS					|						|  | |
-|139	|N2HET1[16]				|PC104\_I2C\_EN			|OD|Connect the I2C bus to the PC104|
-|140	|N2HET1[18]				|ACTIVE					| D|PC104 Pin H1-27 |
-|141	|N2HET1[20]				|AX5043\_PWR\_EN		|OD|Main power enable for all AX5043s |
+|139	|N2HET1[16]				|PC104\_I2C\_EN(1)		|OD|Connect the I2C bus to the PC104|
+|140	|N2HET1[18]				|ACTIVE(1)					| D|PC104 Pin H1-27 |
+|141	|N2HET1[20]				|AX5043\_PWR\_EN(1)		|OD|Main power enable for all AX5043s |
 |142	|GIOB[2]				|AX5043\_IRQ\_TX		|ID|Interrupt from AX5043 TX |
 |143	|VCC					|						|  | |
 |144	|VSS					|						|  | |
 
+(1) - These lines must be pulled down on reset.  They are:
 
-\*Notes below
+      * Positive logic enables on things that must
+	    be turned off when reset
 
-# Interrupts and GPIOs
+	  * AX5043 select lines, which can feed back power when
+	    turned off and cause odd behavior.
+
+	  * The OTHER\_HW\_POWER\_OFF and ACTIVE lines, which must
+	    not glitch down on a reset.
+
+(2) - These lines must be pulled up on reset.  They are:
+
+      * Negative logic enables on things that must
+	    be turned off when reset
+
+	  * The ABF and umbilical lines which are negative logic.
+	    A pull up is required to avoid glitching this line
+		on a reset and affecting other systems using the line.
+
+	  * MRAM chip selects, which must be pulled up at reset.
+
+(3) FEED\_WATCHDOG must be toggled at least once a second.  If it
+isn't, the hardware watchdog will power off the board for 200ms and
+power it back on.
+
+(4) - A directional coupler and power measurement chips (ADL5501AK)
+feed into the ADCs (Forward power to pin 74 AD1IN[3] and reverse to
+pin 73 AS1IN[2]) and an enable for those parts into pin 124
+N2HET1[12].  Pin 124 is pulled down by default, so the chips will be
+disabled at reset.  The direction coupler is 4mm long with 0.1524mm
+traces 0.127mm apart.  At full power out (+33dBm) this will result in
+about -7dBm of power from the coupler.  The voltage for that can be
+calculated from the chip manual.  See the section on Directional
+Coupler for more details.
+
+If you populate R134, remove R141, and change R199 to 50 ohms, this
+will (perhaps) provide a more accurate sampling of the reverse RF
+power and take the forward power from a tap on that line.  The value
+of R134 would need to be calculated.  It is unknown how much of a
+difference this will make, but the option is available.
+
+(5) Thermsistors are connected to ADC pins on the processor to measure
+temperatures on the board.  Resistance varies from 534 ohms (125C) to
+188.5K (-40C).  There is a 10K bias, so this gives this gives a 0.17V
+(125C) to 3.13V (-40C) voltage range.  It is supposed to be fairly
+linear, but does require compensation by software.
+
+(6) The 1.2V power converter has a power good output pin, and the 1.2V
+current limiter has a power good pin, all open collector.  These are
+wire-or-ed to the processor power on reset reset pin.  When any of
+them senses there is a power issue, they will pull that reset pin.
+After the 1.2V current limiter turns on (which takes a little bit of
+time, it is inrush limited) it will wait 50us and before releasing the
+reset pin, so reset should happen automatically on any power up or
+power problem.  The main processor reset is only driven by the USB
+chip for access during development.
+
+## Interrupts and GPIOs
 
 On the TMS570, most normal pins can also be used at GPIOs, but they
 are not capable of generating interrupts.  Only the GIOx[n] pins can
@@ -807,47 +862,6 @@ read as full value.  It's complicated to make this work correctly with
 a voltage at 3.3V because the +3.3V power rail may be lower than 3.3V
 (maybe 3.15V or so) and you can't have the reference above the power
 rail per the TI specs.
-
-## Notes on thermsistors
-
-Thermsistors are connected to ADC pins on the processor to measure
-temperatures on the board.  Resistance varies from 534 ohms (125C) to
-188.5K (-40C).  There is a 10K bias, so this gives this gives a 0.17V
-(125C) to 3.13V (-40C) voltage range.  It is supposed to be fairly
-linear, but does require compensation by software.
-
-## Notes on Processor\_Reset
-
-The 1.2V power converter has a power good output pin, and the 1.2V
-current limiter has a power good pin, all open collector.  These are
-wire-or-ed to the processor reset pin.  When any of them senses there
-is a power issue, they will pull the reset pin.  After the 1.2V
-current limiter turns on (which takes a little bit of time, it is
-inrush limited) it will wait 50us and before releasing the reset pin,
-so reset should happen automatically on any power up or power problem.
-
-## Notes on FEED\_WATCHDOG
-
-This must be toggled at least once a second.  If it isn't, the
-hardware watchdog will power off the board for 200ms and power it back
-on.
-
-## Notes on TX Power Measurement
-
-A directional coupler and power measurement chips (ADL5501AK) feed
-into the ADCs (Forward power to pin 74 AD1IN[3] and reverse to pin 73
-AS1IN[2]) and an enable for those parts into pin 124 N2HET1[12].  Pin
-124 is pulled down by default, so the chips will be disabled at reset.
-The direction coupler is 4mm long with 0.1524mm traces 0.127mm apart.
-At full power out (+33dBm) this will result in about -7dBm of power
-from the coupler.  The voltage for that can be calculated from the
-chip manual.  See the section on Directional Coupler for more details.
-
-If you populate R134, remove R141, and change R199 to 50 ohms, this
-will (perhaps) provide a more accurate sampling of the reverse RF
-power and take the forward power from a tap on that line.  The value
-of R134 would need to be calculated.  It is unknown how much of a
-difference this will make, but the option is available.
 
 # SPI bus issues
 
