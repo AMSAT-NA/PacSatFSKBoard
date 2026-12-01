@@ -4109,10 +4109,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d4004d28-7139-4638-aa44-4259e1578a97")
 		(property "Reference" "R116"
 			(at 128.016 132.08 90)
