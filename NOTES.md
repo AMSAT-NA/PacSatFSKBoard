@@ -4803,3 +4803,7 @@ issued on the shared umbilical line.  The AX5043\_EN\_TX doesn't
 matter, as all AX5043 power is off at startup.
 
 Move the 3.3V ILM line from the extra ADC to a TMS570 ADC input.
+
+Add 1k series resistors on the J10 inputs for some protection from
+short circuits.  This adds a very minimal voltage drop on the ADC
+inputs because the input impedance is so high.

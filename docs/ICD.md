@@ -488,7 +488,8 @@ that current.
 There are also two ADC controllers connected to this processor that
 have a separate connector, J10, for those outputs.  Another I2C from
 the ACP goes to this, and that I2C can optionally also go the PC104
-connector.  The J10 lines to not have any short circuit protection.
+connector.  The J10 lines have a 1k series resistor between the
+measurement point and the ADC inputs for short-circuit protection.
 
 Some GPIO/ADC lines and an I2C bus also go the PC104 from the ACP.
 
