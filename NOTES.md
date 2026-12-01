@@ -4810,3 +4810,6 @@ inputs because the input impedance is so high.
 
 Add pull downs on PC104\_SER\_EN and PC104\_I2C\_EN to be sure those
 lines don't glitch.
+
+Add an optional dVdt capacitor to the SSPA power control in case the
+slew rate needs to be reduced.

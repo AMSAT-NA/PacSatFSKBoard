@@ -1666,9 +1666,19 @@
 		)
 		(uuid "21b097d3-dfa9-4f99-8743-8a74afe56c16")
 	)
-	(text "Pull down so defalts to PA PWR off."
+	(text "Add a capacitor here to\nreduce the slew rate.\nNo capacitor means the\nfastest slew rate."
 		(exclude_from_sim no)
-		(at 221.488 143.764 0)
+		(at 217.424 129.286 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "28de557b-ae1a-4d9e-9025-a4b4c01bf8bf")
+	)
+	(text "Pull down so defaults\nto PA PWR off."
+		(exclude_from_sim no)
+		(at 185.166 122.682 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1808,6 +1818,12 @@
 		(uuid "412bd27d-9e1d-4348-af72-4d45d6c8a707")
 	)
 	(junction
+		(at 196.85 125.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "48b01015-4fed-4af6-b3ff-bb416193bb64")
+	)
+	(junction
 		(at 248.92 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1832,7 +1848,7 @@
 		(uuid "4f59da35-8984-4928-a3c0-08eeb214707b")
 	)
 	(junction
-		(at 198.12 120.65)
+		(at 196.85 120.65)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4fb3ddbd-e98f-4c8f-9188-1163553075a7")
@@ -1925,10 +1941,6 @@
 		(at 242.57 104.14)
 		(uuid "225a705e-da2c-4b14-a6d0-fc8bb281a7a3")
 	)
-	(no_connect
-		(at 204.47 114.3)
-		(uuid "82e0b59a-cf2d-4bc2-8080-f6a60009a31c")
-	)
 	(wire
 		(pts
 			(xy 78.74 107.95) (xy 78.74 110.49)
@@ -1961,7 +1973,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 121.92) (xy 198.12 120.65)
+			(xy 196.85 127) (xy 196.85 125.73)
 		)
 		(stroke
 			(width 0)
@@ -2101,6 +2113,16 @@
 	)
 	(wire
 		(pts
+			(xy 201.93 114.3) (xy 204.47 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1559ea4d-624d-46a1-ad40-a280850c8acb")
+	)
+	(wire
+		(pts
 			(xy 78.74 92.71) (xy 80.01 92.71)
 		)
 		(stroke
@@ -2138,6 +2160,16 @@
 			(type default)
 		)
 		(uuid "1fcdddce-e5de-4ba6-8c40-28b3e4f24941")
+	)
+	(wire
+		(pts
+			(xy 201.93 124.46) (xy 201.93 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20d6fd7d-a20c-47e2-824f-b8f72419f7b7")
 	)
 	(wire
 		(pts
@@ -2291,7 +2323,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 120.65) (xy 198.12 120.65)
+			(xy 190.5 120.65) (xy 196.85 120.65)
 		)
 		(stroke
 			(width 0)
@@ -2308,6 +2340,16 @@
 			(type default)
 		)
 		(uuid "34e73011-8da4-4276-8e62-ac8b27ae6f72")
+	)
+	(wire
+		(pts
+			(xy 201.93 116.84) (xy 201.93 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37900c25-439d-4417-b821-fa2246d5fd44")
 	)
 	(wire
 		(pts
@@ -2458,6 +2500,16 @@
 			(type default)
 		)
 		(uuid "4cd02759-aa61-4568-8e62-4a8b0ee59e88")
+	)
+	(wire
+		(pts
+			(xy 196.85 125.73) (xy 196.85 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54c8d4da-2ec0-4891-a521-0fb0e352194a")
 	)
 	(wire
 		(pts
@@ -2771,6 +2823,16 @@
 	)
 	(wire
 		(pts
+			(xy 201.93 125.73) (xy 196.85 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fc729d1-7a49-4a3d-a73d-0c4c0a7d1cff")
+	)
+	(wire
+		(pts
 			(xy 137.16 161.29) (xy 137.16 168.91)
 		)
 		(stroke
@@ -2861,7 +2923,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 104.14) (xy 204.47 104.14)
+			(xy 196.85 104.14) (xy 204.47 104.14)
 		)
 		(stroke
 			(width 0)
@@ -3191,7 +3253,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 120.65) (xy 198.12 104.14)
+			(xy 196.85 120.65) (xy 196.85 104.14)
 		)
 		(stroke
 			(width 0)
@@ -5932,6 +5994,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 201.93 120.65 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "1e67445e-1974-4047-979a-664fc02f19f2")
+		(property "Reference" "C193"
+			(at 207.01 121.666 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100pF"
+			(at 207.01 119.126 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+			(at 200.9648 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 201.93 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 201.93 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "18e8b2b6-fc87-4192-bade-1b2c4aa93fe0")
+		)
+		(pin "2"
+			(uuid "3e914ec4-817f-4aa3-b681-2c5ebf52fb82")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/00000000-0000-0000-0000-00005a0ea76a/c3879c9c-e3de-4d40-a3e3-f7fd281b7d00"
+					(reference "C193")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 278.13 19.05 0)
 		(mirror y)
@@ -8609,7 +8750,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 198.12 121.92 0)
+		(at 196.85 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8619,7 +8760,7 @@
 		(dnp no)
 		(uuid "c811051d-73a9-4bc8-a290-298e40a55b66")
 		(property "Reference" "#PWR0121"
-			(at 198.12 128.27 0)
+			(at 196.85 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8630,7 +8771,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 198.247 126.3142 0)
+			(at 196.977 131.3942 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8640,7 +8781,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 198.12 121.92 0)
+			(at 196.85 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8651,7 +8792,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 121.92 0)
+			(at 196.85 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8662,7 +8803,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 198.12 121.92 0)
+			(at 196.85 127 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
