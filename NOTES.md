@@ -4822,3 +4822,9 @@ Single Resistor Damping of Input Filters by Robert W. Erickson
 Add an RC filter to the LNA power input to keep power supply noise
 from transmit from affecting the receiver.  Also re-arrange the
 LNA power area a bit.
+
+Did a basic desense test by printing the RSSI and AGCCOUNTER values
+constantly on all receivers while transmitting at full power.  With
+two antennas a few cms apart the AGC went up 2.25dB and the RSSI did
+not change.  Transmitting into a dummy load, the AGC went up by
+0.75dB.  So all looks good for desense.

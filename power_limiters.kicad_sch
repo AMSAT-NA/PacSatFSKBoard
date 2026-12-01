@@ -1741,6 +1741,16 @@
 		)
 		(uuid "c0bccf73-3db5-4bfe-91b1-7c75d8776950")
 	)
+	(text "The 100k resistors and the 10nF\ncapacitors (by the ADC inputs)\non the ILM lines make a low-pass\nfilter for reading the ILM values."
+		(exclude_from_sim no)
+		(at 219.71 69.342 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "ec72088c-969e-4d4a-9344-391d1c288c24")
+	)
 	(text "= 297mA limit"
 		(exclude_from_sim no)
 		(at 111.125 53.34 0)
