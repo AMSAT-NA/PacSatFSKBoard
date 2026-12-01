@@ -866,7 +866,7 @@ are not capable of generating interrupts.  Only the GIOx[n] pins can
 generate interrupts, and they are all used for that purpose.
 
 
-## Notes on ADC pins
+## Notes on TMS570 ADC pins
 
 The reference for the ADC is 3.0V.  This means values above 3.0V just
 read as full value.  It's complicated to make this work correctly with
@@ -992,13 +992,19 @@ The GPIOs are numbered as:
 | 3          | 21 (PA25) | PC105\_GPIO6 |
 | 4          | 22 (PA26) | PC104\_GPIO7 |
 
-### ADC
+### Extra ADC
 
-The ADC is designed for small range thermsistors, from 78 to 159 ohms.
+The Extra ADC section is designed for small range thermsistors, from
+78 to 159 ohms.
 
 The high side of the ADC input is a 4.7k resistor, with the above
 thermsistor values you get ~.69ma of current, giving a voltage range
 of 53.9mV to 108mV feeding in to the ADC.
+
+1k resistors are in series from the measurement point to the ADC
+inputs.  These have a negligible affect on the measurements, but
+provide short circuit protection and filtering for the incoming
+signals.
 
 The ADC can be set for a 0.256V full scale range, so each bit is
 .125mV.  The ADC is 12-bit and full range without noise issues.  So
@@ -1009,13 +1015,11 @@ internal range settings in the ADC can be adjusted on a per-pin basis.
 The ground connections on the other side run through zero ohm
 resistors so that can be modified, too.
 
-The ADC has a separate power control, ADC\_EN\_N, to allow it to be
-powered off when not in use or to reset it.
+The ADC is powered with the antenna control sections power.
 
-Two of the ADC lines run to the current monitor (ILM lines) current
-limiters so current usage can be monitored.  One (U43 pin 5, AIN1)
-comes from the +3.3V current limiter U9.  The other (U43 pin 6, AIN2)
-comes from the antenna power limiter U26.
+One of the ADC lines runs to the current monitor (ILM lines) current
+limiters so current usage can be monitored.  U43 pin 6 (AIN2) comes
+from the antenna power limiter U26.
 
 ## PC104 Pins
 

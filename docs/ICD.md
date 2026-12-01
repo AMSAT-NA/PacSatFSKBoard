@@ -486,12 +486,11 @@ You can increase the I2C pull ups if the bus can handle it to reduce
 that current.
 
 There are also two ADC controllers connected to this processor that
-have a separate connector, J10, for those outputs.  Another I2C from
-the ACP goes to this, and that I2C can optionally also go the PC104
-connector.  The J10 lines have a 1k series resistor between the
-measurement point and the ADC inputs for short-circuit protection.
+have a separate connector, J10, for those outputs.  See the Extra ADC
+section for more details.  Another I2C from the ACP goes to this, and
+that I2C can optionally also go the PC104 connector.
 
-Some GPIO/ADC lines and an I2C bus also go the PC104 from the ACP.
+Some GPIO lines and an I2C bus also go the PC104 from the ACP.
 
 # Board Configurations
 
@@ -553,6 +552,34 @@ the bus and they are on analog switches.  This allow a user to choose
 which lines are connected.  These also facilitate moving the lines to
 a different pin.  The I2C connection from the ACP also has zero ohm
 resistors and a bus switch.
+
+The GPIOs are:
+
+* PC104\_GPIO1 - Hooked to GPIOA[0] on the TMS570.  It is interrupt
+  capable and can be used as an input or output.  Reset condition is
+  pulled down in the TMS570.
+
+* PC104\_GPIO4 - Hooked to GPIOB[1] on the TMS570.  It is interrupt
+  capable and can be used as an input or output.  Reset condition is
+  pulled down in the TMS570.
+
+* PC104\_GPIO7 - Hooked to PA26 on the ACP.  This is interrupt
+  capable.  Reset condition is programmable.  This may also be used as
+  an ADC input.
+
+* PC104\_GPIO8 - Hooked to PA16 on the ACP.  This is interrupt
+  capable.  Reset condition is programmable.  This may also be used as
+  an ADC input.
+
+The GPIO 1 and 4 lines go through an analog switch for latch-up
+protection and for active/standby handling.  The TMS570 output
+PC104\_GPIO14\_EN must be activated to connect them to the PC104
+connector.
+
+The GPIO 7 and 8 lines go through an analog switch for latch-up
+protection and for active/standby handling.  The ACP output
+PC104\_GPIO78\_EN must be activated to connect them to the PC104
+connector.
 
 The I2C connection from the main processor does not have resistors,
 but it does have an analog switch on the lines.
@@ -1025,6 +1052,10 @@ Another Harwin G125-MH11005L1P 10-pin connector, J10, is available on
 the bottom left of the board.  It has 5 ADC connections on pins 6-10.
 These each have a 4.7k pullup resistor on them.  Pins 1-5 are
 connected to ground through individual zero ohm resistors.
+
+The J10 lines have a 1k series resistor between the measurement point
+and the ADC inputs for short-circuit protection and for filtering the
+signals.
 
 It's possible to solder a cable directly to the holes and not use a
 connector.  This is a through-hole connector for that reason.
