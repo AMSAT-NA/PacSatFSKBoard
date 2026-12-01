@@ -6984,7 +6984,7 @@
 		(dnp yes)
 		(uuid "75fc40e8-865b-44e0-8dee-ffca81e40547")
 		(property "Reference" "R137"
-			(at 229.87 85.344 90)
+			(at 229.108 89.916 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6993,8 +6993,8 @@
 				)
 			)
 		)
-		(property "Value" "0Ω"
-			(at 229.87 93.98 90)
+		(property "Value" "0.22Ω"
+			(at 233.172 90.17 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8314,7 +8314,7 @@
 		(dnp yes)
 		(uuid "e7282608-6c0f-4020-a872-6daa55f3051b")
 		(property "Reference" "R142"
-			(at 365.76 124.714 90)
+			(at 364.49 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8323,8 +8323,8 @@
 				)
 			)
 		)
-		(property "Value" "0Ω"
-			(at 365.76 133.35 90)
+		(property "Value" "0.22Ω"
+			(at 369.824 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
