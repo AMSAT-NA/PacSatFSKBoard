@@ -1183,127 +1183,37 @@ AX5043 enables low to individually power them on.  Then the processor
 can drive PA\_PWR\_EN high to power on the PA and LNA\_ENABLE high
 to power on the LNA.
 
-# Board Configuration
-
-The board has a number of resistors and optional parts for
-configuration.  These are:
-
-  - 1.2V\_INPUT - Determines whether 1.2V is derived from +3.3V or
-    +5V.  Add resistor R29 to power from +5V, add resistor R68 to
-    power from +3.3V.
-
-  - BOARD\_NUM - Remove resistor R91 for board 1 or simplex, populate
-    for board 2.
-
-  - RF\_SWITCH\_EN - Removing the resistor R105 to +3.3VAL will
-    disable all the RF switches into high impedance mode.  Then the
-    zero ohm resistors to bypass the switches, R107 and R96 must be
-    added.  R109 should also be removed in this case to avoid the
-	extra load on ACTIVE\_N.  You might possible have to remove U34,
-	too, if just pulling the EN line down doesn't put the QPC8010
-	into a high impedance state like powering it off does.  Or
-	remove the QPC8010, too.
-	
-	Just pulling off R109 will put the switches into permanent
-	connections between RF1 and ANT, so just making that change is
-	really enough.  You could add R107 and R96 in this case for a
-	lower impedance path, too.
-
-In addition, for simplex, or if each board in a two-board set has its
-own antenna connections or antennas, all the chips and resistors on
-the RF Output Switch and RF Input Switch schematic pages can be
-removed, the zero-ohm resistor between RF\_OUT\_SWITCH and "TX ANT
-OUT" can be added, and the zero-ohm resistor between RF\_IN\_SWITCH
-and "RX ANT IN" be added to remove all the RF switching.
-
-To completely remove active-standby, in addition to the previous
-paragraph, all the parts and resistor and the Active Standby Config
-page can be removed and the zero-ohm resistor between
-HW\_POWER\_OFF1\_N and HW\_POWER\_OFF\_N added for external power
-control of the board.
-
-The power output measurement circuitry on the RF\_Power\_AMP\_FET page
-can be removed if output or reflected power measurements are not
-necessary.
-
 # Active/Standby
 
-The boards supports having a mate board that is the same board with
-one resistor difference to differentiate between board 1 and board 2.
-The BOARD\_NUM line is used to tell which board you are.  This also
-selects values coming from the PC104.  The "other" board is the board
-you are not.
+The board has circuitry to allow it to operation in an active/standby
+configuration, either hot standby or cold standby.
 
-## PC104 Interface
+As discussed in the "Fault Tolerance Improvement of MTTF" section in
+the ICD, hot standby does not gain as much as you might imagine to the
+improvement of mean time to a full failure.  You should probably
+design for a cold standby situation, but hot standby is still
+discussed.
 
-The lines on the PC104 are:
+## Cold Standby
 
-- PRESENCEn\_N - This is used to tell if the other board is present
-  (even if it is powered down).  It will be high if not present and
-  low if present.
+Upon power up, both boards will be powered.  For a cold standby, the
+boards will decide which one will be operational and power down the
+other board.
 
-- FAULTn - This is used to tell if the other board has had a fault
-  and is failing.  This board can take over processing at that point.
-  Open drain.
+Generally you would pick board1 to be the normal operational board.
+Board1 will come up; if it determines that it is operational then it
+will power down board2.  Board2 will come up and if it determines that
+board1 is operational it won't do anything and wait to be powered
+down.  If board2 decides board1 is not operational, or if it waits too
+long to be powered off (only possible if board1 is not operational)
+then board2 will power off board1 and take over.
 
-- ACTIVEn\_N - Used to tell which board is active.  The board that is
-  asserting its line thinks it is active.  If both boards assert this,
-  board 1 will be active and board 2 must deactivate.
+In this configuration, MRAM will not be synced, so if one board takes
+over from another, all state will be lost.  You could design it to
+transfer critical state information at times by powering up the
+inactive board and sending the data over CAN.
 
-- HW\_POWER\_OFFn\_N - Used to power the other board off.  It this
-  board thinks the other board is misbehaving, it can power off the
-  other board.  Open drain
-
-The lines from the other board become OTHER\_PRESENCE\_N,
-OTHER\_FAULT, OTHER\_ACTIVE, and OTHER\_HW\_POWER\_OFF on a
-board.  The lines for this board become PRESENCE\_N, FAULT,
-ACTIVE, and HW\_POWER\_OFF\_N.
-
-The ACTIVE1\_N line also controls several RF switches on board 1.
-There is a second set of SMA connectors that connect from board 1 to
-board 2 to carry the RF to board 2.  If board 1 is active, the RF is
-switched to board 1 and the RF to/from board 2 is not active (tied to
-50 ohms in the QPC8010Q part).
-
-On board 2, the RF switches are not populated (or are disabled) and
-the RF goes through a zero ohm resistor to connect it, bypassing the
-switch connections.  On board 1 these resistors must not be populated.
-If the board is configured for simplex, then the RF switches are also
-not populated or are disabled and the zero ohm resistors are populated.
-
-It is also possible to have separate antennas for each board.  Then
-the RF switches and second set of SMAs are not relevant and can be
-removed.
-
-All the board switch circuitry is powered with +5V so it works even if
-the board is powered down.  Care must be taken to not drive any I/O
-lines with +5V; voltage dividers are present in several places to
-bring +5V down to +2.5V for pull ups.
-
-See the end of this document for the active/standby state machine.
-
-MRAM data is automatically synced to the other board via the CAN bus.
-The inactive side has the MRAM unmounted and is only syncing data.
-The sync protocol is reliable and the remote end must respond that it
-has written the data before the local end commits the write.  When a
-board activates, it mounts MRAM and continues operation.  Applications
-can either store all state data in MRAM or they can implement their
-own synchronization protocol.
-
-When the other board is down and then comes up, it will request a full
-sync and all data will be transferred.  On a requested activity
-switch, special handling is done to keep both sides in sync so the
-newly inactive side can simply start receiving updates and a full sync
-is not required.
-
-If the inactive board detects a sync error, it will request a full
-sync.
-
-The inactive board will have all RF powered down and will do minimal
-processing to avoid using very much power.  Basically just handling
-synchronization data.
-
-## Active/Standby State Machine
+## Hot Active/Standby State Machine
 
 The logic below is for the board being active or not.  For instance,
 if OTHER\_FAULT is low, then it is true.  These are all this way

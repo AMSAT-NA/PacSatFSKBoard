@@ -5139,12 +5139,6 @@
 		(uuid "5a12111b-41af-483b-8be4-e8608fd92f30")
 	)
 	(junction
-		(at 99.06 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5ba32989-be14-43aa-92c2-42bbac8ba5b7")
-	)
-	(junction
 		(at 290.83 154.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6132,16 +6126,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 116.84) (xy 149.86 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33d0f7be-6ee2-428e-85e3-48f5140ec166")
-	)
-	(wire
-		(pts
 			(xy 228.6 27.94) (xy 228.6 29.21)
 		)
 		(stroke
@@ -6732,16 +6716,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 111.76) (xy 99.06 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5c03e15a-a001-4dee-bf00-b68c90fa6bf6")
-	)
-	(wire
-		(pts
 			(xy 289.56 240.03) (xy 289.56 243.84)
 		)
 		(stroke
@@ -7179,16 +7153,6 @@
 			(type default)
 		)
 		(uuid "7c92e263-4d44-46cf-b063-257f690777fe")
-	)
-	(wire
-		(pts
-			(xy 99.06 101.6) (xy 99.06 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7d916870-1893-4a08-826b-59d90541a8ee")
 	)
 	(wire
 		(pts
@@ -9122,7 +9086,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 116.84) (xy 99.06 116.84)
+			(xy 93.98 116.84) (xy 149.86 116.84)
 		)
 		(stroke
 			(width 0)
@@ -13524,85 +13488,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 99.06 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-00005a18070f")
-		(property "Reference" "R3"
-			(at 94.615 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10kΩ"
-			(at 92.456 108.712 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 97.282 107.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9bf92ae6-fd71-4560-9b7e-8246f2329130")
-		)
-		(pin "2"
-			(uuid "626220b6-ac08-493c-b603-c7dfdcf61fff")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 255.27 210.82 0)
 		(unit 1)
@@ -16100,83 +15985,6 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
 					(reference "R145")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 99.06 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "247af55e-1d7b-4057-9467-11eb6a29e9c4")
-		(property "Reference" "#PWR09"
-			(at 99.06 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 99.06 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "25f2fd90-1e04-4a40-a68a-ab417a0732f2")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
-					(reference "#PWR09")
 					(unit 1)
 				)
 			)

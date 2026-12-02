@@ -103,9 +103,6 @@ receiver, but I would like someone with experience to look it over.
 Switch to a TMS570LS2134 CPU.  This has double the FLASH and RAM and
 has the same pinout as the TMS570LS0914.
 
-Add 0 ohm resistors to make some of the dual-board lines available if
-the dual-board switching parts are not populated.
-
 On the CSKB standard, do we need to be able to operate as board 0?
 That affects board layout.
 
@@ -1421,6 +1418,10 @@ Need to apply whatever ABF/RBF design the other teams come up with. -
 The ABF line on the system being used will become an umbilical
 attached line, negative logic.  What's there should work without
 issue.
+
+Add 0 ohm resistors to make some of the dual-board lines available if
+the dual-board switching parts are not populated. - The dual board
+line choice was moved to just be resistors.
 
 # Not going to do
 
@@ -4879,3 +4880,14 @@ constantly on all receivers while transmitting at full power.  With
 two antennas a few cms apart the AGC went up 2.25dB and the RSSI did
 not change.  Transmitting into a dummy load, the AGC went up by
 0.75dB.  So all looks good for desense.
+
+## 2026-12-02
+
+Replaced the dual board switches with a bunch of resistors.  This
+removes an active fault point from the design.  It's a pain to build,
+but it's better all around.
+
+Reworked the decoupling capacitors around the TMS570 a bit; it was a
+bit messy and one power input didn't have it's capacitor by it.
+Really, the capacitors on the PCB don't exactly match the schematic
+for their locations, but all power inputs have decoupling.

@@ -73,9 +73,7 @@ board.  These are:
   
 * +5VAL - This provides +5V whenever power is applied.  It is used to
   power the RX/TX switches (so the redundant board can access the
-  antenna even if this power is powered off), the switches on the
-  dual-board control lines (so the other board can control and access
-  this board even when this board is powered off), and backup power
+  antenna even if this power is powered off)  and backup power
   for the RTC.  This is current limited to 50ma.
 
 * +5V - This is a switched line that powers the CAN bus transceivers
@@ -289,30 +287,37 @@ details.
 ## Dual Board Fault Tolerance
 
 The board, as described in the design document, can operate in a
-dual-board fault tolerant configuration.  Only one board can transmit
-and receive at a time.  These signals and switches allow two boards to
-control each other and communicate so they can decide that one board
-is active and the other is standby.  If a board fails, the other board
-can detect this, take over operation, and power cycle the failed board
-to hopefully bring it back up.  If a board has a hard failure, the
-other board can disable it.
+dual-board fault tolerant configuration.  Signals run over the PC104
+to allow two boards to control each other and communicate so they can
+decide that one board is active and the other is standby.  If a board
+fails, the other board can detect this, take over operation, and power
+cycle the failed board to hopefully bring it back up.  If a board has
+a hard failure, the other board can disable it.
 
 The MRAM software subsystem keeps the MRAMs on the boards in sync over
 the CAN busses so the standby board can take over operation seamlessly
 when it becomes active.
 
 The boards are called "board1" and "board2".  A resistor on the board,
-R91, tells the CPU which board it is.  Absence of R91 makes it board 1,
-presence makes it board 2.
+R91, tells the CPU which board it is.  Absence of R91 makes it board
+1, presence makes it board 2.A board configured for stand-alone is
+called "board0".
 
-This entire section is optional and may be removed.  Bypass zero-ohm
-resistors can connect the few lines required for operation.
+This entire section is optional and may be removed; all the resistors
+for choosing the boards may be unpopulated or you can use specific
+ones as latch-up protected I/O on the PC104.
 
-board2 does not have the RF portion (TX/RX Switch) of the
-active/standby circuitry (or has it disabled and bypassed).  Board 1
-does All TX/RX switching.
+In addition, board1 and board2 may share antennas through switches on
+board1.  In this configuration board2 does not have the RF portion
+(TX/RX Switch) of the active/standby circuitry (or has it disabled and
+bypassed).  Board 1 does All TX/RX switching.
 
-Boards operate in one of three configurations:
+Or board1 and board2 may have their own independent antennas.  In this
+case the active/standby RF switching is not populated on both boards.
+A splitter/combiner may also be used to share antennas, but incurs
+3.25dB of loss for transmit and receive.
+
+Software may be configured to auto-detect configuration:
 
 Board 0 - A board goes into this configuration if another board is not
 present (OTHER\_PRESENCE\_N is not asserted), whether it is configured
@@ -322,8 +327,8 @@ Board 1 - If another board is present and R91 is not present.
 
 Board 2 - If another board is present and R91 is present.
 
-Boards by default are board 1.  Using a board as board 2 requires some
-changes to the RF switch section.  See below for details.
+Note that the Active/Standby section in the Design document discusses
+software configurations for active/standby handling.
 
 ### Fault Tolerance Improvement of MTTF
 
@@ -339,10 +344,11 @@ running at the same time you would get an MTTF improvement of 1.5.
 However, there are some caveats here:
 
 * The dual board configuration still has a few non-passive single
-  points of failure: The TX and RX switches and the active/standby
-  switches.  These should be higher reliability than other parts, but
-  they still hurt the MTTF.  Of course, the satellite may have other
-  single points of failure in the power supply and such.
+  points of failure: The TX and RX switches (in that configuration)
+  and certain failures of the dual-board lines.  These should be
+  higher reliability than other parts, but they still hurt the MTTF.
+  Of course, the satellite may have other single points of failure in
+  the power supply and such.
   
 * If both boards are running, both boards are getting the same
   radiation aging, at least on the processor, MRAMs, and power system,
@@ -364,10 +370,6 @@ would be even smaller.
 
 You could solve the most critical non-passive single points of
 failure:
-
-* You can replace the active/standby switches with something hard
-  wired, like wires where the chips are or a bunch of zero-ohm
-  resistors.
 
 * You could replace the RF switches with a splitter/combiner.  On
   transmit and receive the splitter/combiner loses 3dB plus insertion
@@ -426,44 +428,74 @@ it's RX sent to 50 ohms.  The ACTIVE1\_N lines controls the switch, so
 that the antenna hooks to board 1 when active, and board 2 when
 inactive.
 
-### Board 2 Configuration
+### Dual Board Configurations
 
-Besides adding R91, as mentioned before, you must at least remove R109
-to permanently hook the PA on board 2 to the main antenna output.  The
-antenna output is then switched on board 1 between the two boards.
+The following table shows what needs to be populated or unpopulated
+for different dual board configurations.  "AS" means the boards share
+an antenna, DA mean dual antennas where each board has its own
+antennas.  "x" means populate, blank means do not populate, and "o"
+mean optional; in most cases you can use that line for different
+purposes.
 
-You must also remove R206 and R207 so the same serial port lines are
-not driven by both boards.  You can optionally hook board 2 to the
+| Device	| Board0	| Board1 AS	| Board2 AS	| Board1 DA	| Board2 DA	|
+| R91		|			|			|	x		|			|	x		|
+| R157		|	o		|	x		|			|	x		|			|
+| R159		|	o		|			|	x		|			|	x		|
+| R160		|	o		|	x		|			|	x		|			|
+| R192		|	o		|			|	x		|			|	x		|
+| R193		|	o		|	x		|			|	x		|			|
+| R197		|	o		|			|	x		|			|	x		|
+| R211		|	o		|	x		|			|	x		|			|
+| R223		|	o		|			|	x		|			|	x		|
+| R224		|	o		|	x		|			|	x		|			|
+| R225		|	o		|			|	x		|			|	x		|
+| R226		|	o		|	x		|			|	x		|			|
+| R227		|	o		|			|	x		|			|	x		|
+| R228		|	o		|	x		|			|	x		|			|
+| R229		|	o		|			|	x		|			|	x		|
+| R230		|	o		|	x		|			|	x		|			|
+| R231		|	o		|			|	x		|			|	x		|
+| U34		|			|	x		|			|			|			|
+| C141		|			|	x		|			|			|			|
+| C111		|			|	x		|			|			|			|
+| C185		|			|	x		|			|			|			|
+| U33		|			|	x		|			|			|			|
+| R206		|	x		|	x		|			|	x		|			|
+| R207		|	x		|	x		|			|	x		|			|
+| R208		|			|	o		|			|	o		|			|
+| R209		|			|	o		|			|	o		|			|
+| U5		|			|	x		|	x		|	x		|	x		|
+| R221		|	o		|			|			|			|			|
+| R109		|			|	x		|			|			|			|
+| R107		|	x		|			|	x		|	x		|	x		|
+| R98		|	x		|	x		|			|	x		|	x		|
+| L39		|	x		|	x		|			|	x		|	x		|
+| R128		|			|	x		|			|			|			|
+| C166		|			|	x		|			|			|			|
+| P24		|			|	x		|			|			|			|
+| C186		|			|	x		|			|			|			|
+| U31		|			|	x		|			|			|			|
+| R96		|	x		|			|	x		|	x		|	x		|
+| R97		|			|	x		|			|	x		|	x		|
+| L40		|			|	x		|			|	x		|	x		|
+| P26		|			|	x		|			|			|			|
+
+R91 tells the board if it is board 1 or board2.
+
+Instead of removing all the items below R109, you can simply remove
+R109 and it will cause the board to be permanently connected to the
+main antenna ports (P15 and P17, or the diplexer configuration).  This
+leaves in many single points of failures and has slightly more loss,
+so it should only be used for testing.
+
+R206 and R207 are the main serial port lines to the board 1 CPU.  You
+cannot have two boards driving the same serial port lines, so these
+must be removed for board1.  You can optionally hook board 2 to the
 PC104 on different lines using R208 and R209.
 
-To eliminate the loss from the RF switches, you can install R96 and R107
-to bypass those.  This is the preferred configuration for board 2.
-
-You can optionally remove all hardware dealing with switching: U34,
-U33, C141, C111, R105, R106, R109, R128, and U31.
-
-### Board 0 Optimizations and Requirements
-
-If you are using the board stand-alone, you can gain 0.2dB or so on
-the RF inputs and outputs by eliminating the RF switches in the same
-way that board 2 does above.
-
-When operating as board 0 you can use some of the control lines used for
-active/standby switching for other purposes.  With R91 not present the
-FAULT2, PRESENCE2\_N, and ACTIVE2\_N can be used as inputs; ACTIVE1\_N
-and HW\_POWER\_OFF2\_N can be used as outputs.  In this case the
-outputs and ACTIVE2\_N input are CMOS latchup protected.
-
-If none of this is needed, most of the parts on the "Active Standby
-Switching Logic" schematic page can be removed.  The only required
-parts are R93 and R95.  If you want an external board to be able to
-power down this board, you can add R118 and HW\_POWER\_OFF1\_N can be
-used for this purpose.
-
-If you remove U24 and U30, individual lines across those chips could
-be jumpered, too.
-
-If using a single board, remove U5 and add R221
+U5 is required on both boards if using dual board fault tolerance. On
+board0 it can be removed and R221 placed if external power control is
+required.
 
 ## Antenna Control
 
@@ -518,32 +550,20 @@ To use it:
 
 ## Dual Board Fault Tolerance
 
-To use two boards in a fault-tolerant configuration, both boards must
-have everything on the "Active Standby Config" installed except R133,
-R118, R185, and R191 installed.  On board 2 you populate R91, on board
-1 you leave it off.
-
-Note that if you are not using this feature, you can leave these in
-place to have extra latch-up resistant lines on the PC104.
-
-If you remove everything on this sheet and you have an external device
-that needs to control power on the board, you can populate R118 to
-provide that on the PC104.
-
-You also need antenna handling as described below.
+See Dual Board Configurations above for details.
 
 ### Shared Antennas
 
-If the two boards share an antenna, you use the switches on board 1 to
-choose which board can transmit and receive.  To do this, populate
-P26, U31, C186, P24, U33, C185, R105, R106, C111, C141, and U34.
-Remove R107 and R96.
+See Dual Board Configurations above for details.
+
+Note that ACTIVE1\_N is used to choose which board is connected to the
+antennas.  The inactive board is terminated with 50 ohms, but the chip
+cannot take a lot of power for very long, so the inactive board should
+not transmit.
 
 ### Separate Antennas or Single Board
 
-If using separate antennas on a dual board configuration or not using
-a dual board configuration, remove P26, U31, C186, P24, U33, C185,
-R105, R106, C111, C141, and U34.  Populate R107 and R96.
+See Dual Board Configurations above for details.
 
 ## GPIOs and I2C and CAN to the PC104
 
@@ -895,9 +915,10 @@ can only work one way.
 Almost all lines on the PC104s can be disconnected for functions that
 are not used.
 
-FAULT1, FAULT2, PRESENCE1\_N, PRESENCE2\_N - Remove U24
-
-ACTIVE1\_N, ACTIVE2\_N, HW\_POWER\_OFF1\_N, HW\_POWER\_OFF2\_N - Remove U30
+FAULT1, FAULT2, PRESENCE1\_N, PRESENCE2\_N ACTIVE1\_N, ACTIVE2\_N,
+HW\_POWER\_OFF1\_N, HW\_POWER\_OFF2\_N - Remove the appropriate
+resistors R157, R159,R160, R192, R193, R197, R211, R223, R224, R225,
+R226, R227, R228, R229, R230, and R231.
 
 CANB+, CANB- - Remove U22, R89, and R90
 
@@ -1137,21 +1158,6 @@ be, but that would require some analysis, and they would need to be
 epoxied down.  You could solder a coax directly to the U.FL connector
 pads and epoxy down the cable.
 
-### Dual Board Controls
-
-On a simplex board, RX Antenna and TX Antenna provide separate
-connections to a 144MHz receive antenna and a 440MHz transmit antenna.
-The RX Board2 and TX Board2 connections are not used in this
-configuration.
-
-In a dual-board configuration, board 1 has the RX Antenna and TX
-Antenna connection to the antennas.  The RX Board2 connection on board
-1 is then wired to the RX Antenna connection on board2.  And the TX
-Board2 connection on board 1 is then wired to the TX Antenna
-connection on board2.  Board 1 will switch the external antenna
-between the two boards depending on the value of the ACTIVE1\_N line.
-See the design document for more details.
-
 # Programming and Debug Interfaces
 
 The board has two main interfaces for programming and debugging: A
@@ -1307,7 +1313,7 @@ processor, so it must be powered to read them.
 ## Active/Standby
 
 Periodically power up the other board to check it’s still working. The
-fault-tolerance section already describes this.
+fault tolerance section already describes this.
 
 The RF power switch has a delay to keep it from switching immediately
 when the power is shut off.  When powering off another board that
