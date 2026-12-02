@@ -4891,3 +4891,6 @@ Reworked the decoupling capacitors around the TMS570 a bit; it was a
 bit messy and one power input didn't have its capacitor by it.
 Really, the capacitors on the PCB don't exactly match the schematic
 for their locations, but all power inputs have decoupling.
+
+Rework the pulls on the PRESENCE and FAULT lines to make them more
+robust and avoid back powering FAULT\_N.

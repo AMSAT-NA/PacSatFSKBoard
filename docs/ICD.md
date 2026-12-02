@@ -882,31 +882,35 @@ board.
 
 This is considered an internal interface between two PacSat boards,
 used for fault tolerance.  Even though it runs over the CSKB
-connector, it's not exactly and external interface.
+connector, it's not exactly an external interface.
 
 Some of these, namely FAULT1 and PRESENCE1\_N, might be useful for
 monitoring the board.  See the design document for details.
 
 The signal for this are:
 
-  - HW\_POWER\_OFF[12]\_N - Input to board, pulling this low causes the
-    power to be disabled on board<n>.  board<n> pulls this high with a 10k
-	resistor.  If driven, it should be open drain or open collector.
-	Be careful not to glitch this line.
+  - HW\_POWER\_OFF[12]\_N - Input to board, pulling this low causes
+    the power to be disabled on board<n>.  board<n> pulls this high.
+    If driven, it should be open drain or open collector.  Be careful
+    not to glitch this line.
 
   - PRESENCE[12]\_N - The board is physically present.  This must be
-	pulled high by a 1M resistor on entity reading this value, it is
-	pulled low by a 10k resistor on board<n>.
+	pulled high weakly on the entity reading this value, it is pulled
+	low by a 4.7k resistor on board<n>.
 	
   - ACTIVE[12]\_N - board<n> is asserting that it is active.  This is
 	pulled high on board<n> and will be driven low by board<n> when it is
 	active.
 	
-  - FAULT[12] - Output from board<n>, the processor is reporting an error.
-    Positive logic (high is fault), open drain.
+  - FAULT[12] - Output from board<n>, the processor is reporting an
+    error, an open drain output that must be pulled up to read.
+    Positive logic (high is fault), open drain.  If the board is
+    turned off, FAULT will not be pulled low.
 
-All the dual-board controls are latch up protected with MOSFETs, so
-can only work one way.
+The ACTIVE and HW\_POWER\_OFF dual-board controls are latch up
+protected with MOSFETs, so can only work one way.  If used for a
+different purpose, be aware that FAULT and OTHER\PRESENSE inputs are
+not latch up protected.
 
 ### PC104 Pin Disconnects
 
