@@ -4896,3 +4896,7 @@ Rework the pulls on the PRESENCE and FAULT lines to make them more
 robust and avoid back powering FAULT\_N.
 
 Add a capacitor and resistor to deglitch HW\_POWER\_OFF\_N.
+
+Remove HW\_POWER\_OFF\_FILT\_N from the 1.2V power converter's enable.
+The 3.3V power limiter already has an enable that will shut this off,
+so it's not necessary.
