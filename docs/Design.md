@@ -632,6 +632,10 @@ Current measurements (ILM lines) are run from the 3.3V and SPPA\_VCC
 current limiters to TMS570 ADC inputs.  The antenna power current
 limiter runs to an extra ADC input in the antenna control section.
 
+The active/standby switches are replaced with a resistor array and
+some working of FAULT and OTHER\_PRESENCE has changed.  Nothing
+should be functionally different from a software point of view.
+
 # IO Connections on the PacSat AFSK processor
 
 These are the pins on the TMS570 processor, where they go, what they

@@ -896,7 +896,7 @@ The signal for this are:
 
   - PRESENCE[12]\_N - The board is physically present.  This must be
 	pulled high weakly on the entity reading this value, it is pulled
-	low by a 4.7k resistor on board<n>.
+	low by a 2.2k resistor on board<n>.
 	
   - ACTIVE[12]\_N - board<n> is asserting that it is active.  This is
 	pulled high on board<n> and will be driven low by board<n> when it is
@@ -909,7 +909,7 @@ The signal for this are:
 
 The ACTIVE and HW\_POWER\_OFF dual-board controls are latch up
 protected with MOSFETs, so can only work one way.  If used for a
-different purpose, be aware that FAULT and OTHER\PRESENSE inputs are
+different purpose, be aware that FAULT and OTHER\_PRESENCE inputs are
 not latch up protected.
 
 ### PC104 Pin Disconnects
@@ -1309,8 +1309,8 @@ Only power SSPA\_VCC while transmitting.
 
 The ILM lines from the current limiters on SSPA\_VCC, +3.3V, and the
 antenna power go to various ADCs.  You should monitor those for power
-usage.  +3.3V and antenna power go to an ADC on the antenna control
-processor, so it must be powered to read them.
+usage.  Antenna power goes to an ADC on the antenna control processor,
+so it must be powered to read them.
 
 ## Active/Standby
 

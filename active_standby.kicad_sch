@@ -5524,7 +5524,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7kΩ"
+		(property "Value" "2.2kΩ"
 			(at 170.688 69.723 0)
 			(show_name no)
 			(do_not_autoplace no)
