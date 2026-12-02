@@ -4895,4 +4895,4 @@ for their locations, but all power inputs have decoupling.
 Rework the pulls on the PRESENCE and FAULT lines to make them more
 robust and avoid back powering FAULT\_N.
 
-Add a capacitor to deglitch HW\_POWER\_OFF\_N.
+Add a capacitor and resistor to deglitch HW\_POWER\_OFF\_N.

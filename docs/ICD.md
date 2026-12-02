@@ -1310,7 +1310,7 @@ Only power SSPA\_VCC while transmitting.
 The ILM lines from the current limiters on SSPA\_VCC, +3.3V, and the
 antenna power go to various ADCs.  You should monitor those for power
 usage.  Antenna power goes to an ADC on the antenna control processor,
-so it must be powered to read them.
+so it must be powered to read it.
 
 ## Active/Standby
 
