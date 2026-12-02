@@ -34127,7 +34127,7 @@
 			(at 0.740001 0.499999 180)
 			(size 0.670001 0.299999)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Power/HW_POWER_OFF2_N")
+			(net "/Power/HW_POWER_OFF_FILT_N")
 			(pinfunction "EN_4")
 			(pintype "input")
 			(teardrops
@@ -100151,7 +100151,7 @@
 			(size 1.56 0.65)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Power/HW_POWER_OFF2_N")
+			(net "/Power/HW_POWER_OFF_FILT_N")
 			(pinfunction "A_1")
 			(pintype "input")
 			(teardrops
@@ -102579,7 +102579,7 @@
 			(size 0.715 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Power/HW_POWER_OFF2_N")
+			(net "/Power/HW_POWER_OFF_FILT_N")
 			(pintype "passive")
 			(uuid "0af2173c-7f14-47f5-b688-db017c2e9f42")
 		)
@@ -114293,7 +114293,7 @@
 			(size 0.735 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/Power/HW_POWER_OFF2_N")
+			(net "/Power/HW_POWER_OFF_FILT_N")
 			(pintype "passive")
 			(teardrops
 				(best_length_ratio 0.5)
@@ -221229,7 +221229,7 @@
 		(end 72.619998 -73.58)
 		(width 0.1524)
 		(layer "F.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "237fbc31-b6bb-46fa-a9f5-fe0c3c81aa7e")
 	)
 	(via
@@ -221237,7 +221237,7 @@
 		(size 0.508)
 		(drill 0.254)
 		(layers "F.Cu" "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "12aa2d85-2760-4f72-8233-8134606ae80b")
 	)
 	(via
@@ -221266,7 +221266,7 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "5e5b9867-1e58-4b72-bb9a-8377373d7426")
 	)
 	(via
@@ -221274,7 +221274,7 @@
 		(size 0.508)
 		(drill 0.254)
 		(layers "F.Cu" "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "90d02bd3-9ce7-4340-8751-075e96269965")
 	)
 	(via
@@ -221303,7 +221303,7 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "e93bba0b-eeca-49f9-b564-33c55583c168")
 	)
 	(segment
@@ -221311,7 +221311,7 @@
 		(end 71.25 -72.96)
 		(width 0.1524)
 		(layer "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "02868a92-f171-4c28-9911-764b2aa0ad2c")
 	)
 	(segment
@@ -221319,7 +221319,7 @@
 		(end 69.7725 -74.025)
 		(width 0.1524)
 		(layer "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "2bf767c9-0443-46cc-88d0-a1c5152bb084")
 	)
 	(segment
@@ -221327,7 +221327,7 @@
 		(end 63.95 -60.141)
 		(width 0.1524)
 		(layer "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "42985844-d6cd-47a6-83fd-778f3ca4a3c9")
 	)
 	(segment
@@ -221335,7 +221335,7 @@
 		(end 70.57 -72.96)
 		(width 0.1524)
 		(layer "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "65b84bef-c981-49a2-a56d-c4334ca1cc1b")
 	)
 	(segment
@@ -221343,7 +221343,7 @@
 		(end 69.7975 -74)
 		(width 0.1524)
 		(layer "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "8da0c51e-daf0-4d12-a2a5-5d5316bbdb27")
 	)
 	(segment
@@ -221351,7 +221351,7 @@
 		(end 63.81 -60.001)
 		(width 0.1524)
 		(layer "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "afa060cb-6eaf-4388-be0e-60ee1cfe251b")
 	)
 	(segment
@@ -221359,7 +221359,7 @@
 		(end 71.87 -73.58)
 		(width 0.1524)
 		(layer "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "caf94b41-11ba-4c15-83d1-4c0853783bb2")
 	)
 	(segment
@@ -221367,7 +221367,7 @@
 		(end 63.95 -60.45)
 		(width 0.1524)
 		(layer "B.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "f477d9fd-d426-44f4-9108-fd778a0b9d2f")
 	)
 	(segment
@@ -221375,7 +221375,7 @@
 		(end 66.3875 -72.51)
 		(width 0.1524)
 		(layer "In2.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "0d53f6ca-aba7-47d5-ad87-a8dbd5d49e93")
 	)
 	(segment
@@ -221383,7 +221383,7 @@
 		(end 70.57 -72.96)
 		(width 0.1524)
 		(layer "In2.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "2b4d8522-f79d-42b1-9093-5c2aecd13a4b")
 	)
 	(segment
@@ -221391,7 +221391,7 @@
 		(end 67.3001 -73.4226)
 		(width 0.1524)
 		(layer "In2.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "5f4315be-5261-47aa-b9d1-46f9907077ba")
 	)
 	(segment
@@ -221399,7 +221399,7 @@
 		(end 70.1074 -73.4226)
 		(width 0.1524)
 		(layer "In2.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "acdd221e-2fe1-4a46-b822-3dc3a58fc487")
 	)
 	(segment
@@ -221407,7 +221407,7 @@
 		(end 63.81 -72.51)
 		(width 0.1524)
 		(layer "In3.Cu")
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(uuid "255f5f73-9c9d-4d4c-83bb-93182bfbeb5b")
 	)
 	(zone
@@ -235293,7 +235293,7 @@
 		)
 	)
 	(zone
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(layer "F.Cu")
 		(hatch none 0.1)
 		(priority 30712)
@@ -286724,7 +286724,7 @@
 		)
 	)
 	(zone
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30354)
@@ -295956,7 +295956,7 @@
 		)
 	)
 	(zone
-		(net "/Power/HW_POWER_OFF2_N")
+		(net "/Power/HW_POWER_OFF_FILT_N")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30298)

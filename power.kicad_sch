@@ -4219,7 +4219,7 @@
 		)
 		(uuid "fef417ff-1641-492c-9e42-d4b7fcca1066")
 	)
-	(label "HW_POWER_OFF2_N"
+	(label "HW_POWER_OFF_FILT_N"
 		(at 93.98 95.25 180)
 		(effects
 			(font
@@ -4229,7 +4229,7 @@
 		)
 		(uuid "2569d65e-a9e6-4eda-83d4-d30a99b4075f")
 	)
-	(label "HW_POWER_OFF2_N"
+	(label "HW_POWER_OFF_FILT_N"
 		(at 34.29 185.42 0)
 		(effects
 			(font
@@ -4239,7 +4239,7 @@
 		)
 		(uuid "8ce7b309-d5ff-4308-b8a2-25321840580c")
 	)
-	(label "HW_POWER_OFF2_N"
+	(label "HW_POWER_OFF_FILT_N"
 		(at 252.73 43.18 0)
 		(effects
 			(font
