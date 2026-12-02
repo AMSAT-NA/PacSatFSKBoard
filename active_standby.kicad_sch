@@ -913,6 +913,16 @@
 		)
 		(uuid "e4c5accd-02ed-4a4d-aad5-5d69a99a0f20")
 	)
+	(text "Populate for board 1 or board 0\nRemove for board 2"
+		(exclude_from_sim no)
+		(at 63.5 109.22 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "f8f1c2ec-d650-47a1-b831-869c5a01fdfb")
+	)
 	(junction
 		(at 95.25 125.73)
 		(diameter 0)
@@ -3013,7 +3023,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 139.954 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3157,10 +3167,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "444b5c59-db83-462e-9d3e-0bbd547aacfe")
 		(property "Reference" "R159"
 			(at 83.566 48.514 90)
@@ -3173,7 +3183,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 48.514 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3253,7 +3263,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 124.714 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3397,10 +3407,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "5edfe468-c57e-42a8-ad11-df2bebf6c92a")
 		(property "Reference" "R223"
 			(at 83.312 71.374 90)
@@ -3413,7 +3423,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 71.374 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3493,7 +3503,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 45.974 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3715,10 +3725,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "747b9f8d-f7a1-4958-8b0f-4b2723b79d32")
 		(property "Reference" "R192"
 			(at 83.312 56.134 90)
@@ -3731,7 +3741,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 56.134 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3967,7 +3977,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 147.574 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4031,10 +4041,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8a54342d-98c4-4024-a125-561f5c7c2f19")
 		(property "Reference" "R197"
 			(at 83.566 63.754 90)
@@ -4047,7 +4057,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 63.754 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4111,10 +4121,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8c748bd8-9403-4e91-911a-3470c14840a8")
 		(property "Reference" "R225"
 			(at 83.566 127.254 90)
@@ -4127,7 +4137,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 127.254 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4528,7 +4538,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 68.834 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4592,10 +4602,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9d02c5c6-026c-4b3f-93ba-4662a75d3cf0")
 		(property "Reference" "R229"
 			(at 83.566 142.494 90)
@@ -4608,7 +4618,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 142.494 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4689,14 +4699,15 @@
 				)
 			)
 		)
-		(property "Value" "+5VAL"
-			(at 36.83 76.2 0)
+		(property "Value" "+3.3V"
+			(at 39.37 80.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4765,7 +4776,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18kΩ"
+		(property "Value" "10kΩ"
 			(at 38.608 110.363 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5390,7 +5401,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 61.214 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5470,7 +5481,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 53.594 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5874,7 +5885,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 132.334 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5938,10 +5949,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fd4be306-7147-4f63-a0c6-87b0c726a5d0")
 		(property "Reference" "R231"
 			(at 83.312 150.114 90)
@@ -5954,7 +5965,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 150.114 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6018,10 +6029,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fe050f0a-81cb-4b43-8489-9db84b4968b5")
 		(property "Reference" "R227"
 			(at 83.312 134.874 90)
@@ -6034,7 +6045,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0kΩ"
+		(property "Value" "0Ω"
 			(at 92.964 134.874 90)
 			(show_name no)
 			(do_not_autoplace no)

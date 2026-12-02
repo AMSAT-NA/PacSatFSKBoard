@@ -73,8 +73,9 @@ board.  These are:
   
 * +5VAL - This provides +5V whenever power is applied.  It is used to
   power the RX/TX switches (so the redundant board can access the
-  antenna even if this power is powered off)  and backup power
-  for the RTC.  This is current limited to 50ma.
+  antenna even if this power is powered off), for power for the RTC
+  and for biasing the ACTIVE\_N line.  This is current limited to
+  50ma.
 
 * +5V - This is a switched line that powers the CAN bus transceivers
   and a few other things.  It is current limited to 300ma.
@@ -284,6 +285,8 @@ terribly accurate.  Good enough to know if the antenna is working ok.
 See the directional\_coupler document in the sim directory for
 details.
 
+This can be removed if not required.
+
 ## Dual Board Fault Tolerance
 
 The board, as described in the design document, can operate in a
@@ -294,14 +297,10 @@ fails, the other board can detect this, take over operation, and power
 cycle the failed board to hopefully bring it back up.  If a board has
 a hard failure, the other board can disable it.
 
-The MRAM software subsystem keeps the MRAMs on the boards in sync over
-the CAN busses so the standby board can take over operation seamlessly
-when it becomes active.
-
-The boards are called "board1" and "board2".  A resistor on the board,
-R91, tells the CPU which board it is.  Absence of R91 makes it board
-1, presence makes it board 2.A board configured for stand-alone is
-called "board0".
+The boards are called "board1" and "board2".  Resistors on the board,
+R91 and R93, tells the CPU which board it is.  Presence R93 makes it
+board 1, presence of R91 makes it board 2. A board configured for
+stand-alone is called "board0" and should have R93 populated.
 
 This entire section is optional and may be removed; all the resistors
 for choosing the boards may be unpopulated or you can use specific
@@ -323,9 +322,9 @@ Board 0 - A board goes into this configuration if another board is not
 present (OTHER\_PRESENCE\_N is not asserted), whether it is configured
 as board 1 or board 2.
 
-Board 1 - If another board is present and R91 is not present.
+Board 1 - If another board is present R91/R93 configured for board 1.
 
-Board 2 - If another board is present and R91 is present.
+Board 2 - If another board is present R91/R93 configured for board 2.
 
 Note that the Active/Standby section in the Design document discusses
 software configurations for active/standby handling.
@@ -373,8 +372,8 @@ failure:
 
 * You could replace the RF switches with a splitter/combiner.  On
   transmit and receive the splitter/combiner loses 3dB plus insertion
-  loss (0.5 to 1dB usually) or so.  So it's pretty bad.  But both
-  boards could then transmit and receive at the same time.
+  loss (0.25dB usually) or so.  So it's pretty bad.  But both boards
+  could then transmit and receive at the same time.
 
 * You could have separate antennas for both boards.  This would really
   be best; you could eliminate the switches and the small loss from
@@ -439,6 +438,7 @@ purposes.
 
 | Device	| Board0	| Board1 AS	| Board2 AS	| Board1 DA	| Board2 DA	|
 | R91		|			|			|	x		|			|	x		|
+| R93		|	x		|	x		|	x		|	x		|	x		|
 | R157		|	o		|	x		|			|	x		|			|
 | R159		|	o		|			|	x		|			|	x		|
 | R160		|	o		|	x		|			|	x		|			|
@@ -468,6 +468,8 @@ purposes.
 | R221		|	o		|			|			|			|			|
 | R109		|			|	x		|			|			|			|
 | R107		|	x		|			|	x		|	x		|	x		|
+| R105		|			|	x		|			|			|			|
+| R106		|			|	x		|			|			|			|
 | R98		|	x		|	x		|			|	x		|	x		|
 | L39		|	x		|	x		|			|	x		|	x		|
 | R128		|			|	x		|			|			|			|
@@ -476,21 +478,21 @@ purposes.
 | C186		|			|	x		|			|			|			|
 | U31		|			|	x		|			|			|			|
 | R96		|	x		|			|	x		|	x		|	x		|
-| R97		|			|	x		|			|	x		|	x		|
-| L40		|			|	x		|			|	x		|	x		|
+| R97		|	x		|	x		|			|	x		|	x		|
+| L40		|	x		|	x		|			|	x		|	x		|
 | P26		|			|	x		|			|			|			|
 
-R91 tells the board if it is board 1 or board2.
+R91 and R93 tell the boards if they are board 1 or board2.
 
-Instead of removing all the items below R109, you can simply remove
-R109 and it will cause the board to be permanently connected to the
-main antenna ports (P15 and P17, or the diplexer configuration).  This
-leaves in many single points of failures and has slightly more loss,
-so it should only be used for testing.
+Instead of removing all the blank items below R109, you can simply
+remove R109 and it will cause the board to be permanently connected to
+the main antenna ports (P15 and P17, or the diplexer configuration).
+This leaves in many single points of failures and has slightly more
+loss, so it should only be used for testing.
 
 R206 and R207 are the main serial port lines to the board 1 CPU.  You
 cannot have two boards driving the same serial port lines, so these
-must be removed for board1.  You can optionally hook board 2 to the
+must be removed for board2.  You can optionally hook board 2 to the
 PC104 on different lines using R208 and R209.
 
 U5 is required on both boards if using dual board fault tolerance. On
@@ -884,7 +886,7 @@ possible for an external entity to control the active/standby
 configuration of the boards.  See the design document for details on
 this.
 
-Some of these, namely FAULT1\_N and PRESENCE1\_N, might be useful for
+Some of these, namely FAULT1 and PRESENCE1\_N, might be useful for
 monitoring the board.  See the design document for details.
 
 The signal for this are:
@@ -900,9 +902,7 @@ The signal for this are:
 	
   - ACTIVE[12]\_N - board<n> is asserting that it is active.  This is
 	pulled high on board<n> and will be driven low by board<n> when it is
-	active and not under external active/standby control.  When under
-	external active/standby control, this is an input that another
-	entity must pull low to cause the board to go active.
+	active.
 	
   - FAULT[12] - Output from board<n>, the processor is reporting an error.
     Positive logic (high is fault), open drain.
@@ -917,7 +917,7 @@ are not used.
 
 FAULT1, FAULT2, PRESENCE1\_N, PRESENCE2\_N ACTIVE1\_N, ACTIVE2\_N,
 HW\_POWER\_OFF1\_N, HW\_POWER\_OFF2\_N - Remove the appropriate
-resistors R157, R159,R160, R192, R193, R197, R211, R223, R224, R225,
+resistors R157, R159, R160, R192, R193, R197, R211, R223, R224, R225,
 R226, R227, R228, R229, R230, and R231.
 
 CANB+, CANB- - Remove U22, R89, and R90

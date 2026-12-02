@@ -4888,6 +4888,6 @@ removes an active fault point from the design.  It's a pain to build,
 but it's better all around.
 
 Reworked the decoupling capacitors around the TMS570 a bit; it was a
-bit messy and one power input didn't have it's capacitor by it.
+bit messy and one power input didn't have its capacitor by it.
 Really, the capacitors on the PCB don't exactly match the schematic
 for their locations, but all power inputs have decoupling.

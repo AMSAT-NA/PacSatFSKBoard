@@ -1185,7 +1185,7 @@ to power on the LNA.
 
 # Active/Standby
 
-The board has circuitry to allow it to operation in an active/standby
+The board has circuitry to allow it to operate in an active/standby
 configuration, either hot standby or cold standby.
 
 As discussed in the "Fault Tolerance Improvement of MTTF" section in
