@@ -73,8 +73,8 @@ board.  These are:
   
 * +5VAL - This provides +5V whenever power is applied.  It is used to
   power the RX/TX switches (so the redundant board can access the
-  antenna even if this power is powered off), for power for the RTC
-  and for biasing the ACTIVE\_N line.  This is current limited to
+  antenna even if this power is powered off), to power the RTC and for
+  biasing the ACTIVE\_N line and FAULT\_N.  This is current limited to
   50ma.
 
 * +5V - This is a switched line that powers the CAN bus transceivers
@@ -298,7 +298,7 @@ cycle the failed board to hopefully bring it back up.  If a board has
 a hard failure, the other board can disable it.
 
 The boards are called "board1" and "board2".  Resistors on the board,
-R91 and R93, tells the CPU which board it is.  Presence R93 makes it
+R91 and R93, tell the CPU which board it is.  Presence of R93 makes it
 board 1, presence of R91 makes it board 2. A board configured for
 stand-alone is called "board0" and should have R93 populated.
 
@@ -322,9 +322,9 @@ Board 0 - A board goes into this configuration if another board is not
 present (OTHER\_PRESENCE\_N is not asserted), whether it is configured
 as board 1 or board 2.
 
-Board 1 - If another board is present R91/R93 configured for board 1.
+Board 1 - If another board is present and R91/R93 configured for board 1.
 
-Board 2 - If another board is present R91/R93 configured for board 2.
+Board 2 - If another board is present and R91/R93 configured for board 2.
 
 Note that the Active/Standby section in the Design document discusses
 software configurations for active/standby handling.
@@ -437,8 +437,9 @@ mean optional; in most cases you can use that line for different
 purposes.
 
 | Device	| Board0	| Board1 AS	| Board2 AS	| Board1 DA	| Board2 DA	|
+| ------	| ------	| ---------	| ---------	| ---------	| ---------	|
 | R91		|			|			|	x		|			|	x		|
-| R93		|	x		|	x		|	x		|	x		|	x		|
+| R93		|	x		|	x		|			|	x		|			|
 | R157		|	o		|	x		|			|	x		|			|
 | R159		|	o		|			|	x		|			|	x		|
 | R160		|	o		|	x		|			|	x		|			|
@@ -881,10 +882,7 @@ board.
 
 This is considered an internal interface between two PacSat boards,
 used for fault tolerance.  Even though it runs over the CSKB
-connector, it's not exactly and external interface, though it is
-possible for an external entity to control the active/standby
-configuration of the boards.  See the design document for details on
-this.
+connector, it's not exactly and external interface.
 
 Some of these, namely FAULT1 and PRESENCE1\_N, might be useful for
 monitoring the board.  See the design document for details.
