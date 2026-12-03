@@ -12,31 +12,6 @@ some point.
 
 # TODO
 
-The 2N7002 transistors used for latch up protection are a bit of a
-concern for radiation for a cold active/standby configuration.  An
-N-channel MOSFET normally fails shorted from radiation dosing, which
-would permanently disable the cold standby.  Q2 is the big concern, as
-it drives the power off line to the other board so will always be one
-and thus getting radiation dose.  If using the RF switches, Q8 is a
-concern because of the ACTIVE1\_N line.  Some possible things to do:
-
-* Do radiation testing on some of the 2N7002 batch used for flight
-  and worry about it if they don't do very well.
-  
-* Switch to a rad-hardened MOSFET.  They are hard to find and
-  expensive.
-
-* Switch to P-channel MOSFET for the critical parts.  These tend to
-  fail open instead of shorted, so a failure isn't as bad.  This would
-  required changing the polarity of HW\_POWER\_OFF\_N and ACTIVE1\_M
-  to positive and changing U5 to something like a SN54SC3T98-SEP to
-  handle the different logic from this and the watchdog.
-  
-* Use rad-hardened open drain drivers instead of MOSFETs, like a
-  SN54SC6T06-SEP, which could replace all the MOSFETs.  It would need
-  to always be powered.  There is a non-rad-hardened version
-  SN74LV6T06-EP.
-
 Adding a conformal coating will change values, primarily the
 capacitance of things; this needs to be thought through.
 
@@ -1447,6 +1422,28 @@ issue.
 Add 0 ohm resistors to make some of the dual-board lines available if
 the dual-board switching parts are not populated. - The dual board
 line choice was moved to just be resistors.
+
+The 2N7002 transistors used for latch up protection are a bit of a
+concern for radiation for a cold active/standby configuration.  An
+N-channel MOSFET normally fails shorted from radiation dosing, which
+would permanently disable the cold standby.  Q2 is the big concern, as
+it drives the power off line to the other board so will always be one
+and thus getting radiation dose.  If using the RF switches, Q8 is a
+concern because of the ACTIVE1\_N line.  Some possible things to do:
+* Do radiation testing on some of the 2N7002 batch used for flight
+  and worry about it if they don't do very well.
+* Switch to a rad-hardened MOSFET.  They are hard to find and
+  expensive.
+* Switch to P-channel MOSFET for the critical parts.  These tend to
+  fail open instead of shorted, so a failure isn't as bad.  This would
+  required changing the polarity of HW\_POWER\_OFF\_N and ACTIVE1\_M
+  to positive and changing U5 to something like a SN54SC3T98-SEP to
+  handle the different logic from this and the watchdog.
+* Use rad-hardened open drain drivers instead of MOSFETs, like a
+  SN54SC6T06-SEP, which could replace all the MOSFETs.  It would need
+  to always be powered.  There is a non-rad-hardened version
+  SN74LV6T06-EP.
+- This is fixed with the SN54SC6T06-SEP.
 
 # Not going to do
 

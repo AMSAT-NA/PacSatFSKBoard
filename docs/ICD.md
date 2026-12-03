@@ -383,14 +383,15 @@ failure:
   the board to cut the number of antennas.
 
 That leaves U24 (the buffer driving the HW\_POWER\_OFF line to the
-other board).  If it fails as a short (like due to radiation aging) it
-would hold the other board powered off continuously.  But it's still a
-double fault, U24 would have to fail on a board that was not working
-or became non-functional to cause both boards to fail.  And U24 has an
-option for a rad-hardened part to reduce the possibility of radiation
-induced failure.  It also leaves a few propagated faults, like if a
-CAN device or an analog switch fails, but those should be low
-probability.
+other board). If its output fails stuck low (for instance from
+radiation aging) it holds the other board powered off. In hot standby
+that is a double fault: U24 would have to fail on a board that was
+already not working. In cold standby it is effectively a single point
+of failure, because the active board's U24 drives the power-off line
+continuously for the whole mission and must release when that board
+fails. The same applies to the U24 output driving ACTIVE1_N on board
+1, which must release so the RF switches move to board 2. Use the
+SN54SC6T06-SEP (radiation lot tested) for a cold-standby flight build.
 
 You could solve much of the aging issue by keeping the other board as
 a cold standby.  Something like when board 1 comes up it turns off
@@ -401,6 +402,11 @@ periodically to test it, of course.  And you would need ground
 commands to tell board 1 to let board 2 take over.  You do want
 multiple ways to tell if the other board has failed before powering it
 off.
+
+Note that in this mode the active board's U24 holds both HW\_POWER\_OFF
+and ACTIVE\_N asserted for the whole mission, under bias, which is the
+worst case for radiation aging. U24 must still release when that board
+fails, so the rad-tolerant part is strongly suggested for this mode.
 
 This strategy would increase MTTF closer to 2, since a powered off
 part generally ages much slower due to radiation compared to a powered
@@ -910,7 +916,7 @@ The signal for this are:
     turned off, FAULT will not be pulled low.
 
 The ACTIVE and HW\_POWER\_OFF dual-board controls are latch up
-protected with open drain buffer, so can only work one way.  If used
+protected with open drain buffers, so can only work one way.  If used
 for a different purpose, be aware that FAULT and OTHER\_PRESENCE
 inputs are not latch up protected.
 

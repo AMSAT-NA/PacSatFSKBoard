@@ -1204,6 +1204,10 @@ over from another, all state will be lost.  You could design it to
 transfer critical state information at times by powering up the
 inactive board and sending the data over CAN.
 
+The active board holds the power-off to the other board and ACTIVE
+lines asserted continuously in this mode; see the Fault Tolerance
+section of the ICD for why U24 should be the space-rated part.
+
 ## Hot Active/Standby State Machine
 
 The logic below is for the board being active or not.  For instance,
