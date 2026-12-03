@@ -1351,7 +1351,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 120.65) (xy 114.3 124.46)
+			(xy 114.3 118.11) (xy 114.3 119.38)
 		)
 		(stroke
 			(width 0)
@@ -1361,7 +1361,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 92.71) (xy 114.3 87.63)
+			(xy 114.3 97.79) (xy 114.3 96.52)
 		)
 		(stroke
 			(width 0)
@@ -1681,7 +1681,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 100.33) (xy 114.3 107.95)
+			(xy 114.3 105.41) (xy 114.3 107.95)
 		)
 		(stroke
 			(width 0)
@@ -2131,7 +2131,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 107.95) (xy 114.3 113.03)
+			(xy 114.3 107.95) (xy 114.3 110.49)
 		)
 		(stroke
 			(width 0)
@@ -3506,7 +3506,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 114.3 96.52 0)
+		(at 114.3 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3516,7 +3516,7 @@
 		(dnp no)
 		(uuid "5724033c-93ae-4005-b137-1c10e70f63ce")
 		(property "Reference" "R108"
-			(at 116.078 95.3516 0)
+			(at 116.078 100.4316 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3527,7 +3527,7 @@
 			)
 		)
 		(property "Value" "10kΩ"
-			(at 116.078 97.663 0)
+			(at 116.078 102.743 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3538,7 +3538,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 112.522 96.52 90)
+			(at 112.522 101.6 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3549,7 +3549,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 96.52 0)
+			(at 114.3 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3560,7 +3560,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 96.52 0)
+			(at 114.3 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3823,7 +3823,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 114.3 87.63 0)
+		(at 114.3 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3831,10 +3831,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6deb061b-9517-4a5d-90f4-5dd863548ce9")
 		(property "Reference" "#PWR0288"
-			(at 114.3 91.44 0)
+			(at 114.3 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3844,18 +3843,19 @@
 				)
 			)
 		)
-		(property "Value" "+5VAL"
-			(at 114.3 82.55 0)
+		(property "Value" "+5Vext"
+			(at 110.49 92.964 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 87.63 0)
+			(at 114.3 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3866,7 +3866,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 87.63 0)
+			(at 114.3 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3877,7 +3877,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 87.63 0)
+			(at 114.3 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4381,7 +4381,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 114.3 116.84 0)
+		(at 114.3 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4391,7 +4391,7 @@
 		(dnp no)
 		(uuid "8fc13d31-3c17-40f5-b17e-19ba40c473ab")
 		(property "Reference" "R101"
-			(at 116.078 115.6716 0)
+			(at 116.078 113.1316 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4402,7 +4402,7 @@
 			)
 		)
 		(property "Value" "18kΩ"
-			(at 116.078 117.983 0)
+			(at 116.078 115.443 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4413,7 +4413,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 112.522 116.84 90)
+			(at 112.522 114.3 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4424,7 +4424,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 116.84 0)
+			(at 114.3 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4435,7 +4435,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 116.84 0)
+			(at 114.3 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5633,7 +5633,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 114.3 124.46 0)
+		(at 114.3 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5643,7 +5643,7 @@
 		(dnp no)
 		(uuid "e87ec876-fb6a-4357-a99a-ac78c13e6b5e")
 		(property "Reference" "#PWR0267"
-			(at 114.3 130.81 0)
+			(at 114.3 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5654,7 +5654,8 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 114.427 128.8542 0)
+			(at 114.427 123.7742 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5664,7 +5665,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 124.46 0)
+			(at 114.3 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5675,7 +5676,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 124.46 0)
+			(at 114.3 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5686,7 +5687,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 124.46 0)
+			(at 114.3 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

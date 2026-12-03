@@ -4931,3 +4931,6 @@ about radiation tolerance, and a failure of one of these could be
 fatal to the entire mission.  The buffers will have better radiation
 resistance and a space-rated part is a drop-in replacement to be more
 sure.
+
+Switch the ACTIVE\_N pullup to +5Vext so a failure of +5VAL won't
+affect that pull up.  A small gain, but an easy change.
