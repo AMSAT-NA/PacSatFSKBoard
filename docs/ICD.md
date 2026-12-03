@@ -385,11 +385,12 @@ failure:
 That leaves U24 (the buffer driving the HW\_POWER\_OFF line to the
 other board).  If it fails as a short (like due to radiation aging) it
 would hold the other board powered off continuously.  But it's still a
-double fault, Q2 would have to fail on a board that was not working or
-became non-functional to cause both boards to fail.  And U24 has an
-option for a rad-hardened part.  It also leaves a few propagated
-faults, like if a CAN device or an analog switch fails, but those
-should be low probability.
+double fault, U24 would have to fail on a board that was not working
+or became non-functional to cause both boards to fail.  And U24 has an
+option for a rad-hardened part to reduce the possibility of radiation
+induced failure.  It also leaves a few propagated faults, like if a
+CAN device or an analog switch fails, but those should be low
+probability.
 
 You could solve much of the aging issue by keeping the other board as
 a cold standby.  Something like when board 1 comes up it turns off
@@ -909,9 +910,9 @@ The signal for this are:
     turned off, FAULT will not be pulled low.
 
 The ACTIVE and HW\_POWER\_OFF dual-board controls are latch up
-protected with MOSFETs, so can only work one way.  If used for a
-different purpose, be aware that FAULT and OTHER\_PRESENCE inputs are
-not latch up protected.
+protected with open drain buffer, so can only work one way.  If used
+for a different purpose, be aware that FAULT and OTHER\_PRESENCE
+inputs are not latch up protected.
 
 ### PC104 Pin Disconnects
 
