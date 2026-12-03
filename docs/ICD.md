@@ -389,9 +389,11 @@ that is a double fault: U24 would have to fail on a board that was
 already not working. In cold standby it is effectively a single point
 of failure, because the active board's U24 drives the power-off line
 continuously for the whole mission and must release when that board
-fails. The same applies to the U24 output driving ACTIVE1_N on board
+fails. The same applies to the U24 output driving ACTIVE1\_N on board
 1, which must release so the RF switches move to board 2. Use the
 SN54SC6T06-SEP (radiation lot tested) for a cold-standby flight build.
+It also leaves a few propagated faults, like if a CAN device or an
+analog switch fails, but those should be low probability.
 
 You could solve much of the aging issue by keeping the other board as
 a cold standby.  Something like when board 1 comes up it turns off
