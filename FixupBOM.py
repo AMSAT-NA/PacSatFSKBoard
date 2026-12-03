@@ -185,7 +185,7 @@ value_to_partnum_xlats_1a = {
     ('1kΩ@100MHz',	'0603'): ('Vanguard',	'RFB0603-102KS-4'),
     ('1kΩ@100MHz',	'0805'): ('Vanguard',	'RFB0805-102KS-4'),
 
-    ('SN74LVC1G08B-EP', 'SOT-23-5'): ('TI', 'SN54SC1G08-SEP'),
+    ('CLVC1G08BMDBVREP', 'SOT-23-5'): ('TI', 'SN54SC1G08MDBVTSEP'),
     ('SN74LV6T06PWREP', 'TSSOP14_PW_TEX'): ('TI', 'SN54SC6T06MPWTSEP'),
 }
 

@@ -8821,7 +8821,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74LVC1G08B-EP"
+		(property "Value" "CLVC1G08BMDBVREP"
 			(at 307.34 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
