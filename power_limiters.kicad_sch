@@ -14,6 +14,129 @@
 		(comment 3 "Licensed under CERN-OHL-W version 2")
 	)
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1792,6 +1915,12 @@
 		(uuid "11d78026-c9bf-4ac3-9e9b-5c98f9234594")
 	)
 	(junction
+		(at 250.19 21.59)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "128127b1-856c-40c8-ae3f-53e7fcd5c003")
+	)
+	(junction
 		(at 68.58 171.45)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1880,6 +2009,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6f83bd82-ef3a-42f7-b3d2-ebb1ca082ac4")
+	)
+	(junction
+		(at 255.27 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7789dcf6-ab56-47f0-b6ef-eb05ddfee21f")
 	)
 	(junction
 		(at 137.16 168.91)
@@ -2083,7 +2218,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 53.34) (xy 269.24 53.34)
+			(xy 269.24 53.34) (xy 271.78 53.34)
 		)
 		(stroke
 			(width 0)
@@ -2140,6 +2275,16 @@
 			(type default)
 		)
 		(uuid "181cf8d4-74b8-49f5-bd8b-1ec349a264b4")
+	)
+	(wire
+		(pts
+			(xy 250.19 21.59) (xy 231.14 21.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18f57139-afd3-4e68-ad1a-547e0b7697c8")
 	)
 	(wire
 		(pts
@@ -2280,6 +2425,16 @@
 			(type default)
 		)
 		(uuid "2e20ceec-476f-4b14-98b4-4d4086130785")
+	)
+	(wire
+		(pts
+			(xy 115.57 92.71) (xy 129.54 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e685f31-e6a9-4457-ba27-cbbb3a2b1074")
 	)
 	(wire
 		(pts
@@ -2493,7 +2648,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 73.66) (xy 264.16 73.66)
+			(xy 247.65 73.66) (xy 255.27 73.66)
 		)
 		(stroke
 			(width 0)
@@ -2563,7 +2718,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 38.1) (xy 113.03 38.1)
+			(xy 113.03 38.1) (xy 129.54 38.1)
 		)
 		(stroke
 			(width 0)
@@ -2643,7 +2798,7 @@
 	)
 	(wire
 		(pts
-			(xy 260.35 21.59) (xy 231.14 21.59)
+			(xy 260.35 21.59) (xy 250.19 21.59)
 		)
 		(stroke
 			(width 0)
@@ -2943,7 +3098,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 168.91) (xy 120.65 168.91)
+			(xy 120.65 168.91) (xy 137.16 168.91)
 		)
 		(stroke
 			(width 0)
@@ -3133,16 +3288,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 92.71) (xy 115.57 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be1165a2-49cd-4e4f-b54c-11dfbfdd3028")
-	)
-	(wire
-		(pts
 			(xy 115.57 45.72) (xy 115.57 43.18)
 		)
 		(stroke
@@ -3223,6 +3368,16 @@
 	)
 	(wire
 		(pts
+			(xy 255.27 73.66) (xy 264.16 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da9bcdc2-409b-4b11-b2e6-02f2bb34dd90")
+	)
+	(wire
+		(pts
 			(xy 38.1 52.07) (xy 38.1 49.53)
 		)
 		(stroke
@@ -3253,7 +3408,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 53.34) (xy 259.08 53.34)
+			(xy 254 53.34) (xy 261.62 53.34)
 		)
 		(stroke
 			(width 0)
@@ -3607,7 +3762,7 @@
 	)
 	(global_label "3.3V_ILM"
 		(shape input)
-		(at 269.24 53.34 0)
+		(at 271.78 53.34 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3617,7 +3772,7 @@
 		)
 		(uuid "75a188c7-be1f-4e6a-b203-a6ca3f69589f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 281.8338 53.34 0)
+			(at 284.3738 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6242,7 +6397,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 262.89 53.34 90)
+		(at 265.43 53.34 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6252,7 +6407,7 @@
 		(dnp no)
 		(uuid "3bd434e6-c137-4233-ba99-66ce3ad168e9")
 		(property "Reference" "R110"
-			(at 265.43 50.8 90)
+			(at 267.97 50.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6263,7 +6418,7 @@
 			)
 		)
 		(property "Value" "100kΩ"
-			(at 265.43 48.895 90)
+			(at 267.97 48.895 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6274,7 +6429,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 262.89 55.118 90)
+			(at 265.43 55.118 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6285,7 +6440,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 262.89 53.34 0)
+			(at 265.43 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6295,7 +6450,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 262.89 53.34 0)
+			(at 265.43 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7870,6 +8025,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 255.27 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a096a6d8-9591-46b3-981e-e9c0b706f973")
+		(property "Reference" "TP3"
+			(at 254 68.072 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 257.81 71.6279 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
+			(at 260.35 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 260.35 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 255.27 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0673025a-c85a-4ce5-83e5-ed7fc50cc928")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/00000000-0000-0000-0000-00005a0ea76a/c3879c9c-e3de-4d40-a3e3-f7fd281b7d00"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 129.54 86.36 0)
 		(mirror y)
@@ -8581,6 +8815,85 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/00000000-0000-0000-0000-00005a0ea76a/c3879c9c-e3de-4d40-a3e3-f7fd281b7d00"
 					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 250.19 21.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c5f49eb9-0896-4394-bcf9-4bb7fb6cb29d")
+		(property "Reference" "TP1"
+			(at 248.92 16.002 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 252.73 19.5579 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
+			(at 255.27 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 250.19 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3de9dd8f-ced3-4e6e-ae62-8223da37c54a")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/00000000-0000-0000-0000-00005a0ea76a/c3879c9c-e3de-4d40-a3e3-f7fd281b7d00"
+					(reference "TP1")
 					(unit 1)
 				)
 			)

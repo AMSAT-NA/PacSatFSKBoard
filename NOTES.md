@@ -4934,3 +4934,5 @@ sure.
 
 Switch the ACTIVE\_N pullup to +5Vext so a failure of +5VAL won't
 affect that pull up.  A small gain, but an easy change.
+
+Add test points on the major power rails.
