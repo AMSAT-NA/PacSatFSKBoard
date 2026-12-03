@@ -116,9 +116,9 @@ board.  These are:
   reset it.  Software should monitor the ANT\_POW\_FLT\_N fault line.
   
 * There is a 2A capable 3.3V power supply over the antenna control
-  connector switched by a MOSFET.  This is derived directly from
-  REG\_3V3.  This is for powering the antenna device and for the burn
-  wire.
+  connector switched by a power limiter.  This is derived directly
+  from 3.3V\_IN.  This is for powering the antenna device and for the
+  burn wire.
 
 In addition, each AX5043 has a separate power control line from the
 CPU.
@@ -382,13 +382,14 @@ failure:
   If you can get a dual band antenna, you could use the diplexer on
   the board to cut the number of antennas.
 
-That leaves Q2 (the MOSFET driving the HW\_POWER\_OFF line on the
+That leaves U24 (the buffer driving the HW\_POWER\_OFF line to the
 other board).  If it fails as a short (like due to radiation aging) it
 would hold the other board powered off continuously.  But it's still a
 double fault, Q2 would have to fail on a board that was not working or
-became non-functional to cause both boards to fail.  It also leaves a
-few propagated faults, like if a CAN device or an analog switch fails,
-but those should be low probability.
+became non-functional to cause both boards to fail.  And U24 has an
+option for a rad-hardened part.  It also leaves a few propagated
+faults, like if a CAN device or an analog switch fails, but those
+should be low probability.
 
 You could solve much of the aging issue by keeping the other board as
 a cold standby.  Something like when board 1 comes up it turns off

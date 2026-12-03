@@ -324,23 +324,10 @@ USB section above for details.  It is off by default.
 You can power the board separately and use the USB section at the same
 time as long as you don't enable GPIO9 on the USB chip.
 
-The 5V will experience some power drop due to the MOSFETs used to
+The 5V will experience some power drop due to the ideal diodes used to
 switch power on.  At 1A it will sag about 0.24V.  The 3.3V power is
 boosted a bit in the USB power converter and will range from 3.2V to
 3.4V.
-
-The design has one minor flaw on version 3 boards.  If the USB is
-powered, then the 5V\_IN main power rail will have about 4.2-4.5V on
-it.  This is harmless, but annoying.  This is due to a feedback loop
-with the power going out of the 5V USB power MOSFETs going into the
-resistor that pulls the gates up and shuts off the power.  The voltage
-will be held right below the cutoff of the 5V MOSFET gates.  The 3.3V
-MOSFET gates will be shut off, their cutoff is in the 2.8V range, so
-it powers off the main circuitry on the board, but you will see the
-power LED and a few things will be powered.  If power is applied to
-the main rails from elsewhere, it will pull op the 5V MOSFET gates and
-shut them off, so it's safe to power both separately.  This is fixed
-on version 4 and later boards by using a switched ideal diode.
 
 On version 4 and later boards, the chip used to switch power to the
 main power bus has a current monitor on it.  This is connected to two

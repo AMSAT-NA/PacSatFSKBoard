@@ -4925,3 +4925,12 @@ Add a capacitor and resistor to deglitch HW\_POWER\_OFF\_N.
 Remove HW\_POWER\_OFF\_FILT\_N from the 1.2V power converter's enable.
 The 3.3V power limiter already has an enable that will shut this off,
 so it's not necessary.
+
+## 2026-12-03
+
+Switch to a open drain buffers to drive and receive the inter-board
+active/standby lines.  It turns out standard MOSFETs are not very good
+about radiation tolerance, and a failure of one of these could be
+fatal to the entire mission.  The buffers will have better radiation
+resistance and a space-rated part is a drop-in replacement to be more
+sure.

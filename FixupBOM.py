@@ -186,6 +186,7 @@ value_to_partnum_xlats_1a = {
     ('1kΩ@100MHz',	'0805'): ('Vanguard',	'RFB0805-102KS-4'),
 
     ('SN74LVC1G08B-EP', 'SOT-23-5'): ('TI', 'SN54SC1G08-SEP'),
+    ('SN74LV6T06PWREP', 'TSSOP14_PW_TEX'): ('TI', 'SN54SC6T06MPWTSEP'),
 }
 
 # General passive parts.
@@ -349,6 +350,7 @@ other_components = {
     ('TPS259470LRPW', 'RPW0010A-MFG'): None,
     ('REF3130AQDBZRQ1', 'SOT-23'): None,
     ('CLVC1GX04MDRLREP', 'DRL6'): None,
+    ('SN74LV6T06PWREP', 'TSSOP14_PW_TEX'): None,
 }
 
 used = {}
