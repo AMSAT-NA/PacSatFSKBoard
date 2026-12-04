@@ -1075,6 +1075,16 @@
 		)
 		(uuid "92da1a80-efe4-4f93-9f75-a2ca23c858d1")
 	)
+	(text "All resistors here\nthick film for better\nESD handling."
+		(exclude_from_sim no)
+		(at 115.824 106.172 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "ac58a3ee-1a44-496a-963e-31e7e3986894")
+	)
 	(junction
 		(at 160.02 66.04)
 		(diameter 0)
