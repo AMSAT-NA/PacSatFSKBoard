@@ -1347,6 +1347,6 @@ using the CPU’s internal pull-ups.
 MRAM should be checksummed.
 
 To power off the other board, you must drive both
-OTHER\_HW\_POWER\_OFF1\_N and OTHER\_HW\_POWER\_OFF2_N low. Write the
+OTHER\_HW\_POWER\_OFF1\_N and OTHER\_HW\_POWER\_OFF2\_N low. Write the
 output data register high before switching the pins to outputs to
 avoid glitching the lines.

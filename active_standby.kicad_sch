@@ -1135,7 +1135,7 @@
 		)
 		(uuid "66ca2b0b-d11d-4a63-b85f-255b14c5a994")
 	)
-	(text "The OTHER_HW_POWER_OFF_N line requires\nboth OTHER_HW_POWER_OFF and\nOTHER_HW_POWER_OFF2 to be driven to\npush it low, for redundancy."
+	(text "The OTHER_HW_POWER_OFF_N line requires\nboth OTHER_HW_POWER_OFF1_N and\nOTHER_HW_POWER_OFF2_N to be driven low\nto push it low, for redundancy."
 		(exclude_from_sim no)
 		(at 192.786 63.754 0)
 		(effects
@@ -1145,7 +1145,7 @@
 		)
 		(uuid "80eded4a-400a-4e6b-b111-615d735a189f")
 	)
-	(text "Prevent signal latch up on the inputs and outputs\ngoing to the other board.  It appears when the board\nis powered down, signals can go into latchup.  For\ninstance, OTHER_HW_POWER_OFF can be pulled to\nground and mess things up.  Prevent latch up from\ncausing problems using the open drain drivers that\nare always powered."
+	(text "Prevent signal latch up on the inputs and outputs\ngoing to the other board.  It appears when the board\nis powered down, signals can go into latchup.  For\ninstance, OTHER_HW_POWER_OFF[12] can be pulled to\nground and mess things up.  Prevent latch up from\ncausing problems using the open drain drivers that\nare always powered."
 		(exclude_from_sim no)
 		(at 241.808 154.686 0)
 		(effects
