@@ -5085,6 +5085,12 @@
 		(uuid "3b5a1f9f-8a16-4385-adac-5c017297884f")
 	)
 	(junction
+		(at 240.03 251.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3c0d3a8a-cead-4072-bd79-4b5f40e9afb6")
+	)
+	(junction
 		(at 353.06 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5259,6 +5265,12 @@
 		(uuid "a034aa39-bbd6-46c3-b1a6-dec33c63f7b3")
 	)
 	(junction
+		(at 289.56 251.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a2eb3efb-dbb8-4986-bfc8-8c5138aa4364")
+	)
+	(junction
 		(at 135.89 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5299,12 +5311,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bfbec36d-765f-4241-aee8-f18f9f056dc8")
-	)
-	(junction
-		(at 237.49 251.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c15417e1-47a4-4ddf-b837-69d8115b7728")
 	)
 	(junction
 		(at 240.03 30.48)
@@ -5532,7 +5538,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 251.46) (xy 252.73 251.46)
+			(xy 227.33 251.46) (xy 240.03 251.46)
 		)
 		(stroke
 			(width 0)
@@ -6462,6 +6468,16 @@
 	)
 	(wire
 		(pts
+			(xy 287.02 251.46) (xy 289.56 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4819fb0d-eb96-48e0-80dd-379f3f641171")
+	)
+	(wire
+		(pts
 			(xy 140.97 111.76) (xy 140.97 127)
 		)
 		(stroke
@@ -6619,16 +6635,6 @@
 			(type default)
 		)
 		(uuid "5156be90-e4fd-4273-bc18-25f2837dce40")
-	)
-	(wire
-		(pts
-			(xy 293.37 251.46) (xy 293.37 255.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "51ba6e14-548d-4144-90a9-3c467e707418")
 	)
 	(wire
 		(pts
@@ -6932,6 +6938,16 @@
 	)
 	(wire
 		(pts
+			(xy 240.03 241.3) (xy 240.03 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69b42390-10e1-4de9-9055-efd194d64351")
+	)
+	(wire
+		(pts
 			(xy 135.89 74.93) (xy 135.89 67.31)
 		)
 		(stroke
@@ -6972,6 +6988,16 @@
 	)
 	(wire
 		(pts
+			(xy 240.03 232.41) (xy 240.03 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e2c993d-23ad-4711-853f-c7e10de747d7")
+	)
+	(wire
+		(pts
 			(xy 149.86 132.08) (xy 135.89 132.08)
 		)
 		(stroke
@@ -6979,16 +7005,6 @@
 			(type default)
 		)
 		(uuid "6e68cac5-b372-40d6-b0a2-eb81b4274c76")
-	)
-	(wire
-		(pts
-			(xy 287.02 251.46) (xy 293.37 251.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fddd4bc-589a-4331-9762-21f56433792a")
 	)
 	(wire
 		(pts
@@ -7672,6 +7688,16 @@
 	)
 	(wire
 		(pts
+			(xy 289.56 251.46) (xy 289.56 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9499ef3f-876a-4fe9-bad4-bd12a0d6def3")
+	)
+	(wire
+		(pts
 			(xy 317.5 154.94) (xy 317.5 160.02)
 		)
 		(stroke
@@ -7942,7 +7968,7 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 243.84) (xy 289.56 259.08)
+			(xy 289.56 243.84) (xy 289.56 251.46)
 		)
 		(stroke
 			(width 0)
@@ -8372,6 +8398,16 @@
 	)
 	(wire
 		(pts
+			(xy 240.03 251.46) (xy 252.73 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8aee6a0-4bfe-4029-9d52-83475ccac354")
+	)
+	(wire
+		(pts
 			(xy 287.02 106.68) (xy 325.12 106.68)
 		)
 		(stroke
@@ -8712,16 +8748,6 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 251.46) (xy 237.49 251.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dde5a5be-526d-4f2e-baaf-e97f13f2d4e5")
-	)
-	(wire
-		(pts
 			(xy 325.12 106.68) (xy 325.12 107.95)
 		)
 		(stroke
@@ -8749,16 +8775,6 @@
 			(type default)
 		)
 		(uuid "e09e1c61-f0ba-4063-8457-4487ba664c85")
-	)
-	(wire
-		(pts
-			(xy 237.49 264.16) (xy 237.49 262.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0c1590c-df1e-4c08-991e-d9fe6aee0caa")
 	)
 	(wire
 		(pts
@@ -8949,16 +8965,6 @@
 			(type default)
 		)
 		(uuid "ea1bd0c8-ff3a-453f-925c-92dc3b8307a9")
-	)
-	(wire
-		(pts
-			(xy 237.49 251.46) (xy 237.49 255.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb2a3fef-09ce-4139-a419-0d76d6da7b8b")
 	)
 	(wire
 		(pts
@@ -9428,7 +9434,7 @@
 			)
 		)
 	)
-	(global_label "OTHER_HW_POWER_OFF"
+	(global_label "OTHER_HW_POWER_OFF1_N"
 		(shape input)
 		(at 125.73 119.38 180)
 		(fields_autoplaced yes)
@@ -9440,7 +9446,7 @@
 		)
 		(uuid "0e424367-078a-43d3-a7af-b1d3ce27f10b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 96.88 119.38 0)
+			(at 92.6709 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11420,7 +11426,7 @@
 			)
 		)
 	)
-	(global_label "OTHER_HW_POWER_OFF2"
+	(global_label "OTHER_HW_POWER_OFF2_N"
 		(shape input)
 		(at 254 264.16 0)
 		(fields_autoplaced yes)
@@ -11432,7 +11438,7 @@
 		)
 		(uuid "ee605e8f-2460-4c9f-80b2-f4e4628b6507")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.3014 264.16 0)
+			(at 287.0591 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13808,7 +13814,6 @@
 	(symbol
 		(lib_id "PACSAT_DEV_misc:LED")
 		(at 271.78 251.46 0)
-		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13818,7 +13823,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005a2f9b2b")
 		(property "Reference" "D4"
-			(at 276.606 249.428 0)
+			(at 266.954 249.428 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13828,7 +13833,7 @@
 			)
 		)
 		(property "Value" "YELLOW LED"
-			(at 268.605 248.285 0)
+			(at 274.955 248.285 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15138,83 +15143,6 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
 					(reference "TH2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 293.37 255.27 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0c0f78f1-3dab-47fd-8f5f-6c5397ee3d14")
-		(property "Reference" "#PWR0164"
-			(at 293.37 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 293.497 259.6642 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 293.37 255.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 293.37 255.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 293.37 255.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "313cbe1d-a3fc-4f81-923b-ac20c9e5621e")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
-					(reference "#PWR0164")
 					(unit 1)
 				)
 			)
@@ -16700,83 +16628,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 237.49 264.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2f364778-f09b-480d-acab-51f39e76a351")
-		(property "Reference" "#PWR0148"
-			(at 237.49 270.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 237.617 268.5542 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 237.49 264.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 237.49 264.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 237.49 264.16 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0ccf19d8-a878-4e98-8c88-6f8b6cd76bb6")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
-					(reference "#PWR0148")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 254 34.29 0)
 		(unit 1)
@@ -17552,7 +17403,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 237.49 259.08 0)
+		(at 240.03 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17562,7 +17413,7 @@
 		(dnp no)
 		(uuid "58829791-d94d-4200-a346-0e381075e5e9")
 		(property "Reference" "R53"
-			(at 231.775 257.81 0)
+			(at 234.315 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17573,7 +17424,7 @@
 			)
 		)
 		(property "Value" "10kΩ"
-			(at 230.886 259.588 0)
+			(at 233.426 237.998 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17584,7 +17435,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 235.712 259.08 90)
+			(at 238.252 237.49 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17595,7 +17446,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 259.08 0)
+			(at 240.03 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17605,7 +17456,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 237.49 259.08 0)
+			(at 240.03 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19178,6 +19029,83 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
 					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 240.03 232.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "916cbed5-61aa-49b7-a146-ddb8adc9cc28")
+		(property "Reference" "#PWR0148"
+			(at 240.03 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 240.03 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 240.03 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c80d2a0b-e1d7-4752-a02f-ea369f27d4fb")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
+					(reference "#PWR0148")
 					(unit 1)
 				)
 			)
