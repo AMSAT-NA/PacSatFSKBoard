@@ -4952,7 +4952,7 @@ better part that has drop-in rad-hardened alternative.
 The previous change means that +5VAL is not necessary.  Switch
 everything on that to +5Vext.
 
-Add a OTHER\_HW\_POWER\_OFF2\_ line and change OTHER\_HW\_POWER\_OFF
+Add a OTHER\_HW\_POWER\_OFF2\_N line and change OTHER\_HW\_POWER\_OFF
 to OTHER\_HW\_POWER\_OFF1\_N.  Both negative logic, so that's a
 change.  And both must be driven to power off the other board.  This
 adds an element of redundancy.  The new line is shared with the yellow

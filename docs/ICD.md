@@ -378,8 +378,8 @@ failure:
   If you can get a dual band antenna, you could use the diplexer on
   the board to cut the number of antennas.
 
-That leaves U24 (the buffer driving the HW\_POWER\_OFF line to the
-other board). If its output fails stuck low (for instance from
+That leaves U24 (the buffer driving the OTHER\_HW\_POWER\_OFF_N line
+to the other board). If its output fails stuck low (for instance from
 radiation aging) it holds the other board powered off. In hot standby
 that is a double fault: U24 would have to fail on a board that was
 already not working. In cold standby it is effectively a single point
@@ -390,6 +390,9 @@ fails. The same applies to the U24 output driving ACTIVE1\_N on board
 SN54SC6T06-SEP (radiation lot tested) for a cold-standby flight build.
 It also leaves a few propagated faults, like if a CAN device or an
 analog switch fails, but those should be low probability.
+
+To power off the other board, two lines must be driven from the
+processor to U24 so a single stuck line cannot do this.
 
 You could solve much of the aging issue by keeping the other board as
 a cold standby.  Something like when board 1 comes up it turns off
@@ -1342,3 +1345,8 @@ The I2C bus is only connected to the external bus while the CPU is up,
 using the CPU’s internal pull-ups.
 
 MRAM should be checksummed.
+
+To power off the other board, you must drive both
+OTHER\_HW\_POWER\_OFF1\_N and OTHER\_HW\_POWER\_OFF2_N low. Write the
+output data register high before switching the pins to outputs to
+avoid glitching the lines.
