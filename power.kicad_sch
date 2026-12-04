@@ -3064,9 +3064,9 @@
 		)
 		(uuid "c79d4c47-53a0-4ebc-ac49-4e23e11cf2fe")
 	)
-	(text "Deglitch this line."
+	(text "Deglitch this line.  100nF\nshould give around 65uS of\ndelay."
 		(exclude_from_sim no)
-		(at 224.282 37.592 0)
+		(at 227.33 35.814 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -7619,7 +7619,7 @@
 				)
 			)
 		)
-		(property "Value" "10nF"
+		(property "Value" "100nF"
 			(at 224.536 54.864 90)
 			(show_name no)
 			(do_not_autoplace no)

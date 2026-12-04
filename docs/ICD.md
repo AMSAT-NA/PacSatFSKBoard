@@ -1373,7 +1373,7 @@ general really for any issue, not just I2C.  It would be better to
 have the EPS communicate using the dual CAN busses, if possible.  Hold
 the number of kill decisions in MRAM and use that for decision making.
 
-In a dual board configuration, If both boards fail to reach the EPS,
+In a dual board configuration, if both boards fail to reach the EPS,
 the problem is probably the bus or the EPS itself, so the boards
 should keep alternating rather than one locking the other out
 permanently, in case the fault is transient.

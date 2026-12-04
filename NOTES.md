@@ -248,13 +248,11 @@ Bench tests to perform:
   (C197.1), triggering on any low-going edge.  Repeatedly cycle
   board 1 through power on and off (both slow and fast supply ramps),
   TMS570 resets, and watchdog resets, with the TMS570 pins both
-  driven and tri-stated.  U24's 2A/6A inputs float near the
-  threshold while +3.3V is ramping, so short pulses on node N (U24
-  2Y/6Y/5A) are possible.  Pass if no low pulse lasts long enough to
-  pull C197.1 below U5's VIL (0.8V), which takes about 6.5us of
-  continuous low through R232/C197.  Also probe node N directly to
-  see how big any glitches are, to judge the margin.  If glitches come
-  close, add 100k pull-downs on U24 2A and 6A, or increase C197.
+  driven and tri-stated.  Pass if no low pulse lasts long enough to
+  pull C197.1 below U5's VIL (0.8V), which takes about 65us of
+  continuous low through R232/C197.  Also probe node N (U24
+  2Y/6Y/5A) directly to see how big any glitches are, to judge the
+  margin.  If glitches come close, increase C197.
 
 ## PA Options
 
