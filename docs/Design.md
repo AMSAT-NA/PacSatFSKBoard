@@ -623,6 +623,12 @@ The active/standby switches are replaced with a resistor array and
 some working of FAULT and OTHER\_PRESENCE has changed.  Nothing
 should be functionally different from a software point of view.
 
+OTHER\_HW\_POWER\_OFF now has a companion OTHER\_HW\_POWER\_OFF2 that
+must both be asserted to power off the other board.  The new line is
+shared with the yellow LED, so the function of the yellow LED line
+changes.  The yellow LED is also switched to be lit when high,
+not low.  So it becomes a "other board killed" indicator.
+
 # IO Connections on the PacSat AFSK processor
 
 These are the pins on the TMS570 processor, where they go, what they
@@ -659,7 +665,7 @@ used as a GPIO.
 |20		|OSCOUT					|						|  | |
 |21		|VSS					|						|  | |
 |22		|GIOA[7]				|AX5043\_IRQ\_RX3		|ID|Interrupt from AX5043 RX3 |
-|23		|N2HET1[01]				|						|OD|Yellow LED |
+|23		|N2HET1[01]				|OTHER\_HW\_POWER\_OFF2(1)	|OD|Yellow LED / 2nd other board power off |
 |24		|N2HET1[03]				|AX5043\_EN\_RX4		|OD|Power enable for AX5043 RX 4 |
 |25		|N2HET1[00]				|						|OD|Red LED |
 |26		|VCCIO					|						|  | |
@@ -793,8 +799,8 @@ used as a GPIO.
 	  * AX5043 select lines, which can feed back power when
 	    turned off and cause odd behavior.
 
-	  * The OTHER\_HW\_POWER\_OFF and ACTIVE lines, which must
-	    not glitch down on a reset.
+	  * The OTHER\_HW\_POWER\_OFF OTHER\_HW\_POWER\_OFF2 and
+	    ACTIVE lines, which must not glitch down on a reset.
 
 (2) - These lines must be pulled up on reset.  They are:
 

@@ -3246,6 +3246,16 @@
 		)
 		(uuid "d3602d58-4abf-44b7-9a95-14bf17ca573e")
 	)
+	(text "Thin film resistors on\nparts on the RF chain."
+		(exclude_from_sim no)
+		(at 339.344 147.066 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "d6164820-ddab-4b56-a819-45497a7aa1e8")
+	)
 	(text "Output impedance of the PA per the\nS-parms is 4.63Ω - j.508Ω ohms at 435MHz\nHowever, PAs don't quite work that way,\nyou really ahve to test and measure.\nThe 6mm trace between the PA and the\nmatch is 0.762mm wide, which results in\n0.75nH with 2pF, converting the\nimpedance.  Experimenting gave the\nabove values.  That translates to 5.5Ω\n- j4.5Ω from simulation, which is pretty\nclose.  It's getting 32dBm out of the\nPA per measurement.\n\n6.4nH and 14pF would be better, but there's\nno space rated 6.4nH available."
 		(exclude_from_sim no)
 		(at 212.09 201.676 0)

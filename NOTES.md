@@ -4951,3 +4951,10 @@ better part that has drop-in rad-hardened alternative.
 
 The previous change means that +5VAL is not necessary.  Switch
 everything on that to +5Vext.
+
+Add a OTHER\_HW\_POWER\_OFF2 line, both it and OTHER\_HW\_POWER\_OFF
+must be driven high to power off the other board.  This adds an
+element of redundancy.  The new line is shared with the yellow LED, so
+the function of the yellow LED line changes.  The yellow LED is also
+switched to be lit when high, not low.  So it becomes a "other board
+killed" indicator.
