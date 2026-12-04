@@ -243,6 +243,19 @@ Bench tests to perform:
   before Power\_Reset\_N releases at power up, as the U4 bias network
   (R146/R156/C190) takes a few ms to settle.
 
+* Kill line glitches: with two boards connected, scope board 2's
+  HW\_POWER\_OFF\_N (R117.2) and filtered HW\_POWER\_OFF\_FILT\_N
+  (C197.1), triggering on any low-going edge.  Repeatedly cycle
+  board 1 through power on and off (both slow and fast supply ramps),
+  TMS570 resets, and watchdog resets, with the TMS570 pins both
+  driven and tri-stated.  U24's 2A/6A inputs float near the
+  threshold while +3.3V is ramping, so short pulses on node N (U24
+  2Y/6Y/5A) are possible.  Pass if no low pulse lasts long enough to
+  pull C197.1 below U5's VIL (0.8V), which takes about 6.5us of
+  continuous low through R232/C197.  Also probe node N directly to
+  see how big any glitches are, to judge the margin.  If glitches come
+  close, add 100k pull-downs on U24 2A and 6A, or increase C197.
+
 ## PA Options
 
 Looking at different PAs, there's not a lot of options out there.

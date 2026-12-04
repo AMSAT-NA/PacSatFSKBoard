@@ -1292,6 +1292,18 @@
 		(uuid "89e9672b-38ce-4667-9d0e-e065610cd937")
 	)
 	(junction
+		(at 264.16 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "92202e07-8da2-487f-a07e-de416696d8cc")
+	)
+	(junction
+		(at 259.08 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9c49bf16-de67-4c69-93c0-a766e164277a")
+	)
+	(junction
 		(at 177.8 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1795,6 +1807,16 @@
 	)
 	(wire
 		(pts
+			(xy 264.16 134.62) (xy 264.16 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "673627f8-d7f2-4d62-95d6-b7819bda78c4")
+	)
+	(wire
+		(pts
 			(xy 238.76 106.68) (xy 238.76 114.3)
 		)
 		(stroke
@@ -1955,6 +1977,16 @@
 	)
 	(wire
 		(pts
+			(xy 259.08 111.76) (xy 259.08 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88c7e240-7609-479d-88d5-9502312fed91")
+	)
+	(wire
+		(pts
 			(xy 77.47 143.51) (xy 77.47 148.59)
 		)
 		(stroke
@@ -2025,7 +2057,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 133.35) (xy 264.16 137.16)
+			(xy 264.16 133.35) (xy 264.16 134.62)
 		)
 		(stroke
 			(width 0)
@@ -2565,6 +2597,16 @@
 	)
 	(wire
 		(pts
+			(xy 259.08 133.35) (xy 259.08 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5dd4609-8627-427d-8abe-60564ba030c3")
+	)
+	(wire
+		(pts
 			(xy 52.07 133.35) (xy 77.47 133.35)
 		)
 		(stroke
@@ -2602,6 +2644,16 @@
 			(type default)
 		)
 		(uuid "fe08c060-493d-4b34-9ce1-0c9fa74f57ff")
+	)
+	(wire
+		(pts
+			(xy 259.08 134.62) (xy 264.16 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "feb0679a-18dc-46fb-9225-14817e10e747")
 	)
 	(label "OTHER_HW_POWER_OFF_N"
 		(at 130.81 148.59 180)
@@ -5366,6 +5418,86 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470"
 					(reference "#PWR0296")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 259.08 129.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ab8a9281-9bca-4aea-a7f3-18e5bb4ba779")
+		(property "Reference" "R234"
+			(at 252.476 128.2446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100kΩ"
+			(at 251.206 130.302 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 257.302 129.54 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 259.08 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 259.08 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e6621814-64e4-486a-bb16-975f6ab98be8")
+		)
+		(pin "2"
+			(uuid "1c985ec6-fd7e-4be7-a190-ba041c1c1efc")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470"
+					(reference "R234")
 					(unit 1)
 				)
 			)
