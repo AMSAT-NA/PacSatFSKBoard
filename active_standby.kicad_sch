@@ -1135,7 +1135,7 @@
 		)
 		(uuid "66ca2b0b-d11d-4a63-b85f-255b14c5a994")
 	)
-	(text "The OTHER_HW_POWER_OFF_N line requires\nboth OTHER_HW_POWER_OFF1_N and\nOTHER_HW_POWER_OFF2_N to be driven low\nto push it low, for redundancy."
+	(text "The OTHER_HW_POWER_OFF_N line requires\nboth OTHER_HW_POWER_OFF1_N and\nOTHER_HW_POWER_OFF2_N to be driven low\nto push it low, for redundancy.\nThis circuit is not glitch-free, it will\nhave short glitches at power up and\npower down.  The receiving side should\nhave a deglitch filter in the 10uS or\nmore range."
 		(exclude_from_sim no)
 		(at 192.786 63.754 0)
 		(effects
