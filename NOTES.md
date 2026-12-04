@@ -12,6 +12,14 @@ some point.
 
 # TODO
 
+The +3.3VAL regulator is a single point of failure in the dual board
+system sharing an antenna.  Power supply devices are more susceptible
+to radiation than the RF switches, which are gallium based.  A space
+rated candidate is analog RHP51002, which has a commercial almost
+drop-in enhanced replacement LT3045 (two pins are switched, but VIOC
+is not functional on the LT3045, so it might be drop in with proper
+setup).
+
 Adding a conformal coating will change values, primarily the
 capacitance of things; this needs to be thought through.
 
