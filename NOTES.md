@@ -254,6 +254,22 @@ Bench tests to perform:
   2Y/6Y/5A) directly to see how big any glitches are, to judge the
   margin.  If glitches come close, increase C197.
 
+* Check the POWER\_ENABLE output line for oscillation when turning the
+  power on and off from the other board.  The glitch filter gives a
+  slow rise, which can cause oscillation on the output.  No reasonable
+  Schmitt trigger parts could be found that were space rated.
+  
+  If oscillation happens, the amount of hysteresis is set by R232 and
+  the 100k feedback resistor (call it Rf). You can raise it a lot
+  without a board change, as long as you stay inside two limits:
+
+  Line pulled low, Y high: A = 3.3 × R232 / (R232 + Rf). This must
+  stay under VIL, 0.8 V. So R232/Rf must be below about 0.32.
+
+  Line released, Y low: A = 3.21 × Rf / (Rf + R232 + 6.43k). This must
+  stay above VIH, 2.0 V. So Rf must be more than about 1.65 × (R232 +
+  6.43k).
+
 ## PA Options
 
 Looking at different PAs, there's not a lot of options out there.
@@ -4969,3 +4985,7 @@ change.  And both must be driven to power off the other board.  This
 adds an element of redundancy.  The new line is shared with the yellow
 LED, so the function of the yellow LED line changes.  The yellow
 becomes an "other board powered off" indicator.
+
+The deglitch input to U5 could cause oscillation because it's not a
+Schmitt trigger.  Modify the RC filter and add a feedback resistor to
+resist the oscillation.

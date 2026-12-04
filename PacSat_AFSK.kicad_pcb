@@ -103661,7 +103661,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "470Ω"
+		(property "Value" "4.7kΩ"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(uuid "8202edc0-e906-4885-8c71-fab0a32ed6f3")
@@ -115206,6 +115206,159 @@
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 		(layer "B.Cu")
+		(uuid "8a28dbd1-5a08-4d47-ac69-fa90a71316f1")
+		(at 63.53 -63.9 180)
+		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor handsolder")
+		(property "Reference" "R236"
+			(at 0.75 1.1 0)
+			(layer "B.SilkS")
+			(uuid "008c6d31-3465-4695-908a-5f4ef4100074")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "100kΩ"
+			(at 0 -1.17 0)
+			(layer "B.Fab")
+			(uuid "1f7403ed-9d6e-412e-8d7b-b3f66ec485dc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "87a642e3-35f0-453f-9f54-456d72885b98")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "58fdbc15-254c-4cd3-a450-84115642afb9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/00000000-0000-0000-0000-00005a0ea76a/479c8b6f-cea8-440a-a454-90047b5b4f60")
+		(sheetname "/Power/")
+		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.167621 0.380001)
+			(end 0.167621 0.380001)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "2c7b098e-5be9-4eb9-af7e-35cb485b41b9")
+		)
+		(fp_line
+			(start -0.167621 -0.380001)
+			(end 0.167621 -0.380001)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "63deed59-8e9c-40c3-9efb-2f9bf7803a38")
+		)
+		(fp_poly
+			(pts
+				(xy -1.11 -0.47) (xy 1.11 -0.47) (xy 1.11 0.47) (xy -1.11 0.47)
+			)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "ca2289ac-51e7-4c7a-90fd-5837dee5a5b0")
+		)
+		(fp_poly
+			(pts
+				(xy -0.525 -0.27) (xy 0.525 -0.27) (xy 0.525 0.27) (xy -0.525 0.27)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "e0ee19fb-f52f-4156-a4bb-3f74eacaec49")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(uuid "59a95487-7a8e-4e4e-ad71-dcde5af81cb7")
+			(effects
+				(font
+					(size 0.26 0.26)
+					(thickness 0.04)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.5975 0 180)
+			(size 0.715 0.64)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "POWER_ENABLE")
+			(pintype "passive")
+			(uuid "02aea1cd-612f-4369-b169-ba7b49b55203")
+		)
+		(pad "2" smd roundrect
+			(at 0.5975 0 180)
+			(size 0.715 0.64)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(U5-A)")
+			(pintype "passive")
+			(uuid "a09df247-45dc-42e1-b973-c3a84c1570d1")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(layer "B.Cu")
 		(uuid "8adfdff3-4833-432c-b0a1-1860ee345adb")
 		(at 31.69 -79.86)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
@@ -115683,7 +115836,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "10nF"
 			(at 0 -1.16 0)
 			(layer "B.Fab")
 			(uuid "ddadc067-ea5e-4103-8d17-3225a4c5ed4d")
@@ -142996,7 +143149,7 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R221"
-			(at 0 1.17 180)
+			(at -0.81 1.09 180)
 			(layer "B.SilkS")
 			(uuid "c87f72bc-f8b2-426e-b0ac-1ee35c2798f3")
 			(effects
@@ -198198,6 +198351,14 @@
 		(uuid "0d051280-b7d3-48b2-badf-10db765f3aca")
 	)
 	(segment
+		(start 64.6661 -64.4386)
+		(end 65.8889 -64.4386)
+		(width 0.1524)
+		(layer "B.Cu")
+		(net "POWER_ENABLE")
+		(uuid "3b71df70-7ccd-4ed7-9932-c784e9d9144a")
+	)
+	(segment
 		(start 66.94 -61.64)
 		(end 66.65 -61.93)
 		(width 0.1524)
@@ -198222,6 +198383,14 @@
 		(uuid "4ff251b3-2e28-4fca-91c8-ed593a62222d")
 	)
 	(segment
+		(start 65.8889 -64.4386)
+		(end 66.4375 -63.89)
+		(width 0.1524)
+		(layer "B.Cu")
+		(net "POWER_ENABLE")
+		(uuid "6d41e2cd-a76e-42b7-a559-b33accd93b35")
+	)
+	(segment
 		(start 66.4375 -63.89)
 		(end 66.4375 -62.5625)
 		(width 0.1524)
@@ -198236,6 +198405,14 @@
 		(layer "B.Cu")
 		(net "POWER_ENABLE")
 		(uuid "be8a224f-f045-4c38-aed7-d8389356c170")
+	)
+	(segment
+		(start 64.1275 -63.9)
+		(end 64.6661 -64.4386)
+		(width 0.1524)
+		(layer "B.Cu")
+		(net "POWER_ENABLE")
+		(uuid "c56f575e-fb4b-4380-b6f0-c35d17b2a471")
 	)
 	(segment
 		(start 66.65 -61.93)
@@ -222075,6 +222252,14 @@
 		(uuid "e93bba0b-eeca-49f9-b564-33c55583c168")
 	)
 	(segment
+		(start 62.8375 -63.9)
+		(end 61.7074 -62.7699)
+		(width 0.1524)
+		(layer "B.Cu")
+		(net "Net-(U5-A)")
+		(uuid "1332b2f4-a068-4287-a178-43677c109b77")
+	)
+	(segment
 		(start 69.7975 -74)
 		(end 69.7725 -74.025)
 		(width 0.1524)
@@ -222083,12 +222268,28 @@
 		(uuid "2bf767c9-0443-46cc-88d0-a1c5152bb084")
 	)
 	(segment
+		(start 61.7074 -61.912601)
+		(end 63.170001 -60.45)
+		(width 0.1524)
+		(layer "B.Cu")
+		(net "Net-(U5-A)")
+		(uuid "3be14c4e-3fd4-450a-b044-9107334eaa89")
+	)
+	(segment
 		(start 63.81 -60.001)
 		(end 63.95 -60.141)
 		(width 0.1524)
 		(layer "B.Cu")
 		(net "Net-(U5-A)")
 		(uuid "42985844-d6cd-47a6-83fd-778f3ca4a3c9")
+	)
+	(segment
+		(start 63.170001 -60.45)
+		(end 63.95 -60.45)
+		(width 0.1524)
+		(layer "B.Cu")
+		(net "Net-(U5-A)")
+		(uuid "5cdd85f6-4c6b-4303-b04a-8134d0b38780")
 	)
 	(segment
 		(start 69.7975 -72.96)
@@ -222121,6 +222322,22 @@
 		(layer "B.Cu")
 		(net "Net-(U5-A)")
 		(uuid "f477d9fd-d426-44f4-9108-fd778a0b9d2f")
+	)
+	(segment
+		(start 61.7074 -62.7699)
+		(end 61.7074 -61.912601)
+		(width 0.1524)
+		(layer "B.Cu")
+		(net "Net-(U5-A)")
+		(uuid "f52ca5c3-561f-46c3-b831-fd8b14e81dc8")
+	)
+	(segment
+		(start 62.9325 -63.9)
+		(end 62.8375 -63.9)
+		(width 0.1524)
+		(layer "B.Cu")
+		(net "Net-(U5-A)")
+		(uuid "f731c09c-6eb9-4f5b-8d73-2263af3ce7d4")
 	)
 	(segment
 		(start 63.81 -72.51)
@@ -288762,6 +288979,37 @@
 		)
 	)
 	(zone
+		(net "POWER_ENABLE")
+		(layer "B.Cu")
+		(hatch none 0.1)
+		(priority 30000)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(fill yes
+			(island_removal_mode 1)
+		)
+		(polygon
+			(pts
+				(xy 65.976951 -64.458312) (xy 65.869188 -64.350549) (xy 66.08 -63.794951) (xy 66.438207 -63.889293)
+				(xy 66.570048 -64.21)
+			)
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts
+				(xy 65.976951 -64.458312) (xy 65.869188 -64.350549) (xy 66.08 -63.794951) (xy 66.438207 -63.889293)
+				(xy 66.570048 -64.21)
+			)
+		)
+	)
+	(zone
 		(net "+3.3V")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -289784,6 +290032,37 @@
 				(xy 76.253195 -59.393351) (xy 76.253196 -59.393351) (xy 76.253199 -59.393353) (xy 76.333471 -59.449375)
 				(xy 76.333472 -59.449376) (xy 76.333473 -59.449378) (xy 76.333475 -59.449379) (xy 76.366847 -59.490842)
 				(xy 76.378834 -59.512837) (xy 76.385802 -59.518461)
+			)
+		)
+	)
+	(zone
+		(net "Net-(U5-A)")
+		(layer "B.Cu")
+		(hatch none 0.1)
+		(priority 30000)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(fill yes
+			(island_removal_mode 1)
+		)
+		(polygon
+			(pts
+				(xy 62.994072 -60.733692) (xy 62.886309 -60.625929) (xy 63.217595 -60.172595) (xy 63.494294 -60.125707)
+				(xy 63.309246 -60.770374)
+			)
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts
+				(xy 62.994072 -60.733692) (xy 62.886309 -60.625929) (xy 63.217595 -60.172595) (xy 63.494294 -60.125707)
+				(xy 63.309246 -60.770374)
 			)
 		)
 	)
@@ -294010,7 +294289,7 @@
 		(net "WATCHDOG_OUT_N")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30225)
+		(priority 30000)
 		(attr
 			(teardrop
 				(type padvia)
@@ -294031,14 +294310,7 @@
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 65.247534 -63.885971) (xy 65.248298 -63.885655) (xy 65.251206 -63.883922) (xy 65.552587 -63.638932)
-				(xy 65.555499 -63.635418) (xy 65.556529 -63.633513) (xy 65.557621 -63.625247) (xy 65.557328 -63.624012)
-				(xy 65.555798 -63.620406) (xy 65.486805 -63.512622) (xy 65.323405 -63.257352) (xy 65.320241 -63.254062)
-				(xy 65.317429 -63.252102) (xy 65.310739 -63.25) (xy 65.17503 -63.25) (xy 65.170555 -63.25089) (xy 65.169796 -63.251204)
-				(xy 65.167386 -63.252202) (xy 65.16201 -63.256701) (xy 65.066771 -63.405487) (xy 64.929382 -63.620122)
-				(xy 64.927721 -63.624365) (xy 64.92734 -63.626502) (xy 64.928897 -63.634692) (xy 64.929564 -63.635774)
-				(xy 64.932143 -63.638713) (xy 65.044958 -63.73042) (xy 65.233314 -63.883532) (xy 65.237351 -63.885665)
-				(xy 65.239719 -63.886371)
+				(xy 65.1663 -63.25) (xy 65.3187 -63.25) (xy 65.5625 -63.630875) (xy 65.2425 -63.891) (xy 64.9225 -63.630875)
 			)
 		)
 	)
@@ -301664,7 +301936,7 @@
 		(net "POWER_ENABLE")
 		(layer "B.Cu")
 		(hatch none 0.1)
-		(priority 30227)
+		(priority 30001)
 		(attr
 			(teardrop
 				(type padvia)
@@ -301685,11 +301957,7 @@
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 66.44488 -63.885) (xy 66.749394 -63.637464) (xy 66.753652 -63.629586) (xy 66.751868 -63.622077)
-				(xy 66.517151 -63.255392) (xy 66.509805 -63.250272) (xy 66.507297 -63.25) (xy 66.367703 -63.25)
-				(xy 66.35943 -63.253427) (xy 66.357849 -63.255392) (xy 66.261771 -63.405487) (xy 66.12313 -63.622078)
-				(xy 66.121557 -63.630893) (xy 66.125604 -63.637462) (xy 66.239958 -63.73042) (xy 66.43012 -63.885)
-				(xy 66.438701 -63.887559)
+				(xy 66.3613 -63.25) (xy 66.5137 -63.25) (xy 66.7575 -63.630875) (xy 66.4375 -63.891) (xy 66.1175 -63.630875)
 			)
 		)
 	)

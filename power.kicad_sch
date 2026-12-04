@@ -3003,6 +3003,16 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "U5 is not a Schmitt trigger, so\nthe slow input from the RC filter\ncould cause this to oscillate.\nR236 prevents this from happening."
+		(exclude_from_sim no)
+		(at 259.842 20.574 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "32b3394f-9dd2-4d76-8db6-d7af94106838")
+	)
 	(text "See comment on TH2."
 		(exclude_from_sim no)
 		(at 160.274 102.108 0)
@@ -3113,6 +3123,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1a3e2e25-6504-4a0a-9020-9f2a57819dc9")
+	)
+	(junction
+		(at 271.78 43.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2615383d-3b5d-43d5-a794-9f25f0881489")
 	)
 	(junction
 		(at 367.03 110.49)
@@ -3298,6 +3314,16 @@
 		)
 		(uuid "0b6a2263-3edd-43cc-85b1-a643b2541e60")
 	)
+	(wire
+		(pts
+			(xy 309.88 34.29) (xy 309.88 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0be71fd4-3073-44e2-bd92-88c1cc27603b")
+	)
 	(polyline
 		(pts
 			(xy 50.8 208.28) (xy 167.64 208.28)
@@ -3380,6 +3406,16 @@
 	)
 	(wire
 		(pts
+			(xy 271.78 34.29) (xy 271.78 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19865e11-71b5-4228-9aad-7053de03564a")
+	)
+	(wire
+		(pts
 			(xy 247.65 81.28) (xy 247.65 83.82)
 		)
 		(stroke
@@ -3457,6 +3493,16 @@
 			(type default)
 		)
 		(uuid "2c156f38-5270-4404-880a-fea3f880362b")
+	)
+	(wire
+		(pts
+			(xy 280.67 34.29) (xy 271.78 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fed215d-762f-42f9-acd5-591549f98b7e")
 	)
 	(wire
 		(pts
@@ -3750,7 +3796,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 43.18) (xy 280.67 43.18)
+			(xy 226.06 43.18) (xy 271.78 43.18)
 		)
 		(stroke
 			(width 0)
@@ -3817,6 +3863,16 @@
 			(type default)
 		)
 		(uuid "79f970ff-0077-424f-a37e-edf0182b4a36")
+	)
+	(wire
+		(pts
+			(xy 271.78 43.18) (xy 280.67 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ae99f24-bf87-4cad-aaa5-56e3ca893b19")
 	)
 	(wire
 		(pts
@@ -4187,6 +4243,16 @@
 			(type default)
 		)
 		(uuid "dda3a760-577c-428a-8a8a-0d35920a43cf")
+	)
+	(wire
+		(pts
+			(xy 288.29 34.29) (xy 309.88 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddf657a7-5bd6-4269-a343-f6a9603d5095")
 	)
 	(wire
 		(pts
@@ -6639,6 +6705,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 284.48 34.29 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "479c8b6f-cea8-440a-a454-90047b5b4f60")
+		(property "Reference" "R236"
+			(at 282.194 32.258 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100kΩ"
+			(at 282.194 36.83 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 284.48 32.512 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 284.48 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7ca5fc9c-08fb-4971-a1bc-8feb65dfaa4e")
+		)
+		(pin "2"
+			(uuid "4c9c7143-392e-421e-afc6-00d1aee0da04")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/00000000-0000-0000-0000-00005a0ea76a"
+					(reference "R236")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "PACSAT_ICs:TPS62A02AQDRLRQ1")
 		(at 104.14 166.37 0)
 		(unit 1)
@@ -7619,7 +7765,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "10nF"
 			(at 224.536 54.864 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8012,7 +8158,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470Ω"
+		(property "Value" "4.7kΩ"
 			(at 213.614 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9014,7 +9160,7 @@
 		(dnp no)
 		(uuid "f90ebaa4-195a-4d1e-b421-f6991a30b678")
 		(property "Reference" "U5"
-			(at 307.34 35.56 0)
+			(at 308.102 51.816 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9024,7 +9170,7 @@
 			)
 		)
 		(property "Value" "CLVC1G08BMDBVREP"
-			(at 307.34 38.1 0)
+			(at 308.102 54.356 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
