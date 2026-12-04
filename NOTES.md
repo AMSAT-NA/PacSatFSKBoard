@@ -12,8 +12,6 @@ some point.
 
 # TODO
 
-With the above done, +5.5VAL becomes somewhat unnecessary.  
-
 Adding a conformal coating will change values, primarily the
 capacitance of things; this needs to be thought through.
 
@@ -237,7 +235,7 @@ Bench tests to perform:
   the power leads.  Possibly back-feeding into the old USB section.
   Re-check on the new board under the same conditions (5V only, USB
   unplugged, near-field probe).  If still there, check the RTC (lift
-  R48 and D6) and the +5VAL chain (hold U35 ON low).
+  R48 and D6) and the +5Vext chain (hold U35 ON low).
 
 * Clock: check the clipped sine to CMOS converter (U4) at the TCXO
   minimum output level (0.8Vpp) and at temperature extremes for duty
@@ -961,7 +959,7 @@ Improved simulation shows that the RF input chain could be tweaked to
 improve performance.  Look at that. - Re-calculated and some values
 tweaked.
 
-Loot at how to hook the receiver and transmitter to the same antenna.
+Look at how to hook the receiver and transmitter to the same antenna.
 It looks like it could be done, perhaps, but it would require changes
 in the filtering and matching and would result in some loss. - A
 diplexer is now in place.
@@ -1449,10 +1447,10 @@ concern because of the ACTIVE1\_N line.  Some possible things to do:
 
 The +3.3VAL regulator is a single point of failure in the dual board
 system sharing an antenna.  Power supply devices are more susceptible
-to radiation than the RF switches, which are gallium based.  A space
-rated candidate is Analog RHP51000, which has a commercial drop-in
-enhanced replacement LT3045-1. - Done, along with removing +5VAL
-which is no longer necessary.
+to radiation than the RF switches, which are silicon on insulator.  A
+space rated candidate is Analog RHP51000, which has a commercial
+drop-in enhanced replacement LT3045-1. - Done, along with removing
++5VAL which is no longer necessary.
 
 # Not going to do
 

@@ -1117,25 +1117,20 @@ which is always powered on.  This powers a few things directly, but
 runs to +5V through a current limiter.  3.3V comes in to REG\_3V3 from
 the bus and that goes through a current limiter to +3.3V.
 
-The TPSM828302ARDSR takes +3.3V and will start supplying 1.2V to
-REG\_1V2.  It will also pull the PROCESSOR\_RESET pin low until their
+The TPS62A02 takes +3.3V and will start supplying 1.2V to
+REG\_1V2.  It will also pull the Power\_Reset\_N pin low until their
 power is good, and that point they will not pull the reset line low
-any more (they are open drain).  At that point the MP5073GG-P is also
-holding reset line low until it is enabled.  Since the MP5073GG-P is
-powered by REG\_3V3 it will not let the reset line go until that power
-is good.
+any more (they are open drain).
 
 The STWD100NYWY3F hardware watchdog will power up at that time, but
 the POWER\_ENABLE pin from it will be pulled high and should remain
 high for 1 second.
 
-The MP5073GG-P and MAX4495AAUT current limiting chips will start
+The TPS259474 and MAX4495AAUT current limiting chips will start
 supplying power to the rest of the board once they detect that power
-is good.  However, the MP5073GG-P will wait 50us after it senses the
-1.2V power is good holding the PROCESSOR\_RESET line low, then it will
-let the processor go.
+is good.
 
-All the chips driving the PROCESSOR\_RESET line have power sensors, if
+All the chips driving the Power\_Reset\_N line have power sensors, if
 any of them sense that the power is bad they will pull that line down
 low.
 
@@ -1158,10 +1153,10 @@ needs to always be powered.
 
 There is also a hardware watchdog, as mentioned before.  The processor
 must toggle the FEED\_WATCHDOG line at least once a second.  If it
-fails to do that, the 1.2V and 3.3V current limiters will be disabled
-cutting power to the processor and all digital components.  This will
-result in everything else being powered off (except the devices on
-+5Vext).  After 200ms, the watchdog chip will enable power again.
+fails to do that, the 3.3V current limiter will be disabled cutting
+power to the processor and all digital components.  This will result
+in everything else being powered off (except the devices on +5Vext and
++3.3VAL).  After 200ms, the watchdog chip will enable power again.
 
 To power up and enable the RF section, the processor must first make
 sure all the AX5043 enable lines are pulled high to disable them.

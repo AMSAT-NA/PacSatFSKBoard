@@ -61,15 +61,14 @@ them if the layout changes.
 ## 1. Rail Voltages
 
 Measure at each step, with each switched rail both enabled and
-disabled.  Board 2 should have all rails except +5Vext and +5VAL
-disabled when in cold standby.
+disabled.  Board 2 should have all rails except +5Vext disabled when
+in cold standby.
 
 | Rail        | Tap              | Nominal | Notes |
 | ---         | ---              | ---     | ---   |
 | +5Vext      | C122.1 (0805, F) | 5.0 V   | Input reference |
 | 3.3V\_IN    | C175.1 (0805, B) | 3.3 V   | Input reference |
 | REG\_3V3    | C40.1 (0805, B)  | 3.3 V   | Always on |
-| +5VAL       | C121.1 (0805, F) | 5.0 V   | U35 output |
 | +3.3VAL     | C111.1 (0805, B) | 3.3 V   | U34, RF switch LDO (board 1 only) |
 | +3.3V       | TP1              | 3.3 V   | U9 output, should go below 0.1 V with POWER\_ENABLE low |
 | +1.2V       | TP2              | 1.2 V   | U36 output |
@@ -96,7 +95,6 @@ latch-off or retry behavior, and recovery.
 | U60 (+5V)         | C164.1, 24 AWG                       | ~300 mA           | PWR\_FLAG\_5V |
 | U10 (AX5043\_3V3) | C34.1                                | ~200 mA           | PWR\_FLAG\_AX5043 |
 | U7 (LNA)          | C196.1 (note 2.2 ohm R188 in series) | ~100 mA           | PWR\_FLAG\_LNA |
-| U35 (+5VAL)       | C121.1                               | 50 mA             | PWR\_FLAG\_5VAL |
 
 Pass: trip point within 10% of baseline.  The flag asserts.  U11
 latches off and resets when PA\_PWR\_EN is cycled.  The MAX4995 parts

@@ -2405,6 +2405,16 @@
 		)
 		(uuid "70ca09dc-d806-4fe2-a4af-8c1714d66456")
 	)
+	(text "The LT3045-1 regulator has a drop-in\nrad hardened replacement, the\nRHP51000.  If you build a BOM for\nspace it will use the RHP51000\ninstead of this."
+		(exclude_from_sim no)
+		(at 135.382 22.86 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "89162e23-7558-4520-befb-ece1a4edb7d5")
+	)
 	(text "ACTIVE1_N is a 3.3V signal, but the maximum input\ncontrol voltage to the QPC8010Q is 2.7V (and the\nminimum is 1.3V).  Driving it directly with ACTIVE1_N\nappears to have burned up some devices.  Add a voltage\ndivider to bring the voltage to a correct range.\n\nWith this in place, the voltage on ACTIVE_N should be\n3.08V when high, and the voltage to the control line\nhere shold be 2.04V."
 		(exclude_from_sim no)
 		(at 236.22 28.448 0)
@@ -2414,6 +2424,16 @@
 			)
 		)
 		(uuid "8cfc7999-6873-430c-bbd0-071a7cd2c744")
+	)
+	(text "The QPC8010 switches will not latch up,\nso no protection from that is required.\nIf you add something else to the +3.3VAL\nyou will need to think about this."
+		(exclude_from_sim no)
+		(at 163.068 38.354 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "91a05a6b-400f-49ca-9a32-6006c884aaf3")
 	)
 	(text "Inductor to bleed off static build\nup on the antenna."
 		(exclude_from_sim no)
@@ -4365,7 +4385,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "10uF"
 			(at 101.6 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)

@@ -65,8 +65,7 @@ board.  These are:
 
 * +5Vext - The main power input for 5V, filtered from 5V\_IN.  This is
   used as inputs to the power converters and limiters, to power the
-  RTC and for biasing the ACTIVE\_N line and FAULT\_N.  It is not
-  current limited.
+  RTC and for biasing the ACTIVE\_N line.  It is not current limited.
   
 * REG\_3.3V - The 3.3V externally supplied power.  This is used for
   some control and the watchdog timer so they are available even when
