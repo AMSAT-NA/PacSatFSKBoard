@@ -69,7 +69,7 @@ in cold standby.
 | +5Vext      | C122.1 (0805, F) | 5.0 V   | Input reference |
 | 3.3V\_IN    | C175.1 (0805, B) | 3.3 V   | Input reference |
 | REG\_3V3    | C40.1 (0805, B)  | 3.3 V   | Always on |
-| +3.3VAL     | C111.1 (0805, B) | 3.3 V   | U34, RF switch LDO (board 1 only) |
+| +3.3VAL     | C111.1 (1206, B) | 3.3 V   | U34, RF switch LDO (board 1 only) |
 | +3.3V       | TP1              | 3.3 V   | U9 output, should go below 0.1 V with POWER\_ENABLE low |
 | +1.2V       | TP2              | 1.2 V   | U36 output |
 | +5V         | C164.1 (0805, B) | 5.0 V   | U60 output, about 0 V with POWER\_ENABLE low |
@@ -156,7 +156,7 @@ Tests:
 | ---             | ---              | --- |
 | RF\_IO\_CONTROL | C166.1 (0402, B) | High with board 1 inactive, low with board 1 active, above the QPC8010 logic high threshold |
 | RF\_SWITCH\_EN  | R106.1 (0402, B) | About 1.65 V, stable |
-| +3.3VAL         | C111.1 (0805, B) | See section 1 |
+| +3.3VAL         | C111.1 (1206, B) | See section 1 |
 
 Also check the RF path through both switch states with transmit power
 measured outside the cell.

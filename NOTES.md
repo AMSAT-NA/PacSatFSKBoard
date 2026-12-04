@@ -235,7 +235,7 @@ Bench tests to perform:
   the power leads.  Possibly back-feeding into the old USB section.
   Re-check on the new board under the same conditions (5V only, USB
   unplugged, near-field probe).  If still there, check the RTC (lift
-  R48 and D6) and the +5Vext chain (hold U35 ON low).
+  R48 and D6).
 
 * Clock: check the clipped sine to CMOS converter (U4) at the TCXO
   minimum output level (0.8Vpp) and at temperature extremes for duty

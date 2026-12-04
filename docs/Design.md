@@ -1126,7 +1126,7 @@ The STWD100NYWY3F hardware watchdog will power up at that time, but
 the POWER\_ENABLE pin from it will be pulled high and should remain
 high for 1 second.
 
-The TPS259474 and MAX4495AAUT current limiting chips will start
+The TPS259474 and MAX4995AAUT current limiting chips will start
 supplying power to the rest of the board once they detect that power
 is good.
 
