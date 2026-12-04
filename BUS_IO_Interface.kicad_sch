@@ -9814,7 +9814,7 @@
 				)
 			)
 		)
-		(property "Value" "+5VAL"
+		(property "Value" "+5Vext"
 			(at 230.886 142.494 0)
 			(show_name no)
 			(do_not_autoplace no)

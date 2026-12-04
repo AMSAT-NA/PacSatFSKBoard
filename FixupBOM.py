@@ -187,6 +187,7 @@ value_to_partnum_xlats_1a = {
 
     ('CLVC1G08BMDBVREP', 'SOT-23-5'): ('TI', 'SN54SC1G08MDBVTSEP'),
     ('SN74LV6T06PWREP', 'TSSOP14_PW_TEX'): ('TI', 'SN54SC6T06MPWTSEP'),
+    ('LT3045IMSE-1-PBF', 'MSE_12_ADI'): ('Analog', 'RHP51000IMSE-CSL')
 }
 
 # General passive parts.
@@ -272,9 +273,11 @@ value_to_partnum_xlats_2 = {
     ('0Ω metal',        '0402'): ('Rohm',      'PMR01ZZPJ000'),
     ('277Ω 0.1%',	'0402'): ('KOA Speer', 'RN73R1ETTP2770B25'),
     ('3.32kΩ 1%',	'0402'): ('Panasonic', 'ERJ-2RKF3321X'),
+    ('3.0kΩ 1%',	'0402'): ('Panasonic', 'ERJ-2RKF3001X'),
     ('4.12kΩ 1%',       '0402'): ('Panasonic', 'ERJ-2RKF4121X'),
     ('5.1kΩ 1%',        '0402'): ('Panasonic', 'ERJ-2RKF5101X'),
     ('10kΩ 1%', 	'0402'): ('Panasonic', 'ERJ-PA2F1002X'),
+    ('33.2kΩ 1%',	'0402'): ('Panasonic', 'ERJ-2RKF3322X'),
     ('45.3kΩ 1%',	'0402'): ('Panasonic', 'ERJ-2RKF4532X'),
     ('47kΩ 1%', 	'0402'): ('Panasonic', 'ERA-2AED473X'),
     ('68kΩ 1%', 	'0402'): ('Panasonic', 'ERA-2AED683X'),
@@ -349,8 +352,10 @@ other_components = {
     ('TPS259474ARPW', 'RPW0010A-MFG'): None,
     ('TPS259470LRPW', 'RPW0010A-MFG'): None,
     ('REF3130AQDBZRQ1', 'SOT-23'): None,
+    ('CLVC1G08BMDBVREP', 'SOT-23-5'): None,
     ('CLVC1GX04MDRLREP', 'DRL6'): None,
     ('SN74LV6T06PWREP', 'TSSOP14_PW_TEX'): None,
+    ('LT3045IMSE-1-PBF', 'MSE_12_ADI'): ('', '')
 }
 
 used = {}
@@ -411,6 +416,8 @@ if do_xls:
                              (lineno, len(line)));
             sys.exit(1)
             pass
+        if line[4] == "TestPoint":
+            continue
         designator = line[1]
         footprint = xlat_footprint(line[2]).strip('"')
         (mfg, partnum) = xlat_value_to_partnum(line[4], footprint)
@@ -438,6 +445,8 @@ else:
                              (lineno, len(line)));
             sys.exit(1)
             pass
+        if line[4] == "TestPoint":
+            continue
         designator = line[1]
         footprint = xlat_footprint(line[2]).strip('"')
         (mfg, partnum) = xlat_value_to_partnum(line[4], footprint)

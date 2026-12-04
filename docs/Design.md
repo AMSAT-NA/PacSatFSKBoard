@@ -709,7 +709,7 @@ used as a GPIO.
 |69		|VCCAD					|						|  | |
 |70		|AD1IN[09] / AD2IN[09]	|OSC\_TEMP(5)			|  |Thermsistor by the oscillator |
 |71		|AD1IN[01]				|VBAT					|  |Voltage from the battery rail divided by 19 |
-|72		|AD1IN[10] / AD2IN[10]	|PWR\_FLAG\_5VAL(7)		|  |Power flag from the +5VAL current limiter |
+|72		|AD1IN[10] / AD2IN[10]	|						|  | |
 ||||||
 |73		|AD1IN[02]				|REV\_PWR(4)			|  |Reverse RF TX Power |
 |74		|AD1IN[03]				|FWD\_PWR(4)			|  |Forward RF TX Power |
@@ -1112,19 +1112,18 @@ Er and calculates the input impedance and coupling.
 # Power Control and Sequencing
 
 The power control on the board is fairly simple.  On power up, power
-comes in through VSYS, goes through an inductor, and goes to +5V,
-which is always powered on.  +5V goes through a current limiter to
-+5VAL, which power the circuits on the board that are always on, the
-circuits the handle the board presence/active/etc. and the board1 RF
-switches, and the CAN bus transceivers.  3.3V comes in to REG\_3V3
-from the bus.
+comes in through VSYS, goes through an inductor, and goes to +5Vext,
+which is always powered on.  This powers a few things directly, but
+runs to +5V through a current limiter.  3.3V comes in to REG\_3V3 from
+the bus and that goes through a current limiter to +3.3V.
 
-The TPSM828302ARDSR will start supplying 1.2V to REG\_1V2.  It will
-also pull the PROCESSOR\_RESET pin low until their power is good, and
-that point they will not pull the reset line low any more (they are
-open drain).  At that point the MP5073GG-P is also holding reset line
-low until it is enabled.  Since the MP5073GG-P is powered by REG\_3V3
-it will not let the reset line go until that power is good.
+The TPSM828302ARDSR takes +3.3V and will start supplying 1.2V to
+REG\_1V2.  It will also pull the PROCESSOR\_RESET pin low until their
+power is good, and that point they will not pull the reset line low
+any more (they are open drain).  At that point the MP5073GG-P is also
+holding reset line low until it is enabled.  Since the MP5073GG-P is
+powered by REG\_3V3 it will not let the reset line go until that power
+is good.
 
 The STWD100NYWY3F hardware watchdog will power up at that time, but
 the POWER\_ENABLE pin from it will be pulled high and should remain
@@ -1148,11 +1147,11 @@ off.
 
 A HW\_POWER\_OFF\_N comes in from the PC104 connector; if that is
 pulled low it will power off everything on the board except for the
-devices on +5VAL.  It does this by disabling the 3.3V and 1.2V
-regulators.  When 3.3V is off, the MAX4995s controlling power to the
-PA, AX5043s, and LNA will be powered off.
+devices on +5Vext.  It does this by disabling the 3.3V current limiter
+regulators.  When 3.3V is off, the current limiters controlling power
+to the PA, AX5043s, and LNA will be powered off.
 
-The LNA can be optionally configured to always be on when +5VAL is
+The LNA can be optionally configured to always be on when +5Vext is
 available by populating R164 and removing R34 and R165.  This can be
 useful if a receive channel is routed to another board and the LNA
 needs to always be powered.
@@ -1162,7 +1161,7 @@ must toggle the FEED\_WATCHDOG line at least once a second.  If it
 fails to do that, the 1.2V and 3.3V current limiters will be disabled
 cutting power to the processor and all digital components.  This will
 result in everything else being powered off (except the devices on
-+5VAL).  After 200ms, the watchdog chip will enable power again.
++5Vext).  After 200ms, the watchdog chip will enable power again.
 
 To power up and enable the RF section, the processor must first make
 sure all the AX5043 enable lines are pulled high to disable them.

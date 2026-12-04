@@ -7306,6 +7306,16 @@
 	)
 	(wire
 		(pts
+			(xy 311.15 96.52) (xy 311.15 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87c623bc-ce6a-490a-9459-79fa2599c2f5")
+	)
+	(wire
+		(pts
 			(xy 209.55 72.39) (xy 209.55 59.69)
 		)
 		(stroke
@@ -7676,6 +7686,16 @@
 	)
 	(wire
 		(pts
+			(xy 311.15 93.98) (xy 308.61 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97a448a4-e90e-47d9-8881-8a1430e45a5c")
+	)
+	(wire
+		(pts
 			(xy 214.63 204.47) (xy 214.63 224.79)
 		)
 		(stroke
@@ -7786,7 +7806,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 93.98) (xy 288.29 93.98)
+			(xy 281.94 93.98) (xy 300.99 93.98)
 		)
 		(stroke
 			(width 0)
@@ -9643,30 +9663,6 @@
 		(uuid "26238be5-4fed-4a73-9177-f0316f234f42")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 311.8783 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "PWR_FLAG_5VAL"
-		(shape input)
-		(at 288.29 93.98 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left)
-		)
-		(uuid "272a5604-5b81-4d83-946e-39e6ce600af7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 308.8667 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16302,6 +16298,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 311.15 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "29dc357f-ae36-4f33-b825-cb6c6beb60c4")
+		(property "Reference" "#PWR0132"
+			(at 311.15 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 311.277 100.9142 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 311.15 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 311.15 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 311.15 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "55ce076a-de1e-4ae2-b620-bcc53407a289")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
+					(reference "#PWR0132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 254 24.13 0)
 		(unit 1)
@@ -17847,6 +17920,85 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
 					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 304.8 93.98 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6e525e7a-d9cd-4024-942c-5c7542653f59")
+		(property "Reference" "R144"
+			(at 304.292 96.266 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10kΩ"
+			(at 304.8 91.694 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 304.8 92.202 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 304.8 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 304.8 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0bb1e77d-14b6-4ea0-93e5-6adaf85b0013")
+		)
+		(pin "1"
+			(uuid "b637aab4-c485-4f5e-8159-a38509214326")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
+					(reference "R144")
 					(unit 1)
 				)
 			)

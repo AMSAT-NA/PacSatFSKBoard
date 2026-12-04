@@ -53,7 +53,7 @@ the board.  Power inputs have inductors and capacitors to control
 surge current on power up.
 
 An external power disable line, HW\_POWER\_OFF[12]\_N, allows an
-external device to power down all parts of the board except for +5VAL
+external device to power down all parts of the board except for +5Vext
 and +3.3VAL, as described below.
 
 The power supply has separate power zones for different parts of the
@@ -64,25 +64,22 @@ board.  These are:
 * 3.3V\_IN - Power directly from the PC104 or the USB power supply.
 
 * +5Vext - The main power input for 5V, filtered from 5V\_IN.  This is
-  only used as inputs to the power converters and limiters.
+  used as inputs to the power converters and limiters, to power the
+  RTC and for biasing the ACTIVE\_N line and FAULT\_N.  It is not
+  current limited.
   
 * REG\_3.3V - The 3.3V externally supplied power.  This is used for
   some control and the watchdog timer so they are available even when
-  the board is powered off by the WDT.  This is not power limited;
+  the board is powered off by the WDT.  This is not current limited;
   anything on this bus must be unable to latch up.
   
-* +5VAL - This provides +5V whenever power is applied.  It is used to
-  power the RX/TX switches (so the redundant board can access the
-  antenna even if this power is powered off), to power the RTC and for
-  biasing the ACTIVE\_N line and FAULT\_N.  This is current limited to
-  50ma.
-
 * +5V - This is a switched line that powers the CAN bus transceivers
   and a few other things.  It is current limited to 300ma.
 
-* +3.3VAL - Supplies power to the RF switches, which run on +3.3V and
-  must be powered when the board is disabled.  It derives from +5VAL
-  so is current limited by that.
+* +3.3VAL - Supplies power to the RF switches, which run on 3.3V and
+  must be powered when the board is disabled.  There is no latch up
+  protection for this bus, just current limiting, as the RF switches
+  are not subject to latch up.
   
 * +1.2V - Main power for the CPU.  HW\_POWER\_OFF[1-2]\_N will disable
   this.  This is current limited by the +3.3V limiter.
@@ -166,7 +163,7 @@ information.
 ### RTC
 
 A real-time clock is available so the board has accurate time even
-when off.  The battery input comes from +5VAL, and this has a large
+when off.  The battery input comes from +5Vext, and this has a large
 diode-protected capacitor array so that even if external power is not
 available time can be kept over an hour. This will always be powered
 when power is available.
@@ -177,7 +174,7 @@ A watchdog timer on the board will power-cycle the CPU by disabling
 +1.2V, +3.3V, and +5V if the CPU does not toggle its FEED line once a
 second.  Generally software should toggle it much more often, right at
 startup and at least every 500ms.  Powering off the CPU will cause all
-other power except REG_3.3V, +5VAL, and +3.3VAL to be returned to
+other power except REG_3.3V, +5Vext, and +3.3VAL to be returned to
 their default, disabled, so it effectively powers off the whole board.
 
 The USB interface GPIO\_3 can be set to 1 to disable the watchdog
@@ -755,7 +752,7 @@ standard.
 A power disable, named HW\_POWER\_OFF[12]\_N, can be used to disable
 power on the board.  There are two different ones for to allow for two
 different boards.  If stand-alone, use HW\_POWER\_OFF1\_N.  If this is
-pulled low, all power zones but +5VAL will be off.  This is pulled
+pulled low, all power zones but +5Vext will be off.  This is pulled
 high on the board, so it does not have to be driven.  This is part of
 the dual-board controls, but in a simplex situation it can be used to
 externally control power on the board.

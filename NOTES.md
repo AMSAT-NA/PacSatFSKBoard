@@ -12,13 +12,7 @@ some point.
 
 # TODO
 
-The +3.3VAL regulator is a single point of failure in the dual board
-system sharing an antenna.  Power supply devices are more susceptible
-to radiation than the RF switches, which are gallium based.  A space
-rated candidate is analog RHP51002, which has a commercial almost
-drop-in enhanced replacement LT3045 (two pins are switched, but VIOC
-is not functional on the LT3045, so it might be drop in with proper
-setup).
+With the above done, +5.5VAL becomes somewhat unnecessary.  
 
 Adding a conformal coating will change values, primarily the
 capacitance of things; this needs to be thought through.
@@ -1452,6 +1446,13 @@ concern because of the ACTIVE1\_N line.  Some possible things to do:
   to always be powered.  There is a non-rad-hardened version
   SN74LV6T06-EP.
 - This is fixed with the SN54SC6T06-SEP.
+
+The +3.3VAL regulator is a single point of failure in the dual board
+system sharing an antenna.  Power supply devices are more susceptible
+to radiation than the RF switches, which are gallium based.  A space
+rated candidate is Analog RHP51000, which has a commercial drop-in
+enhanced replacement LT3045-1. - Done, along with removing +5VAL
+which is no longer necessary.
 
 # Not going to do
 
@@ -4944,3 +4945,11 @@ Switch the ACTIVE\_N pullup to +5Vext so a failure of +5VAL won't
 affect that pull up.  A small gain, but an easy change.
 
 Add test points on the major power rails.
+
+## 2026-12-04
+
+The +3.3VAL regulator was a radiation concern.  Replace it with a
+better part that has drop-in rad-hardened alternative.
+
+The previous change means that +5VAL is not necessary.  Switch
+everything on that to +5Vext.
