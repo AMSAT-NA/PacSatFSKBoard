@@ -1350,3 +1350,34 @@ To power off the other board, you must drive both
 OTHER\_HW\_POWER\_OFF1\_N and OTHER\_HW\_POWER\_OFF2\_N low. Write the
 output data register high before switching the pins to outputs to
 avoid glitching the lines.
+
+The I2C interface to the EPS is a single one so subject to a single
+failure if that is the only communication interface to the EPS.
+Before reporting a failure, try to recover the bus: toggle
+PC104\_I2C\_EN, and clock SCL nine times to release a device that is
+holding SDA low.
+
+In a dual board configuration, if the EPS has a single communications
+channel over I2C and its watchdog is fed over that channel, this
+creates a problem.  If the active board can't reach the EPS (U32
+failed open, I2C peripheral dead, etc.) but is otherwise working, the
+EPS watchdog will power cycle the satellite, the same board will come
+up active, hold the other board off again, and the satellite will loop
+forever even though the other board is good.  To avoid this, keep a
+count in MRAM of boots since the last successful EPS I2C transaction.
+Clear it on any successful transaction.  If it reaches some limit (3,
+for instance), the board should stop holding the other board off and
+let it become active.  The new active board should hold the old one
+off, which also takes the old board's U32 off the I2C bus.  This is
+general really for any issue, not just I2C.  It would be better to
+have the EPS communicate using the dual CAN busses, if possible.  Hold
+the number of kill decisions in MRAM and use that for decision making.
+
+In a dual board configuration, If both boards fail to reach the EPS,
+the problem is probably the bus or the EPS itself, so the boards
+should keep alternating rather than one locking the other out
+permanently, in case the fault is transient.
+
+In a dual board configuration, each board should have different delays
+at startup before starting processing so they don't get into a
+situation where they kill each other at the same time over and over.
