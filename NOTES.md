@@ -260,15 +260,16 @@ Bench tests to perform:
   Schmitt trigger parts could be found that were space rated.
   
   If oscillation happens, the amount of hysteresis is set by R232 and
-  the 100k feedback resistor (call it Rf). You can raise it a lot
-  without a board change, as long as you stay inside two limits:
+  the feedback resistor R236.  You can raise it a lot without a board
+  change, as long as you stay inside two limits:
 
-  Line pulled low, Y high: A = 3.3 × R232 / (R232 + Rf). This must
-  stay under VIL, 0.8 V. So R232/Rf must be below about 0.32.
+  Line pulled low, U5 pin 4 high: U5 pin 1 = 3.3 × R232 / (R232 +
+  R236).  This must stay under VIL, 0.8V, so R232/R236 must be below
+  about 0.32.
 
-  Line released, Y low: A = 3.21 × Rf / (Rf + R232 + 6.43k). This must
-  stay above VIH, 2.0 V. So Rf must be more than about 1.65 × (R232 +
-  6.43k).
+  Line released, U5 pin 4 low: U5 pin 1 = 3.21 × R236 / (R236 + R232
+  + 6.43k).  This must stay above VIH, 2.0V, so R236 must be more than
+  about 1.65 × (R232 + 6.43k).
 
 ## PA Options
 
