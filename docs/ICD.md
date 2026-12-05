@@ -473,12 +473,32 @@ Some GPIO lines and an I2C bus also go the PC104 from the ACP.
 The board has a large number of options for configuration depending on
 what parts are installed.
 
+The rules for which parts are fitted for each option are in
+BoardConfig.py.  FixupBOM.py and FixupPOS.py take the options given
+below and produce the BOM and position files for that configuration
+(see Design.md), and checks are done for invalid combinations.  To
+see which parts a configuration fits, removes, or changes from the
+schematic (useful for reworking a board), run:
+```
+  ./BoardConfig.py <options> -list
+```
+`./BoardConfig.py -help` lists all the options.  Without any options
+the schematic's DNP settings are used as-is.  The `-fit`, `-omit`, and
+`-value REF=VALUE` options override anything else, for things not
+covered by an option.
+
 Tables in this section show what needs to be populated or unpopulated
-for different dual board configurations.  "AS" means the boards share
-an antenna, DA mean dual antennas where each board has its own
-antennas.  "x" means populate, blank means do not populate, and "o"
-mean optional; in most cases you can use that line for different
-purposes.
+for different configurations.  "AS" means the boards share an
+antenna, DA mean dual antennas where each board has its own antennas.
+"x" means populate, blank means do not populate, and "o" mean
+optional; in most cases you can use that line for different purposes.
+A value means populate with that value instead of the schematic
+value.
+
+The tables are generated from BoardConfig.py; don't edit them by
+hand.  After changing the rules, run `./BoardConfig.py -update-icd` to
+regenerate them.  `./BoardConfig.py -check` checks that all the main
+combinations of options are valid.
 
 ## Oscillator
 
@@ -494,30 +514,38 @@ A diplexer is available that allows a dual band antenna to be used
 instead of two single band antennas.  The loss is small (about .1dB)
 and it works with dual-board fault tolerance and on a single board.
 
-| Device    | Separate TX/RX AS | Diplexer AS  | Separate TX/RX DA/Board0 | Diplexer DA/Board0 |
-| ------    | ------            | ------       | -------                  | ------             |
-| R138      |                   | board1       |                          |   x                |
-| C172      |                   | board1       |                          |   x                |
-| C112      |                   | board1       |                          |   x                |
-| L35       |                   | board1       |                          |   x                |
-| C129      |                   | board1       |                          |   x                |
-| L49       |                   | board1       |                          |   x                |
-| L44       |                   | board1       |                          |   x                |
-| R124      |                   | board1       |                          |   x                |
-| L45       |                   | board1       |                          |   x                |
-| R123      |                   | board1       |                          |   x                |
-| P25       |                   | board1       |                          |   x                |
-| P17       |   x               | board2       |     x                    |                    |
-| R97       |   board1          |              |     x                    |                    |
-| L40       |   board1          |              |     x                    |                    |
-| P15       |   x               | board2       |     x                    |                    |
-| L39       |   board1          |              |     x                    |                    |
-| R98       |   board1          |              |     x                    |                    |
+<!-- BEGIN BoardConfig diplexer -->
+| Device | Separate AS | Diplexer AS | Both AS | Separate DA/Board0 | Diplexer DA/Board0 | Both DA/Board0 |
+| ---    | ---         | ---         | ---     | ---                | ---                | ---            |
+| R138   |             | board1      |         |                    | x                  |  |
+| R124   |             | board1      |         |                    | x                  |  |
+| C172   |             | board1      | board1  |                    | x                  | x |
+| C112   |             | board1      | board1  |                    | x                  | x |
+| L35    |             | board1      | board1  |                    | x                  | x |
+| C129   |             | board1      | board1  |                    | x                  | x |
+| L49    |             | board1      | board1  |                    | x                  | x |
+| L44    |             | board1      | board1  |                    | x                  | x |
+| L45    |             | board1      | board1  |                    | x                  | x |
+| R123   |             | board1      | board1  |                    | x                  | x |
+| P25    |             | board1      | board1  |                    | x                  | x |
+| P17    | x           | board2      | x       | x                  |                    | x |
+| P15    | x           | board2      | x       | x                  |                    | x |
+| R97    | board1      |             | board1  | x                  |                    | x |
+| L40    | board1      |             | board1  | x                  |                    | x |
+| R98    | board1      |             | board1  | x                  |                    | x |
+| L39    | board1      |             | board1  | x                  |                    | x |
+<!-- END BoardConfig diplexer -->
+
+This is selected with `-antenna separate` (the default), `-antenna
+diplexer`, or `-antenna both`.
 
 You can install all these components and you can install a single
 antenna on the diplexer output or two separate antennas, but you can't
 do both at the same time.  R124 and R138 could be removed or added to
 disconnect/connect the diplexer without changing the other components.
+`-antenna both` does this: it fits everything except R124 and R138, so
+the board comes up with separate antennas on P15 and P17.  Adding R124
+and R138 (and disconnecting P15 and P17) switches it to the diplexer.
 
 Note that on a board2 with shared antennas you always configure for
 dual antennas, never for a diplexer.  The diplexer would be on board1
@@ -526,102 +554,116 @@ board2 with a shared antenna, just on board1.
 
 ## Dual Board Fault Tolerance
 
+The board number is selected with `-board 0` (single board), `-board
+1`, or `-board 2`.  Add `-shared` on boards 1 and 2 if they share
+antennas.
+
 R91 and R93 tell the boards if they are board 1 or board2.  R206 and
 R207 are the main serial port lines to the board 1 CPU.  You cannot
 have two boards driving the same serial port lines, so these must be
 removed for board2.  You can optionally hook board 2 to the PC104 on
-different lines using R208 and R209.
+different lines using R208 and R209 (`-board2-serial`).
 
-| Device    | Board0    | Board1    | Board2    |
-| ------    | ------    | ------    | ------    |
-| R91       |           |           |   x       |
-| R93       |   x       |   x       |           |
-| R206      |   x       |   x       |           |
-| R207      |   x       |   x       |           |
-| R208      |           |           |   o       |
-| R209      |           |           |   o       |
+<!-- BEGIN BoardConfig board-number -->
+| Device | Board0 | Board1 | Board2 |
+| ---    | ---    | ---    | ---    |
+| R91    |        |        | x |
+| R93    | x      | x      |  |
+| R206   | x      | x      |  |
+| R207   | x      | x      |  |
+| R208   |        |        | o |
+| R209   |        |        | o |
+<!-- END BoardConfig board-number -->
 
 The following are for the dual-board fault-tolerance configuration.
 The lines may be used for other purposes on a board0, so they are
-listed as optional.
+listed as optional; use `-fit` to fit the ones you need.  The U24
+parts may be fitted on a board0 with `-dual-hw`.
 
-| Device    | Board0    | Board1    | Board2    |
-| ------    | ------    | ------    | ------    |
-| R157      |   o       |   x       |           |
-| R159      |   o       |           |   x       |
-| R160      |   o       |   x       |           |
-| R192      |   o       |           |   x       |
-| R193      |   o       |   x       |           |
-| R197      |   o       |           |   x       |
-| R211      |   o       |   x       |           |
-| R223      |   o       |           |   x       |
-| R224      |   o       |   x       |           |
-| R225      |   o       |           |   x       |
-| R226      |   o       |   x       |           |
-| R227      |   o       |           |   x       |
-| R228      |   o       |   x       |           |
-| R229      |   o       |           |   x       |
-| R230      |   o       |   x       |           |
-| R231      |   o       |           |   x       |
-| U24       |   o       |   x       |   x       |
-| R108      |   o       |   x       |   x       |
-| R101      |   o       |   x       |   x       |
-| R82       |   o       |   x       |   x       |
-| R103      |   o       |   x       |   x       |
-| R132      |   o       |   x       |   x       |
-| C198      |   o       |   x       |   x       |
-| R104      |   o       |   x       |   x       |
-| R233      |   o       |   x       |   x       |
-| R92       |   o       |   x       |   x       |
-| R185      |   o       |   x       |   x       |
-| R234      |   o       |   x       |   x       |
-| R191      |   o       |   x       |   x       |
-| R235      |   o       |   x       |   x       |
-| R53       |   o       |   x       |   x       |
+<!-- BEGIN BoardConfig dual-board -->
+| Device | Board0 | Board1 | Board2 |
+| ---    | ---    | ---    | ---    |
+| R157   | o      | x      |  |
+| R160   | o      | x      |  |
+| R193   | o      | x      |  |
+| R211   | o      | x      |  |
+| R224   | o      | x      |  |
+| R226   | o      | x      |  |
+| R228   | o      | x      |  |
+| R230   | o      | x      |  |
+| R192   | o      |        | x |
+| R159   | o      |        | x |
+| R223   | o      |        | x |
+| R197   | o      |        | x |
+| R227   | o      |        | x |
+| R225   | o      |        | x |
+| R231   | o      |        | x |
+| R229   | o      |        | x |
+| U24    | o      | x      | x |
+| C198   | o      | x      | x |
+| R108   | o      | x      | x |
+| R101   | o      | x      | x |
+| R82    | o      | x      | x |
+| R103   | o      | x      | x |
+| R132   | o      | x      | x |
+| R104   | o      | x      | x |
+| R233   | o      | x      | x |
+| R92    | o      | x      | x |
+| R234   | o      | x      | x |
+| R53    | o      | x      | x |
+| R235   | o      | x      | x |
+| R185   | o      | x      | x |
+| R191   | o      | x      | x |
+<!-- END BoardConfig dual-board -->
 
 The following is for the power off line on the receiving board.  It's
 optional on board 0, but it would provide a way to power the board off
 from a PC104 pin so another board could do it.  R221 must be installed
 for the watchdog to work if the other parts are not installed.  You
-should never install both R221 and U5 at the same time.
+should never install both R221 and U5 at the same time.  Use
+`-power-off` to fit these parts on a board0.
 
-| Device    | Board0    | Board1    | Board2    |
-| ------    | ------    | ------    | ------    |
-| U5        |   o       |   x       |   x       |
-| R27       |   o       |   x       |   x       |
-| R117      |   o       |   x       |   x       |
-| R232      |   o       |   x       |   x       |
-| C197      |   o       |   x       |   x       |
-| R236      |   o       |   x       |   x       |
-| R221      |   o       |           |           |
+<!-- BEGIN BoardConfig power-off -->
+| Device | Board0 | Board1 | Board2 |
+| ---    | ---    | ---    | ---    |
+| U5     | o      | x      | x |
+| R27    | o      | x      | x |
+| R117   | o      | x      | x |
+| R232   | o      | x      | x |
+| C197   | o      | x      | x |
+| R236   | o      | x      | x |
+| R221   | o      |        |  |
+<!-- END BoardConfig power-off -->
 
 The following are for the antenna switches:
 
-| Device    | Board0    | Board1 AS | Board2 AS | Board1 DA | Board2 DA |
-| ------    | ------    | --------- | --------- | --------- | --------- |
-| R109      |           |   x       |           |           |           |
-| U34       |           |   x       |           |           |           |
-| C141      |           |   x       |           |           |           |
-| C111      |           |   x       |           |           |           |
-| C185      |           |   x       |           |           |           |
-| U33       |           |   x       |           |           |           |
-| R107      |   x       |           |   x       |   x       |   x       |
-| R105      |           |   x       |           |           |           |
-| R106      |           |   x       |           |           |           |
-| R98       |   x       |   x       |           |   x       |   x       |
-| L39       |   x       |   x       |           |   x       |   x       |
-| R128      |           |   x       |           |           |           |
-| C166      |           |   x       |           |           |           |
-| P24       |           |   x       |           |           |           |
-| C186      |           |   x       |           |           |           |
-| U31       |           |   x       |           |           |           |
-| R96       |   x       |           |   x       |   x       |   x       |
-| R97       |   x       |   x       |           |   x       |   x       |
-| L40       |   x       |   x       |           |   x       |   x       |
-| P26       |           |   x       |           |           |           |
-| C199      |           |   x       |           |           |           |
-| R118      |           |   x       |           |           |           |
-| R133      |           |   x       |           |           |           |
+<!-- BEGIN BoardConfig antenna-switch -->
+| Device | Board0 | Board1 AS | Board2 AS | Board1 DA | Board2 DA |
+| ---    | ---    | ---       | ---       | ---       | ---       |
+| R109   |        | x         |           |           |  |
+| R128   |        | x         |           |           |  |
+| C166   |        | x         |           |           |  |
+| R105   |        | x         |           |           |  |
+| R106   |        | x         |           |           |  |
+| U34    |        | x         |           |           |  |
+| C199   |        | x         |           |           |  |
+| C141   |        | x         |           |           |  |
+| R118   |        | x         |           |           |  |
+| R133   |        | x         |           |           |  |
+| C111   |        | x         |           |           |  |
+| U31    |        | x         |           |           |  |
+| C186   |        | x         |           |           |  |
+| P26    |        | x         |           |           |  |
+| U33    |        | x         |           |           |  |
+| C185   |        | x         |           |           |  |
+| P24    |        | x         |           |           |  |
+| R96    | x      |           | x         | x         | x |
+| R107   | x      |           | x         | x         | x |
+| R97    | x      | x         |           | x         | x |
+| L40    | x      | x         |           | x         | x |
+| R98    | x      | x         |           | x         | x |
+| L39    | x      | x         |           | x         | x |
+<!-- END BoardConfig antenna-switch -->
 
 Instead of removing all the blank items below R109, you can simply
 remove R109 and it will cause the board to be permanently connected to
@@ -715,6 +757,20 @@ reverse signals.)
 To read the power this way, change R199 to an accurate 50 ohm resistor,
 add R134, and remove R141.
 
+This is selected with `-coupler standard` (the default), `-coupler
+forward`, or `-coupler none`.
+
+<!-- BEGIN BoardConfig coupler -->
+| Device | standard | forward | none |
+| ---    | ---      | ---     | ---  |
+| U28    | x        | x       |  |
+| U29    | x        | x       |  |
+| R141   | x        |         |  |
+| R134   |          | x       |  |
+| R198   | x        | x       | 50Ω |
+| R199   | x        | 50Ω     | 50Ω |
+<!-- END BoardConfig coupler -->
+
 ## Off Board Upconversion or PA
 
 The transmit line out of the transmit AX5043 has a U.FL connector on
@@ -723,12 +779,14 @@ transmit section after that.  Then you can solder a cable on where P6
 is and run that to another board.  You can upconvert to a different
 frequency or provide a different power amplifier.
 
+Use `-tx-offboard` for this.
+
 The second single-ended transmit output from the AX5043 is also
 available for running to another board.  You could have a second PA or
 the ability to transmit on two different frequencies.  To do this,
-remove R72 and add P7 and C155.  The output may need to have the
-impedance adjusted, C155, L46, and a device where R72 sits are
-available for this.
+remove R72 and add the output network (L48, C155, L50, C202, L52, C204)
+and P7.  C200 and C203 are unvalued spots for tuning.  Use `-tx2-out`
+for this.
 
 ## Backup Transmitter
 
@@ -737,8 +795,32 @@ optional external connection to another board.  This can be used for a
 second transmitter for fault tolerance or transmitting at a second
 frequency.
 
-To use this, remove R62 and add P23 and C154.  If impedance matching
-is required, L47 and the location at R62 can be used for this.
+To use this, remove R62 and add the output network (L47, C154, L51,
+C207, L53, C206) and P23.  C201 and C205 are unvalued spots for
+tuning.  Use `-backup-tx` for this.
+
+<!-- BEGIN BoardConfig offboard-tx -->
+| Device | default | -tx-offboard | -tx2-out | -backup-tx |
+| ---    | ---     | ---          | ---      | ---        |
+| R102   | x       |              | x        | x |
+| P6     |         | x            |          |  |
+| R72    | x       | x            |          | x |
+| L48    |         |              | x        |  |
+| C155   |         |              | x        |  |
+| L50    |         |              | x        |  |
+| C202   |         |              | x        |  |
+| L52    |         |              | x        |  |
+| C204   |         |              | x        |  |
+| P7     |         |              | x        |  |
+| R62    | x       | x            | x        |  |
+| L47    |         |              |          | x |
+| C154   |         |              |          | x |
+| L51    |         |              |          | x |
+| C207   |         |              |          | x |
+| L53    |         |              |          | x |
+| C206   |         |              |          | x |
+| P23    |         |              |          | x |
+<!-- END BoardConfig offboard-tx -->
 
 ## Off Board Receive Input
 
@@ -756,23 +838,48 @@ directly soldered on to.
 * P8 - This injects straight into the RF splitter, bypassing the
   filter.  To use this, remove C132, L43, and L42.
 
+These are selected with `-rx-in lna`, `-rx-in filter`, or `-rx-in
+splitter`.
+
 In addition, each AX5043 has a coupling capacitor and a U.FL
 connector, so it's possible to inject receive into each individual
-AX5043 separately.
+AX5043 separately.  Use `-fit` and `-omit` for these.
 
 ## Off Board Output To a Receiver
 
 The fourth receive AX5043 can also be disabled for receive and it's RX
-input routed to another board.  For this, add P12 and remove C67.
+input routed to another board.  For this, add P12 and remove C67
+(`-rx4-out`).
+
+<!-- BEGIN BoardConfig offboard-rx -->
+| Device | default | -rx-in lna | -rx-in filter | -rx-in splitter | -rx4-out |
+| ---    | ---     | ---        | ---           | ---             | ---      |
+| P19    |         | x          |               |                 |  |
+| C102   | x       |            | x             | x               | x |
+| C103   | x       |            | x             | x               | x |
+| L28    | x       |            | x             | x               | x |
+| P20    |         |            | x             |                 |  |
+| R69    | x       | x          |               | x               | x |
+| P8     |         |            |               | x               |  |
+| C132   | x       | x          | x             |                 | x |
+| L43    | x       | x          | x             |                 | x |
+| L42    | x       | x          | x             |                 | x |
+| P12    |         |            |               |                 | x |
+| C67    | x       | x          | x             | x               |  |
+<!-- END BoardConfig offboard-rx -->
 
 ## USB
 
-The entire USB sheet can be removed if no support for USB is required.
+The entire USB sheet can be removed if no support for USB is required
+(`-no-usb`).
 
 ## Other Parts
 
 Anything you don't need, MRAM, RTC, the ACP, etc. can be removed if
-you don't need it.
+you don't need it, using `-omit`.
+
+For flight boards, `-no-leds` removes all the LEDs and their
+resistors.
 
 # System Interfaces Description
 

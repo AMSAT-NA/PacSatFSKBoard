@@ -1,14 +1,21 @@
 #!/usr/bin/python3
 
-# This program read a Kicad BOM CSV output from stdin or from a file
-# supplied on the command line and generates a BOM in XLS format
-# suitable for JLCPCB on standard output.  This involves rearranging
-# the columns and changing the column names and renaming some
-# footprints.
+# This program generates a BOM suitable for JLCPCB, in XLS or CSV
+# format.  The input is either the KiCad PCB file (preferred) or a
+# KiCad BOM CSV export.  This involves rearranging the columns,
+# changing the column names, renaming some footprints, and looking up
+# part numbers.
+#
+# With the PCB file as input, the board configuration options in
+# BoardConfig.py may be given to select which parts are fitted (run
+# "./BoardConfig.py -help" for the list).  Without them, the
+# schematic's DNP settings are used.  The configuration options can't
+# be used with a CSV input, because KiCad leaves DNP parts out of its
+# BOM export.
 
 import sys
 import csv
-from openpyxl import Workbook
+import BoardConfig
 
 infn = None
 outfn = None
@@ -18,8 +25,15 @@ find_unused = False
 
 unknown_components = []
 
+try:
+    (config, args) = BoardConfig.parse_args(sys.argv[1:])
+except BoardConfig.ConfigError as e:
+    sys.stderr.write(str(e) + "\n")
+    sys.exit(1)
+    pass
+
 in_flags = True
-for i in sys.argv[1:]:
+for i in args:
     if in_flags and i.startswith('-'):
         if i == '--':
             in_flags = False
@@ -29,6 +43,14 @@ for i in sys.argv[1:]:
             find_unused = True
         elif i == '-value-in-comment':
             value_in_comment = True
+        elif i in ('-help', '--help', '-h'):
+            print("Usage: FixupBOM.py [options] <PacSat_AFSK.kicad_pcb|"
+                  "bom.csv> <out.csv|out.xls|out.xlsx>")
+            print("  -space             Use space-rated/low outgassing parts")
+            print("  -unused            List unused part number entries")
+            print("  -value-in-comment  Add the value to the part number")
+            print(BoardConfig.option_help())
+            sys.exit(0)
         else:
             sys.stderr.write("Unknown flag: " + i + "\n")
             sys.exit(1)
@@ -48,12 +70,24 @@ for i in sys.argv[1:]:
     pass
 
 if outfn is None:
-    sys.stderr.write("No CSV BOM file and XLS/CSV output file given\n")
+    sys.stderr.write("No input (PCB or CSV BOM) file and XLS/CSV output"
+                     " file given\n")
     sys.exit(1)
     pass
 
-if not infn.endswith(".csv"):
-    sys.stderr.write("First file doesn't end in '.csv': " + infn[1] + "\n")
+if infn.endswith(".kicad_pcb"):
+    from_pcb = True
+elif infn.endswith(".csv"):
+    from_pcb = False
+    if config is not None:
+        sys.stderr.write("Board configuration options need the"
+                         " .kicad_pcb file as input\n")
+        sys.exit(1)
+        pass
+    pass
+else:
+    sys.stderr.write("First file doesn't end in '.kicad_pcb' or '.csv': "
+                     + infn + "\n")
     sys.exit(1)
     pass
 
@@ -65,22 +99,56 @@ elif not outfn.endswith(".xls") and not outfn.endswith(".xlsx"):
                      + outfn + "\n")
     sys.exit(1)
 
-f = open(infn)
-
-cf = csv.reader(f, delimiter=';')
-line = cf.__next__()
-if len(line) != 7:
-    sys.stderr.write("First line doesn't have 7 values, doesn't appear to be"
-                     + " a Kicad BOM output")
-    sys.exit(1)
-    pass
-
-expected_first_line = 'Id;Designator;Footprint;Quantity;Designation;Supplier and ref;'.split(";")
-for i in range(0, len(expected_first_line)):
-    if line[i] != expected_first_line[i]:
-        sys.stderr.write("First line pos %d: Expected %s, got %s" %
-                         (i, expected_first_line[i], line[i]))
+# Read the input into a list of (designators, footprint, quantity,
+# value) rows.
+bom_rows = []
+if from_pcb:
+    try:
+        parts = BoardConfig.read_pcb(infn)
+        fitted = BoardConfig.resolve(config, parts)
+    except BoardConfig.ConfigError as e:
+        sys.stderr.write(str(e) + "\n")
         sys.exit(1)
+        pass
+    groups = {}
+    for ref in fitted:
+        key = (fitted[ref], parts[ref].footprint)
+        groups.setdefault(key, []).append(ref)
+        pass
+    for (value, footprint), refs in groups.items():
+        refs.sort(key=BoardConfig.natural_key)
+        bom_rows.append((', '.join(refs), footprint, str(len(refs)), value))
+        pass
+    bom_rows.sort(key=lambda r: BoardConfig.natural_key(r[0].split(',')[0]))
+else:
+    f = open(infn)
+
+    cf = csv.reader(f, delimiter=';')
+    line = cf.__next__()
+    if len(line) != 7:
+        sys.stderr.write("First line doesn't have 7 values, doesn't appear"
+                         + " to be a Kicad BOM output")
+        sys.exit(1)
+        pass
+
+    expected_first_line = 'Id;Designator;Footprint;Quantity;Designation;Supplier and ref;'.split(";")
+    for i in range(0, len(expected_first_line)):
+        if line[i] != expected_first_line[i]:
+            sys.stderr.write("First line pos %d: Expected %s, got %s" %
+                             (i, expected_first_line[i], line[i]))
+            sys.exit(1)
+            pass
+        pass
+
+    lineno = 1
+    for line in cf:
+        lineno += 1
+        if len(line) != 8:
+            sys.stderr.write("Line %s doesn't have 8 values, it has %d" %
+                             (lineno, len(line)));
+            sys.exit(1)
+            pass
+        bom_rows.append((line[1], line[2], line[3], line[4]))
         pass
     pass
 
@@ -318,6 +386,7 @@ other_components = {
     ('MAX4995AAUT+T', 'SOT-23-6_Handsoldering'): None,
     ('TQP7M9106', 'QFN24_TQP7M9104_QOR'): None,
     ('MMCX-J-P-H-RA-TH1', 'COAX4_MMCX-J-P-H-RA-TH1_SAI'): None,
+    ('CONUFL001-SMD-T', 'CONN1_CONUFL_TEC'): None,
     ('STWD100NYWY3F', 'SOT-23-5'): None,
     ('ESQ-126-38-G-D', 'CONN_ESQ-126-39-G-D_SAI'): None,
     ('TPS62A02AQDRLRQ1', 'DRL0006A-MFG'): None,
@@ -401,6 +470,7 @@ def xlat_value_to_partnum(s, footprint):
 
 if do_xls:
     # Output in Excel format
+    from openpyxl import Workbook
     wb = Workbook()
     ws = wb.active
 
@@ -412,24 +482,18 @@ if do_xls:
     ws.cell(lineno, 5, 'Manufacturer')
     ws.cell(lineno, 6, 'Quantity')
 
-    for line in cf:
-        lineno += 1
-        if len(line) != 8:
-            sys.stderr.write("Line %s doesn't have 8 values, it has %d" %
-                             (lineno, len(line)));
-            sys.exit(1)
-            pass
-        if line[4] == "TestPoint":
+    for (designator, footprint, quantity, value) in bom_rows:
+        if value == "TestPoint":
             continue
-        designator = line[1]
-        footprint = xlat_footprint(line[2]).strip('"')
-        (mfg, partnum) = xlat_value_to_partnum(line[4], footprint)
+        lineno += 1
+        footprint = xlat_footprint(footprint).strip('"')
+        (mfg, partnum) = xlat_value_to_partnum(value, footprint)
         ws.cell(lineno, 1, partnum)
         ws.cell(lineno, 2, designator)
         ws.cell(lineno, 3, footprint)
-        ws.cell(lineno, 4, line[4])
+        ws.cell(lineno, 4, value)
         ws.cell(lineno, 5, mfg)
-        ws.cell(lineno, 6, line[3])
+        ws.cell(lineno, 6, quantity)
         pass
 
     wb.save(outfn)
@@ -438,23 +502,15 @@ else:
     # Output in CSV format
     outfile = open(outfn, "w")
     ocf = csv.writer(outfile)
-    lineno = 1
     ocf.writerow(('Comment', 'Designator', 'Footprint', 'Value',
                   'Manufacturer', 'Quantity'))
-    for line in cf:
-        lineno += 1
-        if len(line) != 8:
-            sys.stderr.write("Line %s doesn't have 8 values, it has %d" %
-                             (lineno, len(line)));
-            sys.exit(1)
-            pass
-        if line[4] == "TestPoint":
+    for (designator, footprint, quantity, value) in bom_rows:
+        if value == "TestPoint":
             continue
-        designator = line[1]
-        footprint = xlat_footprint(line[2]).strip('"')
-        (mfg, partnum) = xlat_value_to_partnum(line[4], footprint)
+        footprint = xlat_footprint(footprint).strip('"')
+        (mfg, partnum) = xlat_value_to_partnum(value, footprint)
         #comment = comment.replace('Ω', 'ohm')
-        ocf.writerow((partnum, designator, footprint, line[4], mfg, line[3]))
+        ocf.writerow((partnum, designator, footprint, value, mfg, quantity))
         pass
     pass
 

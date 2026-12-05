@@ -17,19 +17,23 @@ PacSatFSKBoard directory:
 
 Remove the old files:
 ```
-  rm -r gerbers PacSat_AFSK.csv PacSat_AFSK-all-pos.csv
+  rm -r gerbers PacSat_AFSK-all-pos.csv
 ```
 
-On the PCB Editor window in KiCad, click on "File", then "Fabrication
-Outputs", then "Bill of Materials".  Use the defaults there and save
-it under the default name, `PacSat_AFSK.csv`.
+The BOM is generated directly from the PCB file, so there is no BOM
+export from KiCad.  Make sure the PCB is up to date with the
+schematic and saved.
 
-Under the same menu now choose "Component Placement" and use the
-defaults, except *IMPORTANT* click on "Exclude all components with the
-Do Not Populate flag set" box.  For some reason that setting doesn't
-get saved.  Then save it under the default name
-`PacSat_AFSK-all-pos.csv`.  This is placement for both sides of the
-board.  Then close this window.
+On the PCB Editor window in KiCad, click on "File", then "Fabrication
+Outputs", then "Component Placement" and use the defaults, except
+*IMPORTANT* make sure the "Exclude all footprints with the Do Not
+Populate flag set" box is *not* checked (the picture at the end of
+this file shows it checked; that was the old procedure).
+FixupPOS.py removes the parts that are not fitted for the board
+configuration, and it needs all of them in the file to do that.  It
+will complain if fitted parts are missing.  Save it under the default
+name `PacSat_AFSK-all-pos.csv`.  This is placement for both sides of
+the board.  Then close this window.
 
 Under the same menu now choose "Gerbers" and use the defaults.  It
 saves by default in the output directory "gerbers".  Click on
@@ -39,19 +43,32 @@ on "Plot" then close the window.
 A section at the end of this file has pictures of the various windows
 used for generating the outputs.
 
-Now you must process the files to make them suitable.  I'm going to
-put the output files in a PacSat directory in my home directory.
-Do the following:
+Now you must generate the BOM and process the position file.  Both
+programs take the same board configuration options, which select the
+parts to fit; see the Board Configurations section of the ICD, or run
+`./BoardConfig.py -help`.  You must give the same options to both.  To
+see what a configuration changes relative to the schematic, run
+`./BoardConfig.py <options> -list`.
+
+I'm going to put the output files in a PacSat directory in my home
+directory.  For example, for board 1 of a dual-board pair sharing
+antennas through a diplexer, do the following:
 ```
-  ./FixupBOM.py PacSat_AFSK.csv ~/PacSat/PacSat_AFSK-bom.csv
-  ./FixupPOS.py PacSat_AFSK-all-pos.csv >~/PacSat/PacSat_AFSK-pos.csv
+  OPTS="-board 1 -shared -antenna diplexer"
+  ./FixupBOM.py $OPTS PacSat_AFSK.kicad_pcb ~/PacSat/PacSat_AFSK-bom.csv
+  ./FixupPOS.py $OPTS PacSat_AFSK-all-pos.csv >~/PacSat/PacSat_AFSK-pos.csv
   zip -r ~/PacSat/PacSat_AFSK-gerbers.zip gerbers/
 ```
 
+Without any configuration options, the schematic's DNP settings are
+used as-is.
+
 If building for flight, add the `-space` option to FixupBOM.py so it
 chooses low outgassing devices and a few space rated parts for
-critical places.  The RF splitter U52 must be special-ordered with
-lower-outgassing epoxy, inform the board shop about this.
+critical places, and add `-no-leds` to the configuration options for
+both programs to remove the LEDs.  The RF splitter U52 must be
+special-ordered with lower-outgassing epoxy, inform the board shop
+about this.
 
 Send those three files (PacSat\_AFSK-bom.csv, PacSat\_AFSK-pos.csv, and
 PacSat\_AFSK-gerbers.zip) to your board manufacturer.
