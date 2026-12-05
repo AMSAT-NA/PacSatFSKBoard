@@ -1065,10 +1065,10 @@ component size and routing.  The distances are so small that the loss
 is really negligible, and most of the distance traveled by the signal
 is in the components, not on the traces.
 
-Vias are all 0.254mm holes with 0.508 annular rings and 0.2032 clearance
-(.9154mm opening for the via).  There's some trickiness played with
-zones to get the clearance around the vias what we want in the high
-power RF section.
+Vias are all 0.254mm holes with 0.508 pads (0.127mm annular rings) and
+0.2032 clearance (.9144mm opening for the via).  There's some
+trickiness played with zones to get the clearance around the vias what
+we want in the high power RF section.
 
 # RF Power Output Considerations
 
@@ -1081,12 +1081,12 @@ output of the PA.  If you wanted to go class C, a different device
 would probably be better.
 
 That means to transmit at 2W, it would need ~4W of power, or 800ma of
-current.  The current limiter on the PA limits it to 625ma, so that's
-going to limit us to around 3W, or 1.5W (31.8dBm) of output power.
+current.  The current limiter on the PA limits it to 810ma, so it can
+do full output power.  The DAC driving the bias can control the power
+usage.
 
 The power output chain should have ~1db of loss, putting us at
-30.8dBm, or around 1.2W.  This can be controlled by a DAC feeding the
-PA input.
+32dBm, or around 1.6W.
 
 # Directional Coupler
 
