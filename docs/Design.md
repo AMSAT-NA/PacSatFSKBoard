@@ -61,7 +61,11 @@ antennas through a diplexer, do the following:
 ```
 
 Without any configuration options, the schematic's DNP settings are
-used as-is.
+used as-is.  This is the equivalent of running:
+```
+  OPTS="-board 0 -fit R228 -power-off"
+```
+which is board 0 with the external power off line to PC104 in place.
 
 If building for flight, add the `-space` option to FixupBOM.py so it
 chooses low outgassing devices and a few space rated parts for
