@@ -512,6 +512,10 @@ antenna on the diplexer output or two separate antennas, but you can't
 do both at the same time.  R124 and R138 could be removed or added to
 disconnect/connect the diplexer without changing the other components.
 
+Note that on a board2 with shared antennas you always configure for
+dual antennas, never for a diplexer.  The diplexer would be on board1
+in this case.
+
 ## Dual Board Fault Tolerance
 
 The following table shows what needs to be populated or unpopulated
@@ -556,7 +560,8 @@ listed as optional.
 | R227		|	o		|			|	x		|
 | R228		|	o		|	x		|			|
 | R229		|	o		|			|	x		|
-| R230		|	o		|	x		|	x		|
+| R230		|	o		|	x		|			|
+| R231		|	o		|			|	x		|
 | U24 		|	o		|	x		|	x		|
 | R108		|	o		|	x		|	x		|
 | R101		|	o		|	x		|	x		|
@@ -570,19 +575,19 @@ listed as optional.
 | R185		|	o		|	x		|	x		|
 | R234		|	o		|	x		|	x		|
 | R191		|	o		|	x		|	x		|
-| R153		|	o		|	x		|	x		|
+| R235		|	o		|	x		|	x		|
 | R53 		|	o		|	x		|	x		|
 
 The following is for the power off line on the receiving board.  It's
 optional on board 0, but it would provide a way to power the board off
 from a PC104 pin so another board could do it.  R221 must be installed
-for the watchdog to work if the other parts are not installed.
+for the watchdog to work if the other parts are not installed.  You
+should never install both R221 and U5 at the same time.
 
 | Device	| Board0	| Board1	| Board2	|
 | ------	| ------	| ------	| ------	|
 | U5   		|	o		|	x		|	x 		|
 | R27  		|	o		|	x		|	x 		|
-| R117 		|	o		|	x		|	x 		|
 | R117 		|	o		|	x		|	x 		|
 | R232 		|	o		|	x		|	x 		|
 | C197 		|	o		|	x		|	x 		|
@@ -599,7 +604,6 @@ The following are for the antenna switches:
 | C111		|			|	x		|			|			|			|
 | C185		|			|	x		|			|			|			|
 | U33		|			|	x		|			|			|			|
-| R221		|	o		|			|			|			|			|
 | R107		|	x		|			|	x		|	x		|	x		|
 | R105		|			|	x		|			|			|			|
 | R106		|			|	x		|			|			|			|
