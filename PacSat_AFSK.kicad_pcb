@@ -89062,7 +89062,7 @@
 			(size 0.735 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C112-Pad2)")
+			(net "/Active Standby Config/Diplexer/RF-DUP2")
 			(pintype "passive")
 			(teardrops
 				(best_length_ratio 0.5)
@@ -115157,7 +115157,7 @@
 			(size 1.05 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C112-Pad2)")
+			(net "/Active Standby Config/Diplexer/RF-DUP2")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(teardrops
@@ -124284,7 +124284,7 @@
 			(size 0.735 0.62)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C112-Pad2)")
+			(net "/Active Standby Config/Diplexer/RF-DUP2")
 			(pintype "passive")
 			(teardrops
 				(best_length_ratio 0.5)
@@ -225558,23 +225558,6 @@
 		(uuid "f70f0934-d20a-4d4a-9b5a-37feb87fdcd5")
 	)
 	(segment
-		(start 47.09 -5.47)
-		(end 45.341642 -5.47)
-		(width 0.1725)
-		(layer "B.Cu")
-		(net "Net-(C112-Pad2)")
-		(uuid "042b58ff-f0fd-4a63-a5f6-95554bbe040b")
-	)
-	(arc
-		(start 47.09 -5.655142)
-		(mid 47.215398 -6.285558)
-		(end 47.5725 -6.82)
-		(width 0.1725)
-		(layer "B.Cu")
-		(net "Net-(C112-Pad2)")
-		(uuid "fcdeafb9-cd9f-494d-a736-1915babb6b19")
-	)
-	(segment
 		(start 58.515 -30.79)
 		(end 59.521299 -30.79)
 		(width 0.1524)
@@ -225717,6 +225700,23 @@
 		(layer "B.Cu")
 		(net "/AX5043/RX_4_ax5043/RF-RX4_TX_OUT3")
 		(uuid "f7acc60a-44e3-4f04-87d4-4f5d3a93af4f")
+	)
+	(segment
+		(start 47.09 -5.47)
+		(end 45.341642 -5.47)
+		(width 0.1725)
+		(layer "B.Cu")
+		(net "/Active Standby Config/Diplexer/RF-DUP2")
+		(uuid "042b58ff-f0fd-4a63-a5f6-95554bbe040b")
+	)
+	(arc
+		(start 47.09 -5.655142)
+		(mid 47.215398 -6.285558)
+		(end 47.5725 -6.82)
+		(width 0.1725)
+		(layer "B.Cu")
+		(net "/Active Standby Config/Diplexer/RF-DUP2")
+		(uuid "fcdeafb9-cd9f-494d-a736-1915babb6b19")
 	)
 	(zone
 		(net "Net-(U6-WDO_N)")
@@ -288252,7 +288252,7 @@
 		)
 	)
 	(zone
-		(net "Net-(C112-Pad2)")
+		(net "/Active Standby Config/Diplexer/RF-DUP2")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30062)
@@ -295601,7 +295601,7 @@
 		)
 	)
 	(zone
-		(net "Net-(C112-Pad2)")
+		(net "/Active Standby Config/Diplexer/RF-DUP2")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30401)
@@ -305822,7 +305822,7 @@
 		)
 	)
 	(zone
-		(net "Net-(C112-Pad2)")
+		(net "/Active Standby Config/Diplexer/RF-DUP2")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30189)
@@ -306560,7 +306560,7 @@
 		)
 	)
 	(zone
-		(net "Net-(C112-Pad2)")
+		(net "/Active Standby Config/Diplexer/RF-DUP2")
 		(layer "B.Cu")
 		(hatch none 0.1)
 		(priority 30048)
