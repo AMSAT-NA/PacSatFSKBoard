@@ -4890,3 +4890,8 @@ resist the oscillation.
 
 Double the 3.3V\_IN trace for carrying 2.6A and widen the trace out of
 the current limiter.  It wasn't wide enough for 2.6A at that length.
+
+## 2026-12-05
+
+Fix the TX output of the alternate transmits to better match what the
+AX5043 datasheet says.

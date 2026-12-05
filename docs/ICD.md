@@ -734,7 +734,7 @@ available for this.
 
 The fourth receive AX5043 has it's single-ended output connected to an
 optional external connection to another board.  This can be used for a
-second transmitter for fault tolerance or transmitting as a second
+second transmitter for fault tolerance or transmitting at a second
 frequency.
 
 To use this, remove R62 and add P23 and C154.  If impedance matching
