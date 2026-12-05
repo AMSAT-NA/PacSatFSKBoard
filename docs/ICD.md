@@ -494,25 +494,25 @@ A diplexer is available that allows a dual band antenna to be used
 instead of two single band antennas.  The loss is small (about .1dB)
 and it works with dual-board fault tolerance and on a single board.
 
-| Device    | Separate TX/RX AS | Diplexer AS  | Separate TX/RX DA | Diplexer DA |
-| ------    | ------            | ------       | -------           | ------      |
-| R138      |                   | board1       |                   |   x         |
-| C172      |                   | board1       |                   |   x         |
-| C112      |                   | board1       |                   |   x         |
-| L35       |                   | board1       |                   |   x         |
-| C129      |                   | board1       |                   |   x         |
-| L49       |                   | board1       |                   |   x         |
-| L44       |                   | board1       |                   |   x         |
-| R124      |                   | board1       |                   |   x         |
-| L45       |                   | board1       |                   |   x         |
-| R123      |                   | board1       |                   |   x         |
-| P25       |                   | board1       |                   |   x         |
-| P17       |   x               | board2       |     x             |             |
-| R97       |   board1          |              |     x             |             |
-| L40       |   board1          |              |     x             |             |
-| P15       |   x               | board2       |     x             |             |
-| L39       |   board1          |              |     x             |             |
-| R98       |   board1          |              |     x             |             |
+| Device    | Separate TX/RX AS | Diplexer AS  | Separate TX/RX DA/Board0 | Diplexer DA/Board0 |
+| ------    | ------            | ------       | -------                  | ------             |
+| R138      |                   | board1       |                          |   x                |
+| C172      |                   | board1       |                          |   x                |
+| C112      |                   | board1       |                          |   x                |
+| L35       |                   | board1       |                          |   x                |
+| C129      |                   | board1       |                          |   x                |
+| L49       |                   | board1       |                          |   x                |
+| L44       |                   | board1       |                          |   x                |
+| R124      |                   | board1       |                          |   x                |
+| L45       |                   | board1       |                          |   x                |
+| R123      |                   | board1       |                          |   x                |
+| P25       |                   | board1       |                          |   x                |
+| P17       |   x               | board2       |     x                    |                    |
+| R97       |   board1          |              |     x                    |                    |
+| L40       |   board1          |              |     x                    |                    |
+| P15       |   x               | board2       |     x                    |                    |
+| L39       |   board1          |              |     x                    |                    |
+| R98       |   board1          |              |     x                    |                    |
 
 You can install all these components and you can install a single
 antenna on the diplexer output or two separate antennas, but you can't
