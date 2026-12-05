@@ -1051,16 +1051,10 @@ See the ICD for details.
 
 All RF lines are coplanar.
 
-Lower power RF traces are 0.216mm wide with 0.2032mm coplanar clearance
-.109mm over ground.
-
-Higher power RF traces are 0.225mm with 0.5mm coplanar clearance 0.109mm
-over ground.
-
-The trace directly out of the PA and into the match is 0.762mm wide,
-.5mm coplanar clearance, 0.109mm over ground.  This presents a low
-impedance, in the 15 ohm range, to be closer to what is coming out of
-the PA.
+Lower current RF traces are 0.1725mm wide with either a 0.2032mm or a
+0.5mm coplanar clearance, .109mm over ground.  The higher current path
+right out of the PA is 0.762mm wide with a 0.5mm gap, which is about
+19 ohms.  But the PA output is low impedance, so that matches better.
 
 For the higher power traces, for RF impedance it would be better to
 use a wider trace higher over ground.  If you used layer 3 as the
@@ -1071,7 +1065,7 @@ component size and routing.  The distances are so small that the loss
 is really negligible, and most of the distance traveled by the signal
 is in the components, not on the traces.
 
-Vias are all 0.3048mm hold with 0.508 annular rings and 0.2032 clearance
+Vias are all 0.254mm holes with 0.508 annular rings and 0.2032 clearance
 (.9154mm opening for the via).  There's some trickiness played with
 zones to get the clearance around the vias what we want in the high
 power RF section.
