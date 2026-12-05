@@ -97,6 +97,11 @@ Add the following notes:
 
 * Same as above for U2 (the CPU chip).
 
+* U3 (the clock buffer) is the automotive LMK1C1106-Q1.  If it is not
+  available, use the commercial grade LMK1C1106PWR instead.  It has
+  the same function, pinout, and 14-pin TSSOP (PW) package, but is
+  rated for -40 to 105°C instead of -40 to 125°C.
+
 * A flight build must special-order U52 (the RF splitter) with
   low-outgassing epoxy.
   

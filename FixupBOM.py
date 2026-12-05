@@ -260,7 +260,7 @@ value_to_partnum_xlats_1a = {
 
     ('CLVC1G08BMDBVREP', 'SOT-23-5'): ('TI', 'SN54SC1G08MDBVTSEP'),
     ('SN74LV6T06PWREP', 'TSSOP14_PW_TEX'): ('TI', 'SN54SC6T06MPWTSEP'),
-    ('LT3045IMSE-1-PBF', 'MSE_12_ADI'): ('Analog', 'RHP51000IMSE-CSL')
+    ('LT3045IMSE-1-PBF', 'MSE_12_ADI'): ('Analog', 'RHP51000IMSE-CSL#PBF')
 }
 
 # General passive parts.
@@ -272,6 +272,7 @@ value_to_partnum_xlats_2 = {
     ('6.8pF',		'0402'): ('Murata',     'GCM1555C1H6R8BA16J'),
     ('10pF',		'0402'): ('Murata',	'GCM1555C1H100JA16D'),
     ('100pF',		'0402'): ('Murata',	'GCM1555C1H101JA16D'),
+    ('100pF',		'0603'): ('Murata',	'GCM1885C1H101JA16D'),
     ('1nF',		'0402'): ('Murata',	'GCM1555C1H102JA16D'),
     ('2.2nF',		'0603'): ('Murata',	'GCM1885C1H222JA16D'),
     ('3.3nF',		'0603'): ('Murata',	'GCM1885C1H332JA16D'),
@@ -327,6 +328,7 @@ value_to_partnum_xlats_2 = {
     ('549Ω 1%',	'0402'): ('Panasonic',	'ERJ-3EKF5490V'),
     ('1kΩ',	'0402'): ('Panasonic',	'ERJ-PA2F1001X'),
     ('1.3kΩ',	'0402'): ('Panasonic',	'ERA-2AED132X'),
+    ('2kΩ',     '0402'): ('Panasonic',  'ERA-2AED202X'),
     ('2.2kΩ',   '0402'): ('Wurth Electronik', '560112110087'),
     ('4.7kΩ',	'0402'): ('Panasonic',	'ERJ-PA2F4701X'),
     ('10kΩ',    '0402'): ('Panasonic',  'ERA-2AED103X'),
@@ -343,9 +345,11 @@ value_to_partnum_xlats_2 = {
     ('0Ω',	'0603'): ('Stackpole Electronics Inc', 'CSFA0603ZT0R00'),
     ('2.4kΩ',	'0603'): ('Wurth Electronik',	'560112116061'),
     ('3kΩ',	'0603'): ('Panasonic',	'ERJ-UP3F3001V'),
+    ('0.22Ω',	'0603'): ('Panasonic',	'ERJ-3RQFR22V'),
 
     ('0Ω metal',        '0402'): ('Rohm',      'PMR01ZZPJ000'),
     ('277Ω 0.1%',	'0402'): ('KOA Speer', 'RN73R1ETTP2770B25'),
+    ('1.8kΩ 1%',	'0402'): ('Panasonic', 'ERJ-2RKF1801X'),
     ('3.32kΩ 1%',	'0402'): ('Panasonic', 'ERJ-2RKF3321X'),
     ('3.0kΩ 1%',	'0402'): ('Panasonic', 'ERJ-2RKF3001X'),
     ('4.12kΩ 1%',       '0402'): ('Panasonic', 'ERJ-2RKF4121X'),
@@ -379,9 +383,9 @@ other_components = {
     ('MAX31331TETB+', 'TDFN-10-1EP_3x3mm_P0.5mm_EP0.9x2mm'): None,
     ('AS3016204-0108X0PSAY', 'SOIC-8_5.3x5.3mm_P1.27mm'): None,
     ('BAV116WSQ-7', 'D_SOD-323F'): None,
-    ('QPL9547', 'DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm'): None,
+    ('QPL9547', 'DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm'): ('Qorvo', 'QPL9547TR7'),
     ('AX5043', 'QFN28'): None,
-    ('TMS570LS0914APGEQQ1', 'TQFP-144_20x20mm_Pitch0.5mm'): None,
+    ('TMS570LS0914APGEQQ1', 'TQFP-144_20x20mm_Pitch0.5mm'): ('TI', 'TMS5700914APGEQQ1'),
     ('2118714-2', 'TE_2118714-2'): None,
     ('SN3257QDYYRQ1', 'DYY0016A'): None,
     ('TCAN1044AVDDFRQ1', 'TSOT-23-8'): None,
@@ -410,27 +414,27 @@ other_components = {
     ('2N7002TQ-7-F', 'SOT-523'): None,
     ('TPS71533QDCKRQ1', 'SOT-353_SC-70-5'): None,
     ('ADS1015BQDGSRQ1', 'TSSOP-10_3x3mm_P0.5mm'): None,
-    ('ESD601DPYRQ1', 'DPY0002A-MFG'): ('', ''),
-    ('CY7C65215-32LTXI', 'PG-VQFN-32-803'): None,
+    ('ESD601DPYRQ1', 'DPY0002A-MFG'): None,
+    ('CY7C65215-32LTXI', 'PG-VQFN-32-803'): ('Infineon', 'CY7C65215A-32LTXI'),
     ('CX90B1-24P', 'CX90B1-24P_HIR'): None,
     ('TLV75901PDRVT', 'DRV6_1X1P6_TEX'): None,
     ('FDC6318P', 'TSOT-23-6'): None,
-    ('DAC121S101QCMK', 'DDC0006A_L'): None,
+    ('DAC121S101QCMK', 'DDC0006A_L'): ('TI', 'DAC121S101QCMK/NOPB'),
     ('SCPS-4-62+', 'SCPS462'): ('Minicircuits', 'SCPS-4-62+ with space-rated expoxy'),
-    ('TMUX2821', 'Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm'): None,
-    ('TMUX2819', 'Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm'): None,
+    ('TMUX2821', 'Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm'): ('TI', 'TMUX2821DSGR'),
+    ('TMUX2819', 'Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm'): ('TI', 'TMUX2819DSGR'),
     ('REF3133AQDBZRQ1', 'SOT-23'): None,
     ('GSB1C4K11DSHR', 'AMPHENOL_GSB1C4K11DSHR'): None,
     ('LM73100RPWR', 'RPW0010A-MFG'): None,
-    ('TPS22919DCK', 'SOT-363_SC-70-6'): None,
-    ('TLV803EC29DCK', 'DCK0003A-IPC_A'): None,
-    ('TPS259474ARPW', 'RPW0010A-MFG'): None,
-    ('TPS259470LRPW', 'RPW0010A-MFG'): None,
+    ('TPS22919DCK', 'SOT-363_SC-70-6'): ('TI', 'TPS22919DCKR'),
+    ('TLV803EC29DCK', 'DCK0003A-IPC_A'): ('TI', 'TLV803EC29DCKR'),
+    ('TPS259474ARPW', 'RPW0010A-MFG'): ('TI', 'TPS259474ARPWR'),
+    ('TPS259470LRPW', 'RPW0010A-MFG'): ('TI', 'TPS259470LRPWR'),
     ('REF3130AQDBZRQ1', 'SOT-23'): None,
     ('CLVC1G08BMDBVREP', 'SOT-23-5'): None,
     ('CLVC1GX04MDRLREP', 'DRL6'): None,
     ('SN74LV6T06PWREP', 'TSSOP14_PW_TEX'): None,
-    ('LT3045IMSE-1-PBF', 'MSE_12_ADI'): ('', '')
+    ('LT3045IMSE-1-PBF', 'MSE_12_ADI'): ('Analog', 'LT3045IMSE-1#PBF')
 }
 
 used = {}
