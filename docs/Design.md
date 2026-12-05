@@ -48,7 +48,7 @@ Do the following:
   zip -r ~/PacSat/PacSat_AFSK-gerbers.zip gerbers/
 ```
 
-If building for flight, add the `--space` option to FixupBOM.py so it
+If building for flight, add the `-space` option to FixupBOM.py so it
 chooses low outgassing devices and a few space rated parts for
 critical places.  The RF splitter U52 must be special-ordered with
 lower-outgassing epoxy, inform the board shop about this.
@@ -427,7 +427,7 @@ normal black plastic chips, black plastic transistors, black plastic
 diodes, ceramic capacitors, or resistors.
 
 The BOM fixup program, which adds the actual device numbers, has a
-`--space` option that switches to low outgassing inductors and
+`-space` option that switches to low outgassing inductors and
 ferrites.
 
 This leaves connectors and a number of special devices:
