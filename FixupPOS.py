@@ -1,9 +1,14 @@
 #!/usr/bin/python3
 
-# This program read a Kicad PCL (POS) output from stdin or from a file
-# supplied on the command line and generates a PCL suitable for JLCPCB
-# on standard output.  This involves rearranging the columns and
-# changing the column names, and removing parts that are not fitted.
+# This program reads a KiCad PCL (POS) output and generates a PCL
+# suitable for JLCPCB, in XLS or CSV format.  This involves
+# rearranging the columns and changing the column names, and removing
+# parts that are not fitted.
+#
+# Usage: FixupPOS.py [options] <pos.csv> <out.csv|out.xls|out.xlsx|->
+#
+# An input file name of "-" reads standard input.  An output file name
+# of "-" writes CSV to standard output.
 #
 # The PCL file must be in CSV format.  Export it from KiCad *without*
 # excluding DNP parts; this program takes out the parts that are not
@@ -25,6 +30,7 @@ except BoardConfig.ConfigError as e:
     pass
 
 infn = None
+outfn = None
 pcbfn = None
 i = 0
 while i < len(args):
@@ -42,7 +48,7 @@ while i < len(args):
         pass
     elif a in ('-help', '--help', '-h'):
         print("Usage: FixupPOS.py [-pcb file.kicad_pcb] [options]"
-              " [pos.csv] >out.csv")
+              " <pos.csv|-> <out.csv|out.xls|out.xlsx|->")
         print(BoardConfig.option_help())
         sys.exit(0)
     elif a.startswith('-') and a != '-':
@@ -50,11 +56,28 @@ while i < len(args):
         sys.exit(1)
     elif infn is None:
         infn = a
+    elif outfn is None:
+        outfn = a
     else:
         sys.stderr.write("Too many filenames given\n")
         sys.exit(1)
         pass
     i += 1
+    pass
+
+if outfn is None:
+    sys.stderr.write("No input (KiCad POS CSV) file and XLS/CSV output"
+                     " file given\n")
+    sys.exit(1)
+    pass
+
+do_xls = True
+if outfn == "-" or outfn.endswith(".csv"):
+    do_xls = False
+elif not outfn.endswith(".xls") and not outfn.endswith(".xlsx"):
+    sys.stderr.write("Second file doesn't end in '.xls' or '.xlsx' or '.csv'"
+                     " and isn't '-': " + outfn + "\n")
+    sys.exit(1)
     pass
 
 try:
@@ -65,10 +88,11 @@ except BoardConfig.ConfigError as e:
     sys.exit(1)
     pass
 
-if infn is not None and infn != '-':
+if infn != '-':
     f = open(infn)
 else:
     f = sys.stdin
+    pass
 
 cf = csv.reader(f)
 line = cf.__next__()
@@ -121,9 +145,34 @@ if missing:
     sys.exit(1)
     pass
 
-ocf = csv.writer(sys.stdout)
-ocf.writerow(('Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'))
-for line in rows:
-    rotation = int(float(line[5]))
-    ocf.writerow((line[0], line[3], line[4], line[6], rotation))
+header = ('Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation')
+if do_xls:
+    # Output in Excel format
+    from openpyxl import Workbook
+    wb = Workbook()
+    ws = wb.active
+    for (col, h) in enumerate(header):
+        ws.cell(1, col + 1, h)
+        pass
+    for (lineno, line) in enumerate(rows):
+        rotation = int(float(line[5]))
+        for (col, v) in enumerate((line[0], float(line[3]), float(line[4]),
+                                   line[6], rotation)):
+            ws.cell(lineno + 2, col + 1, v)
+            pass
+        pass
+    wb.save(outfn)
+else:
+    # Output in CSV format
+    if outfn == "-":
+        outfile = sys.stdout
+    else:
+        outfile = open(outfn, "w")
+        pass
+    ocf = csv.writer(outfile)
+    ocf.writerow(header)
+    for line in rows:
+        rotation = int(float(line[5]))
+        ocf.writerow((line[0], line[3], line[4], line[6], rotation))
+        pass
     pass

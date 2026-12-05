@@ -28,12 +28,12 @@ On the PCB Editor window in KiCad, click on "File", then "Fabrication
 Outputs", then "Component Placement" and use the defaults, except
 *IMPORTANT* make sure the "Exclude all footprints with the Do Not
 Populate flag set" box is *not* checked (the picture at the end of
-this file shows it checked; that was the old procedure).
-FixupPOS.py removes the parts that are not fitted for the board
-configuration, and it needs all of them in the file to do that.  It
-will complain if fitted parts are missing.  Save it under the default
-name `PacSat_AFSK-all-pos.csv`.  This is placement for both sides of
-the board.  Then close this window.
+this file shows it checked; that was the old procedure) and set the
+format to "CSV".  FixupPOS.py removes the parts that are not fitted
+for the board configuration, and it needs all of them in the file to
+do that.  It will complain if fitted parts are missing.  It will be
+saved under the name `PacSat_AFSK-all-pos.csv`.  This is placement for
+both sides of the board.  Then close this window.
 
 Under the same menu now choose "Gerbers" and use the defaults.  It
 saves by default in the output directory "gerbers".  Click on
@@ -56,7 +56,7 @@ antennas through a diplexer, do the following:
 ```
   OPTS="-board 1 -shared -antenna diplexer"
   ./FixupBOM.py $OPTS PacSat_AFSK.kicad_pcb ~/PacSat/PacSat_AFSK-bom.csv
-  ./FixupPOS.py $OPTS PacSat_AFSK-all-pos.csv >~/PacSat/PacSat_AFSK-pos.csv
+  ./FixupPOS.py $OPTS PacSat_AFSK-all-pos.csv ~/PacSat/PacSat_AFSK-pos.csv
   zip -r ~/PacSat/PacSat_AFSK-gerbers.zip gerbers/
 ```
 
@@ -65,7 +65,10 @@ used as-is.  This is the equivalent of running:
 ```
   OPTS="-board 0 -fit R228 -power-off"
 ```
+
 which is board 0 with the external power off line to PC104 in place.
+Both programs can write .csv, .xls, or .xlsx files, or CSV to standard
+output if the output file name is `-`.
 
 If building for flight, add the `-space` option to FixupBOM.py so it
 chooses low outgassing devices and a few space rated parts for

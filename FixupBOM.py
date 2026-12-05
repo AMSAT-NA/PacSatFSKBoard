@@ -12,6 +12,9 @@
 # schematic's DNP settings are used.  The configuration options can't
 # be used with a CSV input, because KiCad leaves DNP parts out of its
 # BOM export.
+#
+# If the output file name is "-", the BOM is written to standard
+# output in CSV format.  Messages always go to standard error.
 
 import sys
 import csv
@@ -45,7 +48,7 @@ for i in args:
             value_in_comment = True
         elif i in ('-help', '--help', '-h'):
             print("Usage: FixupBOM.py [options] <PacSat_AFSK.kicad_pcb|"
-                  "bom.csv> <out.csv|out.xls|out.xlsx>")
+                  "bom.csv> <out.csv|out.xls|out.xlsx|->")
             print("  -space             Use space-rated/low outgassing parts")
             print("  -unused            List unused part number entries")
             print("  -value-in-comment  Add the value to the part number")
@@ -92,11 +95,11 @@ else:
     pass
 
 do_xls = True
-if outfn.endswith(".csv"):
+if outfn == "-" or outfn.endswith(".csv"):
     do_xls = False
 elif not outfn.endswith(".xls") and not outfn.endswith(".xlsx"):
-    sys.stderr.write("Second file doesn't end in '.xls' or '.xlsx' or '.csv': "
-                     + outfn + "\n")
+    sys.stderr.write("Second file doesn't end in '.xls' or '.xlsx' or '.csv'"
+                     " and isn't '-': " + outfn + "\n")
     sys.exit(1)
 
 # Read the input into a list of (designators, footprint, quantity,
@@ -500,7 +503,11 @@ if do_xls:
     pass
 else:
     # Output in CSV format
-    outfile = open(outfn, "w")
+    if outfn == "-":
+        outfile = sys.stdout
+    else:
+        outfile = open(outfn, "w")
+        pass
     ocf = csv.writer(outfile)
     ocf.writerow(('Comment', 'Designator', 'Footprint', 'Value',
                   'Manufacturer', 'Quantity'))
@@ -515,32 +522,32 @@ else:
     pass
 
 if unknown_components:
-    print("Unknown components:")
+    print("Unknown components:", file=sys.stderr)
     for i in unknown_components:
-        print("  " + i)
+        print("  " + i, file=sys.stderr)
         pass
     pass
 
 if find_unused:
-    print("Unused components:")
+    print("Unused components:", file=sys.stderr)
     for i in value_to_partnum_xlats_1:
         if not i in used:
-            print("  " + str(i))
+            print("  " + str(i), file=sys.stderr)
             pass
         pass
     for i in value_to_partnum_xlats_1a:
         if not i in used:
-            print("  " + str(i))
+            print("  " + str(i), file=sys.stderr)
             pass
         pass
     for i in value_to_partnum_xlats_2:
         if not i in used:
-            print("  " + str(i))
+            print("  " + str(i), file=sys.stderr)
             pass
         pass
     for i in other_components:
         if not i in used:
-            print("  " + str(i))
+            print("  " + str(i), file=sys.stderr)
             pass
         pass
     pass
