@@ -5055,6 +5055,12 @@
 		(uuid "2156a9ce-339f-43c8-b3f3-5d2e6ac05631")
 	)
 	(junction
+		(at 394.97 201.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "238bc4db-ba2a-48e1-b366-2fa189f32ad9")
+	)
+	(junction
 		(at 152.4 218.44)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5742,6 +5748,16 @@
 	)
 	(wire
 		(pts
+			(xy 402.59 201.93) (xy 394.97 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1acbc8d7-fb72-4beb-afb3-124e8205746b")
+	)
+	(wire
+		(pts
 			(xy 149.86 109.22) (xy 135.89 109.22)
 		)
 		(stroke
@@ -6042,7 +6058,7 @@
 	)
 	(wire
 		(pts
-			(xy 394.97 209.55) (xy 394.97 212.09)
+			(xy 394.97 200.66) (xy 394.97 201.93)
 		)
 		(stroke
 			(width 0)
@@ -6229,6 +6245,16 @@
 			(type default)
 		)
 		(uuid "3b8cfbd8-bd2c-4ec6-a28c-a5bf414217a3")
+	)
+	(wire
+		(pts
+			(xy 402.59 213.36) (xy 402.59 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ce55bf4-02cc-45d9-90fa-1e8491e103f5")
 	)
 	(wire
 		(pts
@@ -8072,6 +8098,16 @@
 	)
 	(wire
 		(pts
+			(xy 394.97 201.93) (xy 394.97 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b35b75cd-7030-4ebe-9ab1-a992da8f619f")
+	)
+	(wire
+		(pts
 			(xy 231.14 45.72) (xy 231.14 29.21)
 		)
 		(stroke
@@ -8299,6 +8335,16 @@
 			(type default)
 		)
 		(uuid "c2f31bb4-02b4-4ccd-b555-7777247e2ba7")
+	)
+	(wire
+		(pts
+			(xy 402.59 203.2) (xy 402.59 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4568adf-1b6b-40d1-96b4-2cafa6660bcd")
 	)
 	(wire
 		(pts
@@ -15193,7 +15239,7 @@
 	)
 	(symbol
 		(lib_id "power:+3.3V")
-		(at 394.97 209.55 0)
+		(at 394.97 200.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15204,7 +15250,7 @@
 		(fields_autoplaced yes)
 		(uuid "0dbddc77-40b6-4d1f-99d5-cafd238ac4f0")
 		(property "Reference" "#PWR086"
-			(at 394.97 213.36 0)
+			(at 394.97 204.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15215,7 +15261,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 394.97 205.74 0)
+			(at 394.97 196.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15225,7 +15271,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 394.97 209.55 0)
+			(at 394.97 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15236,7 +15282,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 394.97 209.55 0)
+			(at 394.97 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15247,7 +15293,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 394.97 209.55 0)
+			(at 394.97 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17981,6 +18027,83 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
 					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 402.59 207.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "69c42e9c-6c67-4ead-9e09-18bf7b00eb86")
+		(property "Reference" "C121"
+			(at 400.812 203.454 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 401.066 211.074 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+			(at 403.5552 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 402.59 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 402.59 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c77eb914-71b1-471e-9c3a-0a8818dad795")
+		)
+		(pin "2"
+			(uuid "3fe56745-0df9-4003-ad3b-68cc3a76c61a")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
+					(reference "C121")
 					(unit 1)
 				)
 			)
@@ -20857,6 +20980,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 402.59 213.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eb1dc029-ff4c-4543-b8a4-361fabc09e14")
+		(property "Reference" "#PWR0269"
+			(at 402.59 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 402.717 217.7542 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 402.59 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 402.59 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 402.59 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e3f66f8a-5c0c-45cc-a1b7-879b00f719c1")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/adf61ae3-df77-4e04-8bda-b4049a36fcf4"
+					(reference "#PWR0269")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 104.14 194.31 0)
 		(unit 1)
@@ -21270,6 +21470,7 @@
 		)
 		(property "Value" "GND"
 			(at 355.727 215.2142 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -3125,6 +3125,12 @@
 		(uuid "1a3e2e25-6504-4a0a-9020-9f2a57819dc9")
 	)
 	(junction
+		(at 292.1 27.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1deeadb5-1232-4f5b-925d-76d976157c10")
+	)
+	(junction
 		(at 271.78 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3273,6 +3279,16 @@
 			(type default)
 		)
 		(uuid "042985a0-906b-4e47-807f-1c1538c6605c")
+	)
+	(wire
+		(pts
+			(xy 314.96 29.21) (xy 314.96 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "089b8c81-c6b0-4d13-aa42-c8b6db37ceed")
 	)
 	(wire
 		(pts
@@ -3966,6 +3982,16 @@
 	)
 	(wire
 		(pts
+			(xy 314.96 38.1) (xy 314.96 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a5d5f01-b1f5-466e-a198-870818be2d45")
+	)
+	(wire
+		(pts
 			(xy 76.2 242.57) (xy 77.47 242.57)
 		)
 		(stroke
@@ -4403,6 +4429,16 @@
 			(type default)
 		)
 		(uuid "fef417ff-1641-492c-9e42-d4b7fcca1066")
+	)
+	(wire
+		(pts
+			(xy 314.96 27.94) (xy 292.1 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff3151a0-d8a6-4fbc-afcc-0b0a58839ae6")
 	)
 	(global_label "REG_3V3"
 		(shape input)
@@ -7429,6 +7465,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 314.96 38.1 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7f270d35-e9cc-4693-a65b-efb583d73425")
+		(property "Reference" "#PWR09"
+			(at 314.96 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 314.833 42.4942 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 314.96 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7fa20025-587a-4c69-a9d2-89a3fa869310")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/00000000-0000-0000-0000-00005a0ea76a"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 170.18 184.15 180)
 		(unit 1)
@@ -7897,6 +8011,83 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/00000000-0000-0000-0000-00005a0ea76a"
 					(reference "TH3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 314.96 33.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ea0c7d2-396d-4167-b5ff-2181181f911b")
+		(property "Reference" "C208"
+			(at 313.182 29.464 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 313.436 37.084 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+			(at 315.9252 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 314.96 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "13afe8c8-6504-45f6-ac3f-d28b4be6ef87")
+		)
+		(pin "2"
+			(uuid "a93be682-6c34-4c46-ac36-1239428e6a55")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/00000000-0000-0000-0000-00005a0ea76a"
+					(reference "C208")
 					(unit 1)
 				)
 			)
@@ -8395,6 +8586,7 @@
 		)
 		(property "Value" "GND"
 			(at 292.227 66.6242 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
