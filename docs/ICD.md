@@ -473,6 +473,13 @@ Some GPIO lines and an I2C bus also go the PC104 from the ACP.
 The board has a large number of options for configuration depending on
 what parts are installed.
 
+Tables in this section show what needs to be populated or unpopulated
+for different dual board configurations.  "AS" means the boards share
+an antenna, DA mean dual antennas where each board has its own
+antennas.  "x" means populate, blank means do not populate, and "o"
+mean optional; in most cases you can use that line for different
+purposes.
+
 ## Oscillator
 
 The oscillator in place is a 3.2x2.5mm standard footprint.  The one in
@@ -487,25 +494,25 @@ A diplexer is available that allows a dual band antenna to be used
 instead of two single band antennas.  The loss is small (about .1dB)
 and it works with dual-board fault tolerance and on a single board.
 
-| Device    | Separate TX/RX | Diplexer  |
-| ------    | ------         | ------    |
-| R138      |                |   x       |
-| C172      |                |   x       |
-| C112      |                |   x       |
-| L35       |                |   x       |
-| C129      |                |   x       |
-| L49       |                |   x       |
-| L44       |                |   x       |
-| R124      |                |   x       |
-| L45       |                |   x       |
-| R123      |                |   x       |
-| P25       |                |   x       |
-| P17       |   x            | board2    |
-| R97       |   board1       |           |
-| L40       |   board1       |           |
-| P15       |   x            | board2    |
-| L39       |   board1       |           |
-| R98       |   board1       |           |
+| Device    | Separate TX/RX AS | Diplexer AS  | Diplexer DA |
+| ------    | ------            | ------       | ------      |
+| R138      |                   |   x          |   x         |
+| C172      |                   |   x          |   x         |
+| C112      |                   |   x          |   x         |
+| L35       |                   |   x          |   x         |
+| C129      |                   |   x          |   x         |
+| L49       |                   |   x          |   x         |
+| L44       |                   |   x          |   x         |
+| R124      |                   |   x          |   x         |
+| L45       |                   |   x          |   x         |
+| R123      |                   |   x          |   x         |
+| P25       |                   |   x          |   x         |
+| P17       |   x               | board2       |             |
+| R97       |   board1          |              |             |
+| L40       |   board1          |              |             |
+| P15       |   x               | board2       |             |
+| L39       |   board1          |              |             |
+| R98       |   board1          |              |             |
 
 You can install all these components and you can install a single
 antenna on the diplexer output or two separate antennas, but you can't
@@ -519,10 +526,10 @@ board2, just on board1.
 
 ## Dual Board Fault Tolerance
 
-R91 and R93 tell the boards if they are board1 or board2.  R206 and
-R207 are the main serial port lines to the board1 CPU.  You cannot
+R91 and R93 tell the boards if they are board 1 or board2.  R206 and
+R207 are the main serial port lines to the board 1 CPU.  You cannot
 have two boards driving the same serial port lines, so these must be
-removed for board2.  You can optionally hook board2 to the PC104 on
+removed for board2.  You can optionally hook board 2 to the PC104 on
 different lines using R208 and R209.
 
 | Device    | Board0    | Board1    | Board2    |
