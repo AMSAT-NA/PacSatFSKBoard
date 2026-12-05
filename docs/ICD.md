@@ -46,6 +46,37 @@ The board uses the physical layout described by the Pumpkin Space
 CubSatKit(TM) PCB specification at
 https://www.pumpkinspace.com/supporting-documents.html
 
+### Mechanical Considerations
+
+The board violates top and bottom spacing in some places, primarily
+because of the requirements for heat sink on the PA, but also on some
+connectors.
+
+#### PA Heat Sink
+The heat sink for the PA extends well below the bottom of the board,
+which affects the board below this one in a stack.  The bottom of the
+plate is about 6.5mm below the board (3.3mm standoffs plus the 3.175mm
+plate), the washers and nuts reach about 8.1mm, and with the M1.6 x
+12mm screws given above the screw tips reach about 10mm.  In a 15mm
+stack there is about 13.4mm between the bottom of this board and the
+top of the board below, so the board below must keep anything taller
+than about 3mm out of the area under the heat sink.  That area is at
+least 25.8mm x 11.6mm (larger if a larger heat sink is used), centered
+on the four mounting holes H6-H9, about 75.1mm from the left edge and
+28.8mm from the bottom edge of the board as viewed from the top with
+the PC104 connector facing up.  Cutting the screws to length after the
+nuts are torqued raises that to about 5mm.  Allow extra room for the
+copper braid or foil to the spacecraft structure.  If the board below
+can't meet this, put this board at the end of the stack, or with the
+heat sink facing a structure panel.
+
+#### Board1 shared antenna connectors
+
+On a board1 with shared antennas, P24 and P26 are right-angle MMCX
+connectors on the bottom of the board, roughly 4mm tall, with cables
+exiting toward the nearest board edge.  The board below must keep
+that area clear.
+
 ## Power Supply
 
 The power supply takes 5V and 3.3V and uses that to supply the rest of
