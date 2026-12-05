@@ -1,3 +1,137 @@
+# Initial Board Bring-up
+
+Do this on every new board before the bench tests below.  Record the
+board serial number, the configuration options, and every measurement.
+They are the baseline for later testing, including the TID test in
+RadTest.md.  The rail taps are the same as in RadTest.md.
+
+## 1. Check the Assembly
+
+* Run `./BoardConfig.py $OPTS -list` with the options the board was
+  built with and check the configuration parts against the board,
+  especially the board number resistors (R91/R93), the dual-board and
+  power-off parts, the antenna/diplexer/coupler parts, and U34 on
+  board 1.
+* Record whether U3 is the LMK1C1106-Q1 or the commercial
+  LMK1C1106PWR.
+* Check orientation of all ICs, Y2, and the LEDs.  Look for bridges on
+  U2 and the QFNs.  X-ray the bottom pads (U27, U2, U3 and the QFNs)
+  if possible.
+* The PA heat sink must be on before the PA is keyed.
+
+## 2. Unpowered Resistance Checks
+
+Measure each rail to GND, and +5Vext to 3.3V\_IN.  None should be a
+short.  Readings will drift as the capacitors charge, so record the
+settled value and compare against other boards.
+
+| Rail        | Tap |
+| ----------- | --- |
+| +5Vext      | C122.1 (0805, F) |
+| 3.3V\_IN    | C175.1 (0805, B) |
+| REG\_3V3    | C40.1 (0805, B) |
+| +3.3V       | TP1 |
+| +1.2V       | TP2 |
+| +5V         | C164.1 (0805, B) |
+| SSPA\_VCC   | TP3 |
+| LNA\_VCC    | C196.1 (1206, B) |
+| AX5043\_3V3 | C34.1 (0805, B) |
+| ANT\_3.3V   | C139.1 (0805, B) |
+| +3.3VAL     | C111.1 (1206, B) |
+
+## 3. Configure the USB Chip
+
+* Plug in USB with no other power.  Only the USB section is powered,
+  and USB power to the main board is off by default, so D2 (blue,
+  +5Vext) should stay off.
+* Check that the device enumerates, then configure it as described in
+  "Setting up the USB chip" in Design.md.
+* Unplug and replug, and check that both serial ports appear and that
+  `cygpio` works.
+
+## 4. First Power Up
+
+* With no firmware, the watchdog (U6) will drop POWER\_ENABLE every
+  1.12-2.24 s, cycling +3.3V, +5V and +1.2V.  Disable it for the rail
+  checks with `sudo cygpio 1 nowdog 1`, or temporarily fit R161 (remove
+  it afterwards).
+* Power from current-limited bench supplies through the PC104: 5V on
+  J2 pin 25 or 26, 3.3V on J2 pin 27 or 28, GND on J2 pins 29, 30 and
+  32.  Start with low current limits.  Do not also enable USB power
+  with `cygpio 1 power 1`.
+* Nothing should be on the external power-off input; open is "on".
+* Check the input currents and that nothing is getting hot.  Record
+  the input currents.
+* Check the rails:
+
+| Rail        | Tap              | Before firmware | Source |
+| ----------- | ---------------- | --------------- | ------ |
+| REG\_3V3    | C40.1 (0805, B)  | 3.3 V           | 3.3V\_IN through L29 |
+| +3.3V       | TP1              | 3.3 V           | U9, POWER\_ENABLE |
+| +1.2V       | TP2              | 1.2 V           | U36, after U9 PG |
+| +5V         | C164.1 (0805, B) | 5.0 V           | U60, POWER\_ENABLE |
+| +3.3VAL     | C111.1 (1206, B) | 3.3 V           | U34, board 1 only |
+| AX5043\_3V3 | C34.1 (0805, B)  | off             | U10, firmware enable |
+| LNA\_VCC    | C196.1 (1206, B) | off             | U7, firmware enable |
+| SSPA\_VCC   | TP3              | off             | U11, PA\_PWR\_EN |
+| ANT\_3.3V   | C139.1 (0805, B) | off             | U59, ANT\_EN from TMS570 |
+
+* POWER\_ENABLE (R221.1) and Power\_Reset\_N (R23.2) should be high.
+
+## 5. Watchdog
+
+* With the CPU still blank, re-enable the watchdog
+  (`sudo cygpio 1 nowdog 0`, or remove R161).  WATCHDOG\_OUT\_N
+  (R76.1) should pulse low for 140-280 ms every 1.12-2.24 s, and TP1
+  and C164.1 should collapse with each pulse.
+* Disable it again before programming.
+
+## 6. Clocks
+
+* Y2 output: 16 MHz clipped sine, at least 0.8 Vpp.
+* U3 CLKIN (pin 1): clean CMOS from U4.
+* U3 outputs: Clock\_TX (pin 6), Clock\_RX1 (11), Clock\_RX2 (13),
+  Clock\_RX3 (14), Clock\_RX4 (3).
+* Record the frequency offset.  It is the baseline for TCXO drift.
+* Use a low capacitance probe.  Don't probe the 32.768 kHz crystal
+  directly, check the RTC from firmware instead.
+
+## 7. Program the Processors
+
+Follow "Initial Board Programming" in Design.md: the TMS570 through
+JTAG with the watchdog disabled, then the ACP sysconfig and the ACP
+application.  Check the boot messages on both serial ports.
+
+## 8. Functional Checks
+
+* All four MRAMs: write, read back and verify.
+* RTC: set the time and check that it keeps time.
+* BOARD\_NUM (TMS570 pin 59) reads the right board number for the
+  configuration.
+* I2C: both ADS1015s and the temperature sensors respond.
+* CAN: both buses talk to another node.  Terminators should only be
+  fitted at the bus ends.
+* Enable each switched rail from firmware and check its voltage and
+  that its fault flag stays inactive: AX5043\_3V3, LNA\_VCC (about
+  4.9 V), SSPA\_VCC, ANT\_3.3V, and antenna power on J7.
+* ADREFHI (C17.1) is 3.000 V.
+* ILM readings are about zero with no load and track a known load.
+* PA, with the heat sink on and a dummy load on the output: start
+  with a low DAC setting and check the quiescent current on the
+  SSPA\_VCC ILM, then step up.  Compare FWD\_PWR/REV\_PWR telemetry
+  with an external power meter.
+* Receive: signal generator through a step attenuator into each RX
+  path, and check RSSI and packet decode on all four AX5043s.
+* Do the RF loopback test in Design.md to check the whole RF chain.
+* For a board pair, check the kill line and takeover (see the kill
+  line glitch test below and RadTest.md section 5).
+
+For flight boards, after the final programming, do the steps in
+"Things to do after final programming" in Design.md, and make sure
+R161 is not fitted.
+
+# Bench Tests
+
 Bench tests to perform:
 
 * EPS minimum supply: run at the EPS minimum supply voltage while

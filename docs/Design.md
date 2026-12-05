@@ -295,12 +295,10 @@ installed to do this.  They are not installed by default.
 
 ## Version 3 and later
 
-Version 3 and later boards do not have the 3.3V regulator populated,
-you must either supply both 5V and 3.3V, or you must install the 3.3V
-regulator (U4, R119, and R120).  There are unpopulated headers on the
-board that you can install to supply power (removed version 4 and
-later), but it's recommended to go through the PC104 or USB to supply
-power.
+Version 3 and later boards must be supplied with both 5V and 3.3V.
+There are unpopulated headers on the board that you can install to
+supply power (removed version 4 and later), but it's recommended to
+go through the PC104 or USB to supply power.
 
 For development, USB is the simplest, so unless you need to measure
 power usage, just use USB.
