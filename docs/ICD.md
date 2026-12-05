@@ -438,6 +438,82 @@ inactive.
 
 ### Dual Board Configurations
 
+See the section in Board Configurations for information on what parts
+to install for specific boards.
+
+## Antenna Control
+
+A small microprocessor, the antenna control processor (ACP), sits on a
+SPI bus connected to the main CPU.  It's primary purpose is antenna
+control.  It has two I2C busses that come out of J7, along with power
+and ground.  The power for the external antenna board is powered from
+3.3V\_IN to the power lines on J7 and may be turned on and off.
+
+Resistors (R147, R151, R152, and R153) are in place with pullups to
+the I2C lines.  See https://www.ti.com/lit/an/slva689/slva689.pdf for
+details on setting these resistors.  These can be modified or removed
+based upon what is required.
+
+These I2C lines do not have any latch up protection.  If the antenna
+board is off, it is possible that power can flow into the inputs of
+the I2C device on the other end, depending on the capabilities of the
+device.  Current is limited to about 6ma, so it's not a huge problem.
+You can increase the I2C pull ups if the bus can handle it to reduce
+that current.
+
+There are also two ADC controllers connected to this processor that
+have a separate connector, J10, for those outputs.  See the Extra ADC
+section for more details.  Another I2C from the ACP goes to this, and
+that I2C can optionally also go the PC104 connector.
+
+Some GPIO lines and an I2C bus also go the PC104 from the ACP.
+
+# Board Configurations
+
+The board has a large number of options for configuration depending on
+what parts are installed.
+
+## Oscillator
+
+The oscillator in place is a 3.2x2.5mm standard footprint.  The one in
+the schematic is 0.5ppm, but more accurate ones may become available
+from SiTime in the near future.  It has a clipped sine wave to CMOS
+circuit, but that circuit can also take a normal CMOS input.  So
+substitutions can be easily made.
+
+## Diplexer
+
+A diplexer is available that allows a dual band antenna to be used
+instead of two single band antennas.  The loss is small (about .1dB)
+and it works with dual-board fault tolerance and on a single board.
+
+| Device	| Dual Antennas	| Diplexer	|
+| ------	| ------		| ------	|
+| R138		|				|	x		|
+| C172		|				|	x		|
+| C112		|				|	x		|
+| L35		|				|	x		|
+| C129		|				|	x		|
+| L49		|				|	x		|
+| L44		|				|	x		|
+| R124		|				|	x		|
+| L45		|				|	x		|
+| R123		|				|	x		|
+| P25		|				|	x		|
+| P17		|	x			|			|
+| R97		|	x			|			|
+| L40		|	x			|			|
+| P15		|	x			|			|
+| L39		|	x			|			|
+| R98		|	x			|			|
+
+You can install all these components and you can install a single
+antenna on the diplexer output or two separate antennas, but you can't
+do both at the same time.  R124 and R138 could be removed or added to
+disconnect/connect the diplexer without changing the other components.
+
+## Dual Board Fault Tolerance
+
 The following table shows what needs to be populated or unpopulated
 for different dual board configurations.  "AS" means the boards share
 an antenna, DA mean dual antennas where each board has its own
@@ -545,64 +621,9 @@ the main antenna ports (P15 and P17, or the diplexer configuration).
 This leaves in many single points of failures and has slightly more
 loss, so it should only be used for testing.
 
-## Antenna Control
-
-A small microprocessor, the antenna control processor (ACP), sits on a
-SPI bus connected to the main CPU.  It's primary purpose is antenna
-control.  It has two I2C busses that come out of J7, along with power
-and ground.  The power for the external antenna board is powered from
-3.3V\_IN to the power lines on J7 and may be turned on and off.
-
-Resistors (R147, R151, R152, and R153) are in place with pullups to
-the I2C lines.  See https://www.ti.com/lit/an/slva689/slva689.pdf for
-details on setting these resistors.  These can be modified or removed
-based upon what is required.
-
-These I2C lines do not have any latch up protection.  If the antenna
-board is off, it is possible that power can flow into the inputs of
-the I2C device on the other end, depending on the capabilities of the
-device.  Current is limited to about 6ma, so it's not a huge problem.
-You can increase the I2C pull ups if the bus can handle it to reduce
-that current.
-
-There are also two ADC controllers connected to this processor that
-have a separate connector, J10, for those outputs.  See the Extra ADC
-section for more details.  Another I2C from the ACP goes to this, and
-that I2C can optionally also go the PC104 connector.
-
-Some GPIO lines and an I2C bus also go the PC104 from the ACP.
-
-# Board Configurations
-
-The board has a large number of options for configuration depending on
-what parts are installed.
-
-## Oscillator
-
-The oscillator in place is a 3.2x2.5mm standard footprint.  The one in
-the schematic is 0.5ppm, but more accurate ones may become available
-from SiTime in the near future.  It has a clipped sine wave to CMOS
-circuit, but that circuit can also take a normal CMOS input.  So
-substitutions can be easily made.
-
-## Diplexer
-
-A diplexer is available that allows a dual band antenna to be used
-instead of two single band antennas.  The loss is small (about .1dB)
-and it works with dual-board fault tolerance and on a single board.
-
-To use it:
-* Populate R138, C172, C112, L35, C129, L49, L44, R124, l45, R123, and
-  P25.
-* Remove P17, R97, L40, P15, L39, and R98.
-
-## Dual Board Fault Tolerance
-
-See Dual Board Configurations above for details.
-
 ### Shared Antennas
 
-See Dual Board Configurations above for details.
+See Dual Board Fault Tolerance
 
 Note that ACTIVE1\_N is used to choose which board is connected to the
 antennas.  The inactive board is terminated with 50 ohms, but the chip
@@ -611,7 +632,7 @@ not transmit.
 
 ### Separate Antennas or Single Board
 
-See Dual Board Configurations above for details.
+See Dual Board Fault Tolerance above for details.
 
 ## GPIOs and I2C and CAN to the PC104
 
