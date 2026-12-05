@@ -10,7 +10,7 @@ Revision: 0.2
 ## Version History
 
 | Revision | Date         | Author(s)         | Change Log |
-|--------- |------------- |--------------	  |----------- |
+|--------- |------------- |--------------     |----------- |
 | 0.1      | 2024-10-10   | C Minyard (AE5KM) | Initial Revision|
 | 0.2      | 2026-03-13   | C Minyard (AE5KM) | Rework for Version 3|
 
@@ -487,25 +487,25 @@ A diplexer is available that allows a dual band antenna to be used
 instead of two single band antennas.  The loss is small (about .1dB)
 and it works with dual-board fault tolerance and on a single board.
 
-| Device	| Dual Antennas	| Diplexer	|
-| ------	| ------		| ------	|
-| R138		|				|	x		|
-| C172		|				|	x		|
-| C112		|				|	x		|
-| L35		|				|	x		|
-| C129		|				|	x		|
-| L49		|				|	x		|
-| L44		|				|	x		|
-| R124		|				|	x		|
-| L45		|				|	x		|
-| R123		|				|	x		|
-| P25		|				|	x		|
-| P17		|	x			|			|
-| R97		|	x			|			|
-| L40		|	x			|			|
-| P15		|	x			|			|
-| L39		|	x			|			|
-| R98		|	x			|			|
+| Device    | Dual Antennas | Diplexer  |
+| ------    | ------        | ------    |
+| R138      |               |   x       |
+| C172      |               |   x       |
+| C112      |               |   x       |
+| L35       |               |   x       |
+| C129      |               |   x       |
+| L49       |               |   x       |
+| L44       |               |   x       |
+| R124      |               |   x       |
+| L45       |               |   x       |
+| R123      |               |   x       |
+| P25       |               |   x       |
+| P17       |   x           |           |
+| R97       |   x           |           |
+| L40       |   x           |           |
+| P15       |   x           |           |
+| L39       |   x           |           |
+| R98       |   x           |           |
 
 You can install all these components and you can install a single
 antenna on the diplexer output or two separate antennas, but you can't
@@ -531,52 +531,52 @@ have two boards driving the same serial port lines, so these must be
 removed for board2.  You can optionally hook board 2 to the PC104 on
 different lines using R208 and R209.
 
-| Device	| Board0	| Board1	| Board2	|
-| ------	| ------	| ------	| ------	|
-| R91		|			|			|	x		|
-| R93		|	x		|	x		|			|
-| R206		|	x		|	x		|			|
-| R207		|	x		|	x		|			|
-| R208		|			|			|	o		|
-| R209		|			|			|	o		|
+| Device    | Board0    | Board1    | Board2    |
+| ------    | ------    | ------    | ------    |
+| R91       |           |           |   x       |
+| R93       |   x       |   x       |           |
+| R206      |   x       |   x       |           |
+| R207      |   x       |   x       |           |
+| R208      |           |           |   o       |
+| R209      |           |           |   o       |
 
 The following are for the dual-board fault-tolerance configuration.
 The lines may be used for other purposes on a board0, so they are
 listed as optional.
 
-| Device	| Board0	| Board1	| Board2	|
-| ------	| ------	| ------	| ------	|
-| R157		|	o		|	x		|			|
-| R159		|	o		|			|	x		|
-| R160		|	o		|	x		|			|
-| R192		|	o		|			|	x		|
-| R193		|	o		|	x		|			|
-| R197		|	o		|			|	x		|
-| R211		|	o		|	x		|			|
-| R223		|	o		|			|	x		|
-| R224		|	o		|	x		|			|
-| R225		|	o		|			|	x		|
-| R226		|	o		|	x		|			|
-| R227		|	o		|			|	x		|
-| R228		|	o		|	x		|			|
-| R229		|	o		|			|	x		|
-| R230		|	o		|	x		|			|
-| R231		|	o		|			|	x		|
-| U24 		|	o		|	x		|	x		|
-| R108		|	o		|	x		|	x		|
-| R101		|	o		|	x		|	x		|
-| R82 		|	o		|	x		|	x		|
-| R103		|	o		|	x		|	x		|
-| R132		|	o		|	x		|	x		|
-| C198		|	o		|	x		|	x		|
-| R104		|	o		|	x		|	x		|
-| R233		|	o		|	x		|	x		|
-| R92 		|	o		|	x		|	x		|
-| R185		|	o		|	x		|	x		|
-| R234		|	o		|	x		|	x		|
-| R191		|	o		|	x		|	x		|
-| R235		|	o		|	x		|	x		|
-| R53 		|	o		|	x		|	x		|
+| Device    | Board0    | Board1    | Board2    |
+| ------    | ------    | ------    | ------    |
+| R157      |   o       |   x       |           |
+| R159      |   o       |           |   x       |
+| R160      |   o       |   x       |           |
+| R192      |   o       |           |   x       |
+| R193      |   o       |   x       |           |
+| R197      |   o       |           |   x       |
+| R211      |   o       |   x       |           |
+| R223      |   o       |           |   x       |
+| R224      |   o       |   x       |           |
+| R225      |   o       |           |   x       |
+| R226      |   o       |   x       |           |
+| R227      |   o       |           |   x       |
+| R228      |   o       |   x       |           |
+| R229      |   o       |           |   x       |
+| R230      |   o       |   x       |           |
+| R231      |   o       |           |   x       |
+| U24       |   o       |   x       |   x       |
+| R108      |   o       |   x       |   x       |
+| R101      |   o       |   x       |   x       |
+| R82       |   o       |   x       |   x       |
+| R103      |   o       |   x       |   x       |
+| R132      |   o       |   x       |   x       |
+| C198      |   o       |   x       |   x       |
+| R104      |   o       |   x       |   x       |
+| R233      |   o       |   x       |   x       |
+| R92       |   o       |   x       |   x       |
+| R185      |   o       |   x       |   x       |
+| R234      |   o       |   x       |   x       |
+| R191      |   o       |   x       |   x       |
+| R235      |   o       |   x       |   x       |
+| R53       |   o       |   x       |   x       |
 
 The following is for the power off line on the receiving board.  It's
 optional on board 0, but it would provide a way to power the board off
@@ -584,40 +584,40 @@ from a PC104 pin so another board could do it.  R221 must be installed
 for the watchdog to work if the other parts are not installed.  You
 should never install both R221 and U5 at the same time.
 
-| Device	| Board0	| Board1	| Board2	|
-| ------	| ------	| ------	| ------	|
-| U5   		|	o		|	x		|	x 		|
-| R27  		|	o		|	x		|	x 		|
-| R117 		|	o		|	x		|	x 		|
-| R232 		|	o		|	x		|	x 		|
-| C197 		|	o		|	x		|	x 		|
-| R236 		|	o		|	x		|	x 		|
-| R221 		|	o		|			|	  		|
+| Device    | Board0    | Board1    | Board2    |
+| ------    | ------    | ------    | ------    |
+| U5        |   o       |   x       |   x       |
+| R27       |   o       |   x       |   x       |
+| R117      |   o       |   x       |   x       |
+| R232      |   o       |   x       |   x       |
+| C197      |   o       |   x       |   x       |
+| R236      |   o       |   x       |   x       |
+| R221      |   o       |           |           |
 
 The following are for the antenna switches:
 
-| Device	| Board0	| Board1 AS	| Board2 AS	| Board1 DA	| Board2 DA	|
-| ------	| ------	| ---------	| ---------	| ---------	| ---------	|
-| R109		|			|	x		|			|			|			|
-| U34		|			|	x		|			|			|			|
-| C141		|			|	x		|			|			|			|
-| C111		|			|	x		|			|			|			|
-| C185		|			|	x		|			|			|			|
-| U33		|			|	x		|			|			|			|
-| R107		|	x		|			|	x		|	x		|	x		|
-| R105		|			|	x		|			|			|			|
-| R106		|			|	x		|			|			|			|
-| R98		|	x		|	x		|			|	x		|	x		|
-| L39		|	x		|	x		|			|	x		|	x		|
-| R128		|			|	x		|			|			|			|
-| C166		|			|	x		|			|			|			|
-| P24		|			|	x		|			|			|			|
-| C186		|			|	x		|			|			|			|
-| U31		|			|	x		|			|			|			|
-| R96		|	x		|			|	x		|	x		|	x		|
-| R97		|	x		|	x		|			|	x		|	x		|
-| L40		|	x		|	x		|			|	x		|	x		|
-| P26		|			|	x		|			|			|			|
+| Device    | Board0    | Board1 AS | Board2 AS | Board1 DA | Board2 DA |
+| ------    | ------    | --------- | --------- | --------- | --------- |
+| R109      |           |   x       |           |           |           |
+| U34       |           |   x       |           |           |           |
+| C141      |           |   x       |           |           |           |
+| C111      |           |   x       |           |           |           |
+| C185      |           |   x       |           |           |           |
+| U33       |           |   x       |           |           |           |
+| R107      |   x       |           |   x       |   x       |   x       |
+| R105      |           |   x       |           |           |           |
+| R106      |           |   x       |           |           |           |
+| R98       |   x       |   x       |           |   x       |   x       |
+| L39       |   x       |   x       |           |   x       |   x       |
+| R128      |           |   x       |           |           |           |
+| C166      |           |   x       |           |           |           |
+| P24       |           |   x       |           |           |           |
+| C186      |           |   x       |           |           |           |
+| U31       |           |   x       |           |           |           |
+| R96       |   x       |           |   x       |   x       |   x       |
+| R97       |   x       |   x       |           |   x       |   x       |
+| L40       |   x       |   x       |           |   x       |   x       |
+| P26       |           |   x       |           |           |           |
 
 Instead of removing all the blank items below R109, you can simply
 remove R109 and it will cause the board to be permanently connected to
@@ -804,11 +804,11 @@ standard.
 
   - 5V\_p - +5V that is always present when the satellite is powered.
     The board has a 0 ohm resistor that must be populated to get power
-	from these pins.
+    from these pins.
 
   - 3V3\_p - +3.3V that is always present when the satellite is powered.
     The board has a 0 ohm resistor that must be populated to get power
-	from these pins.
+    from these pins.
 
   - GND
 
@@ -899,7 +899,7 @@ The pins are:
   - PC104\_GPIO[1,4] - These pin can cause an interrupt to the CPU.  The
     rest of the pins cannot cause interrupts.  These are enabled on the
     PC104 with the PC104\_GPIO14\_EN line.
-	
+    
   - PC104\_ABF0\_N - Used to monitor the ABF lines, cannot do interrupts.
   
   - PC104\_TX2 and PC104\_RX2 may also be configured as GPIO lines if
@@ -965,13 +965,13 @@ The signal for this are:
     not to glitch this line.
 
   - PRESENCE[12]\_N - The board is physically present.  This must be
-	pulled high weakly on the entity reading this value, it is pulled
-	low by a 2.2k resistor on board<n>.
-	
+    pulled high weakly on the entity reading this value, it is pulled
+    low by a 2.2k resistor on board<n>.
+    
   - ACTIVE[12]\_N - board<n> is asserting that it is active.  This is
-	pulled high on board<n> and will be driven low by board<n> when it is
-	active.
-	
+    pulled high on board<n> and will be driven low by board<n> when it is
+    active.
+    
   - FAULT[12] - Output from board<n>, the processor is reporting an
     error, an open drain output that must be pulled up to read.
     Positive logic (high is fault), open drain.  If the board is
