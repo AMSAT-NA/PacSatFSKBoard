@@ -501,11 +501,11 @@ and it works with dual-board fault tolerance and on a single board.
 | R123      |               |   x       |
 | P25       |               |   x       |
 | P17       |   x           |           |
-| R97       |   x           |           |
-| L40       |   x           |           |
+| R97       |   board1      |           |
+| L40       |   board1      |           |
 | P15       |   x           |           |
-| L39       |   x           |           |
-| R98       |   x           |           |
+| L39       |   board1      |           |
+| R98       |   board1      |           |
 
 You can install all these components and you can install a single
 antenna on the diplexer output or two separate antennas, but you can't
@@ -514,7 +514,8 @@ disconnect/connect the diplexer without changing the other components.
 
 Note that on a board2 with shared antennas you always configure for
 dual antennas, never for a diplexer.  The diplexer would be on board1
-in this case.
+in this case.  You do not need the bleed resistor/inductor pairs on
+board2, just on board1.
 
 ## Dual Board Fault Tolerance
 
@@ -618,6 +619,9 @@ The following are for the antenna switches:
 | R97       |   x       |   x       |           |   x       |   x       |
 | L40       |   x       |   x       |           |   x       |   x       |
 | P26       |           |   x       |           |           |           |
+| C199      |           |   x       |           |           |           |
+| R118      |           |   x       |           |           |           |
+| R133      |           |   x       |           |           |           |
 
 Instead of removing all the blank items below R109, you can simply
 remove R109 and it will cause the board to be permanently connected to
