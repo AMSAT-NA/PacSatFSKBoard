@@ -445,38 +445,85 @@ antennas.  "x" means populate, blank means do not populate, and "o"
 mean optional; in most cases you can use that line for different
 purposes.
 
+R91 and R93 tell the boards if they are board 1 or board2.  R206 and
+R207 are the main serial port lines to the board 1 CPU.  You cannot
+have two boards driving the same serial port lines, so these must be
+removed for board2.  You can optionally hook board 2 to the PC104 on
+different lines using R208 and R209.
+
+| Device	| Board0	| Board1	| Board2	|
+| ------	| ------	| ------	| ------	|
+| R91		|			|			|	x		|
+| R93		|	x		|	x		|			|
+| R206		|	x		|	x		|			|
+| R207		|	x		|	x		|			|
+| R208		|			|			|	o		|
+| R209		|			|			|	o		|
+
+The following are for the dual-board fault-tolerance configuration.
+The lines may be used for other purposes on a board0, so they are
+listed as optional.
+
+| Device	| Board0	| Board1	| Board2	|
+| ------	| ------	| ------	| ------	|
+| R157		|	o		|	x		|			|
+| R159		|	o		|			|	x		|
+| R160		|	o		|	x		|			|
+| R192		|	o		|			|	x		|
+| R193		|	o		|	x		|			|
+| R197		|	o		|			|	x		|
+| R211		|	o		|	x		|			|
+| R223		|	o		|			|	x		|
+| R224		|	o		|	x		|			|
+| R225		|	o		|			|	x		|
+| R226		|	o		|	x		|			|
+| R227		|	o		|			|	x		|
+| R228		|	o		|	x		|			|
+| R229		|	o		|			|	x		|
+| R230		|	o		|	x		|	x		|
+| U24 		|	o		|	x		|	x		|
+| R108		|	o		|	x		|	x		|
+| R101		|	o		|	x		|	x		|
+| R82 		|	o		|	x		|	x		|
+| R103		|	o		|	x		|	x		|
+| R132		|	o		|	x		|	x		|
+| C198		|	o		|	x		|	x		|
+| R104		|	o		|	x		|	x		|
+| R233		|	o		|	x		|	x		|
+| R92 		|	o		|	x		|	x		|
+| R185		|	o		|	x		|	x		|
+| R234		|	o		|	x		|	x		|
+| R191		|	o		|	x		|	x		|
+| R153		|	o		|	x		|	x		|
+| R53 		|	o		|	x		|	x		|
+
+The following is for the power off line on the receiving board.  It's
+optional on board 0, but it would provide a way to power the board off
+from a PC104 pin so another board could do it.  R221 must be installed
+for the watchdog to work if the other parts are not installed.
+
+| Device	| Board0	| Board1	| Board2	|
+| ------	| ------	| ------	| ------	|
+| U5   		|	o		|	x		|	x 		|
+| R27  		|	o		|	x		|	x 		|
+| R117 		|	o		|	x		|	x 		|
+| R117 		|	o		|	x		|	x 		|
+| R232 		|	o		|	x		|	x 		|
+| C197 		|	o		|	x		|	x 		|
+| R236 		|	o		|	x		|	x 		|
+| R221 		|	o		|			|	  		|
+
+The following are for the antenna switches:
+
 | Device	| Board0	| Board1 AS	| Board2 AS	| Board1 DA	| Board2 DA	|
 | ------	| ------	| ---------	| ---------	| ---------	| ---------	|
-| R91		|			|			|	x		|			|	x		|
-| R93		|	x		|	x		|			|	x		|			|
-| R157		|	o		|	x		|			|	x		|			|
-| R159		|	o		|			|	x		|			|	x		|
-| R160		|	o		|	x		|			|	x		|			|
-| R192		|	o		|			|	x		|			|	x		|
-| R193		|	o		|	x		|			|	x		|			|
-| R197		|	o		|			|	x		|			|	x		|
-| R211		|	o		|	x		|			|	x		|			|
-| R223		|	o		|			|	x		|			|	x		|
-| R224		|	o		|	x		|			|	x		|			|
-| R225		|	o		|			|	x		|			|	x		|
-| R226		|	o		|	x		|			|	x		|			|
-| R227		|	o		|			|	x		|			|	x		|
-| R228		|	o		|	x		|			|	x		|			|
-| R229		|	o		|			|	x		|			|	x		|
-| R230		|	o		|	x		|			|	x		|			|
-| R231		|	o		|			|	x		|			|	x		|
+| R109		|			|	x		|			|			|			|
 | U34		|			|	x		|			|			|			|
 | C141		|			|	x		|			|			|			|
 | C111		|			|	x		|			|			|			|
 | C185		|			|	x		|			|			|			|
 | U33		|			|	x		|			|			|			|
-| R206		|	x		|	x		|			|	x		|			|
-| R207		|	x		|	x		|			|	x		|			|
-| R208		|			|	o		|			|	o		|			|
-| R209		|			|	o		|			|	o		|			|
-| U5		|			|	x		|	x		|	x		|	x		|
 | R221		|	o		|			|			|			|			|
-| R109		|			|	x		|			|			|			|
 | R107		|	x		|			|	x		|	x		|	x		|
 | R105		|			|	x		|			|			|			|
 | R106		|			|	x		|			|			|			|
@@ -492,22 +539,11 @@ purposes.
 | L40		|	x		|	x		|			|	x		|	x		|
 | P26		|			|	x		|			|			|			|
 
-R91 and R93 tell the boards if they are board 1 or board2.
-
 Instead of removing all the blank items below R109, you can simply
 remove R109 and it will cause the board to be permanently connected to
 the main antenna ports (P15 and P17, or the diplexer configuration).
 This leaves in many single points of failures and has slightly more
 loss, so it should only be used for testing.
-
-R206 and R207 are the main serial port lines to the board 1 CPU.  You
-cannot have two boards driving the same serial port lines, so these
-must be removed for board2.  You can optionally hook board 2 to the
-PC104 on different lines using R208 and R209.
-
-U5 is required on both boards if using dual board fault tolerance. On
-board0 it can be removed and R221 placed if external power control is
-required.
 
 ## Antenna Control
 
