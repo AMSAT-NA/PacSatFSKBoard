@@ -127,6 +127,7 @@ def xlat_footprint(s):
 value_to_partnum_xlats_1 = {
     ('1nH',     	'0402'): ('Coilcraft',	'0402DC-1N0XJRW'),
     ('3.0nH 2%',	'0402'): ('Coilcraft',	'0402DC-3N0XGRW'),
+    ('4.7nH 2%',        '0402'): ('Coilcraft',  '0402DC-4N7XGRW'),
     ('6.2nH 2%',        '0402'): ('Coilcraft',  '0402DC-6N2XGRW'),
     ('12nH 2%', 	'0402'): ('Coilcraft',	'0402DC-12NXGRW'),
     ('16nH 2%', 	'0402'): ('Coilcraft',	'0402DC-16NXGRW'),
@@ -159,6 +160,7 @@ value_to_partnum_xlats_1a = {
 
     ('1nH',     	'0402'): ('Coilcraft',	'AR235RAG1N0JPZ'),
     ('3.0nH 2%',	'0402'): ('Coilcraft',	'AR235RAQ3N0GPZ'),
+    ('4.7nH 2%',        '0402'): ('Coilcraft',  'AR235RAG4N7GPZ'),
     ('6.2nH 2%',        '0402'): ('Coilcraft',  'AR235RAG6N2GPZ'),
     ('12nH 2%', 	'0402'): ('Coilcraft',	'AR235RAG12NGPZ'),
     ('16nH 2%', 	'0402'): ('Coilcraft',	'AR235RAG16NGPZ'),
