@@ -107,6 +107,10 @@ OPTION_DEFS = [
      "Remove the whole USB section."),
     ('no-leds', 'flag', False,
      "Remove all LEDs and their resistors (do this for flight boards)."),
+    ('no-canA-term', 'flag', False,
+     "Install the terminator on CAN bus A"),
+    ('no-canB-term', 'flag', False,
+     "Install the terminator on CAN bus B"),
     ('fit', 'list', None,
      "Fit these parts (comma separated reference designators),"
      " overriding everything else."),
@@ -287,6 +291,9 @@ DIPLEXER_JUMPERS = ['R138', 'R124']
 
 LED_PARTS = ['D2', 'R2', 'D3', 'R16', 'D4', 'R17', 'D5', 'R18']
 
+CANA_TERM_PARTS = ['R50', 'R51', 'C48']
+CANB_TERM_PARTS = ['R89', 'R90', 'C120']
+
 def is_dual_board(c):
     return c.board in (1, 2)
 
@@ -352,6 +359,10 @@ rule(['C67'], lambda c: not c.rx4_out)
 
 # LEDs
 rule(LED_PARTS, lambda c: False if c.no_leds else None)
+
+# CAN bus terminations
+rule(CANA_TERM_PARTS, lambda c: False if c.no_canA_term else None)
+rule(CANB_TERM_PARTS, lambda c: False if c.no_canB_term else None)
 
 # The USB section is handled by sheet in resolve(), not by a rule.
 USB_SHEET = 'usb.kicad_sch'

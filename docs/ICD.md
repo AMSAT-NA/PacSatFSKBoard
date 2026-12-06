@@ -191,10 +191,8 @@ The CAN bus devices are only capable of CAN 2.0A and CAN 2.0B,
 generally they are used with CAN2.0B for the 29-bit address.  They
 cannot do CAN-FD, and are thus limited to 8-byte data messages.
 
-The CAN bus terminations are on the board by default; it is expected
-this board will be on the end of the bus.  If that's not the case, the
-ends of the bus will need terminations and the termination resistors
-(R50, R51, R89, R90) will need to be removed.
+The CAN bus terminations are on the board by default; see the CAN bus
+section under Board Configurations for details.
 
 ### MRAM
 
@@ -726,7 +724,22 @@ not transmit.
 
 See Dual Board Fault Tolerance above for details.
 
-## GPIOs and I2C and CAN to the PC104
+## CAN
+
+If the board is not on one of the ends of the CAN bus, the ends will
+need termination and the terminators need to be removed from this
+board.  Remove the termination resistors (R50, R51, R89, R90). You can
+also remove capacitors C48 and C120 in this case.  There are
+BoardConfig.py options for this.
+
+The CAN bus transceivers do not need latch up protection the CAN
+transceivers are designed to not affect the bus when turned off.
+They can be removed if CAN is not being used.  It does mean that each
+board in a dual board configuration needs a separate CAN address.
+
+If not needed, the whole CAN bus transceiver circuit can be removed.
+
+## GPIOs and I2C to the PC104
 
 All GPIO connections to the PC104 have resistors connecting them to
 the bus and they are on analog switches.  This allow a user to choose
@@ -768,12 +781,6 @@ but it does have an analog switch on the lines.
 Depending on what you need, the analog switches can be removed.  Even
 in single board configuration, though, they should generally be left
 in for latch up protection.
-
-The CAN bus transceivers do not have any of this; latch up protection
-is not required and the CAN transceivers are designed to not affect
-the bus when turned off.  They can be removed if CAN is not being
-used.  It does mean that each board in a dual board configuration
-needs a separate CAN address.
 
 ## Directional Coupler
 
