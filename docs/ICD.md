@@ -548,6 +548,10 @@ from SiTime in the near future.  It has a clipped sine wave to CMOS
 circuit, but that circuit can also take a normal CMOS input.  So
 substitutions can be easily made.
 
+## Antenna Control Processor
+
+The entire ACP section can be removed with a BoardConfig.py option.
+
 ## Diplexer
 
 A diplexer is available that allows a dual band antenna to be used

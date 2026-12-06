@@ -105,6 +105,8 @@ OPTION_DEFS = [
      " from the splitter."),
     ('no-usb', 'flag', False,
      "Remove the whole USB section."),
+    ('no-acp', 'flag', False,
+     "Remove the whole antenna control processor (ACP) section."),
     ('no-leds', 'flag', False,
      "Remove all LEDs and their resistors (do this for flight boards)."),
     ('no-canA-term', 'flag', False,
@@ -365,7 +367,12 @@ rule(CANA_TERM_PARTS, lambda c: False if c.no_canA_term else None)
 rule(CANB_TERM_PARTS, lambda c: False if c.no_canB_term else None)
 
 # The USB section is handled by sheet in resolve(), not by a rule.
-USB_SHEET = 'usb.kicad_sch'
+USB_SHEET = ['usb.kicad_sch']
+
+# The ACP section is handled by sheet plus some extra parts.
+ACP_SHEETS = ['antenna_control.kicad_sch', 'extraADC.kicad_sch']
+ACP_PARTS = ['U62', 'R164', 'R216', 'R215', 'U61', 'R218', 'R217', 'C41']
+rule(ACP_PARTS, lambda c: False if c.no_acp else None)
 
 # Parts whose schematic value is only a placeholder.
 PLACEHOLDER_VALUES = ('0', 'DNP')
@@ -492,7 +499,12 @@ def resolve(c, parts, warn=None):
 
     if c.no_usb:
         for ref, p in parts.items():
-            if p.sheet == USB_SHEET and ref in fit:
+            if p.sheet in USB_SHEET and ref in fit:
+                fit[ref] = False
+
+    if c.no_acp:
+        for ref, p in parts.items():
+            if p.sheet in ACP_SHEETS and ref in fit:
                 fit[ref] = False
 
     # User overrides
