@@ -552,6 +552,11 @@ substitutions can be easily made.
 
 The entire ACP section can be removed with a BoardConfig.py option.
 
+## Receive AX5043s
+
+If you do not need all of the AX5043 receivers, they can be
+individually removed with BoardConfig.py options.
+
 ## Diplexer
 
 A diplexer is available that allows a dual band antenna to be used

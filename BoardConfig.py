@@ -110,9 +110,17 @@ OPTION_DEFS = [
     ('no-leds', 'flag', False,
      "Remove all LEDs and their resistors (do this for flight boards)."),
     ('no-canA-term', 'flag', False,
-     "Install the terminator on CAN bus A"),
+     "Remove the terminator on CAN bus A"),
     ('no-canB-term', 'flag', False,
-     "Install the terminator on CAN bus B"),
+     "Remove the terminator on CAN bus B"),
+    ('no-ax5043-1', 'flag', False,
+     "Remove receive AX5043 1"),
+    ('no-ax5043-2', 'flag', False,
+     "Remove receive AX5043 2"),
+    ('no-ax5043-3', 'flag', False,
+     "Remove receive AX5043 3"),
+    ('no-ax5043-4', 'flag', False,
+     "Remove receive AX5043 4"),
     ('fit', 'list', None,
      "Fit these parts (comma separated reference designators),"
      " overriding everything else."),
@@ -374,6 +382,11 @@ ACP_SHEETS = ['antenna_control.kicad_sch', 'extraADC.kicad_sch']
 ACP_PARTS = ['U62', 'R164', 'R216', 'R215', 'U61', 'R218', 'R217', 'C41']
 rule(ACP_PARTS, lambda c: False if c.no_acp else None)
 
+AX5043_1_SHEET = ['RX_1_ax5043.kicad_sch']
+AX5043_2_SHEET = ['RX_2_ax5043.kicad_sch']
+AX5043_3_SHEET = ['RX_3_ax5043.kicad_sch']
+AX5043_4_SHEET = ['RX_4_ax5043.kicad_sch']
+
 # Parts whose schematic value is only a placeholder.
 PLACEHOLDER_VALUES = ('0', 'DNP')
 
@@ -505,6 +518,26 @@ def resolve(c, parts, warn=None):
     if c.no_acp:
         for ref, p in parts.items():
             if p.sheet in ACP_SHEETS and ref in fit:
+                fit[ref] = False
+
+    if c.no_ax5043_1:
+        for ref, p in parts.items():
+            if p.sheet in AX5043_1_SHEET and ref in fit:
+                fit[ref] = False
+
+    if c.no_ax5043_2:
+        for ref, p in parts.items():
+            if p.sheet in AX5043_2_SHEET and ref in fit:
+                fit[ref] = False
+
+    if c.no_ax5043_3:
+        for ref, p in parts.items():
+            if p.sheet in AX5043_3_SHEET and ref in fit:
+                fit[ref] = False
+
+    if c.no_ax5043_4:
+        for ref, p in parts.items():
+            if p.sheet in AX5043_4_SHEET and ref in fit:
                 fit[ref] = False
 
     # User overrides
