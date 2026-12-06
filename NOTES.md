@@ -12,12 +12,15 @@ some point.
 
 # TODO
 
+Add BOM options for CAN bus termination on both CAN busses.
+
+MRAM corruption has been seen.  This may be due to incorrect reset
+pull ups on the MRAM chip selects, but it seems to have happened
+without a reset.  This needs to be traced down.  It could be software,
+too, but that seems unlikely.
+
 Adding a conformal coating will change values, primarily the
 capacitance of things; this needs to be thought through.
-
-Think about the default configuration of board 1 and board 2 and the RF
-switches.  It's currently a little inconsistent, P26 and P24 are DNP
-but the rest of the board is configured for board 1.
 
 Look at doing a full magnesium shield for the board.  This would
 require rework to give the shield a full ground on the edges.  If a
@@ -1376,6 +1379,13 @@ to radiation than the RF switches, which are silicon on insulator.  A
 space rated candidate is Analog RHP51000, which has a commercial
 drop-in enhanced replacement LT3045-1. - Done, along with removing
 +5VAL which is no longer necessary.
+
+Think about the default configuration of board 1 and board 2 and the
+RF switches.  It's currently a little inconsistent, P26 and P24 are
+DNP but the rest of the board is configured for board 1. - The
+schematic configuration is board0 with the power control line run to
+the PC104.  There are now capabilities to choose configuration when
+creating the BOM and position file.
 
 # Not going to do
 

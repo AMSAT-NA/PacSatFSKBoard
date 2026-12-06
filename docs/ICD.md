@@ -70,6 +70,17 @@ copper braid or foil to the spacecraft structure.  If the board below
 can't meet this, put this board at the end of the stack, or with the
 heat sink facing a structure panel.
 
+You could machine a heat sink out of copper or tellurium copper to
+meet the requirements specified in the "Heat Sink for the Power
+Amplifier" section.  You need to worry about TH4, as discussed in that
+section, but if you machine the heat sink, building standoffs in the
+copper and thread the copper, you get rid of the protrusions from the
+nuts on the bottom of the heat sink, you can use thinner copper, and
+you can bring it closer to the board.  With TH4 there you would need
+1mm of clearance, but you can machine a pocket for TH4 if necessary.
+You could probably get the whole thing down to just over 4mm, much
+better than the 10mm with copper bar and nuts.
+
 #### Board1 shared antenna connectors
 
 On a board1 with shared antennas, P24 and P26 are right-angle MMCX
@@ -1466,7 +1477,7 @@ current using the DAC on a Version 3 or later board.
 It would also be possible to connect the top of the chip via some type
 of riser to the shield to provide additional radiation surfaces for
 the PA.  Experience has shown that most of the heat goes to the bottom
-of the chip and not to the top, but it could help a little.  
+of the chip and not to the top, but it could help a little.
 
 On Amazon you can search for "copper flat bar" to find suitable
 material.  The PA is 0.85mm tall, the shield is 2.54mm, leaving 1.69mm
@@ -1497,7 +1508,8 @@ at M1.6.
 There is one part, thermistor TH4, that is located under the heat
 sink.  It is there to best measure the heat, but be careful not to
 short it with the heat sink.  Using the given instructions should be
-sufficient.
+sufficient, but the heat sink will need at least 1mm clearance over
+the board.
 
 # Various notes for software design
 
