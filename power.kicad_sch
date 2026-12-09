@@ -3074,9 +3074,9 @@
 		)
 		(uuid "c79d4c47-53a0-4ebc-ac49-4e23e11cf2fe")
 	)
-	(text "Deglitch this line.  100nF\nshould give around 65uS of\ndelay."
+	(text "Deglitch this line.  Lows shorter than about\n23uS (37uS typical) are rejected, a low lasting\n70uS or more always turns the board off.  Release\ntakes 75-120uS."
 		(exclude_from_sim no)
-		(at 227.33 35.814 0)
+		(at 239.522 33.782 0)
 		(effects
 			(font
 				(size 1.524 1.524)
