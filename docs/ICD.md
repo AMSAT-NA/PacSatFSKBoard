@@ -1117,6 +1117,14 @@ processor may monitor it.  The pull up for this is in the CPU when the
 CPU is driving or monitoring it.  It is latch-up protected on this
 board.
 
+Note that if Q9, the transistor that pulls
+PC104\_UMBILICAL\_ATTACHED\_N low, is left in, radiation aging on that
+transistor generally happens much faster than other parts and it tends
+to fail with a short.  Devices that use this should monitor the
+RBF/ABF and only use PC104\_UMBILICAL\_ATTACHED\_N if RBF/ABF says the
+spacecraft is not in flight.  If not using the USB for an umbilical,
+Q9 should be removed.
+
 ### Dual Board Controls
 
 This is considered an internal interface between two PacSat boards,

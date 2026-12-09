@@ -157,6 +157,24 @@ to prepare for flight:
   https://e2e.ti.com/support/microcontrollers/arm-based-microcontrollers-group/arm-based-microcontrollers/f/arm-based-microcontrollers-forum/1699851/tms570ls0914-how-to-pull-ntrst/6546042
   for details on why.
 
+* Remove R158.  This prevents a failure in the USB chip from disabling
+  the watchdog timer.
+
+* Remove and Q19.  This prevents a failure in Q19 or the USB chip from
+  holding the TMS570 in reset.  This is critical because a thick oxide
+  MOSFET is more susceptible to radiation damage and it generally
+  fails shorted.  You could replace it with a different part less
+  susceptible to failure, but that part still might fail or the USB
+  device might fail, so it's better to remove it.
+
+* If not using the USB for an umbilical, remove Q9.  Same MOSFET as
+  Q19 above.  Failure of Q9 is not critical, but it is also not
+  required on the board in this case.  If using USB for umbilical, you
+  need Q9 to report umbilical attached to the satellite.
+
+After doing all this you will not be able to program the board using
+JTAG, and the watchdog cannot be disabled.
+
 # Setting up the USB chip
 
 The first thing you must do is program the USB chip.  This is done
