@@ -846,7 +846,10 @@ used as a GPIO.
 	    turned off and cause odd behavior.
 
 	  * The OTHER\_HW\_POWER\_OFF1\_N OTHER\_HW\_POWER\_OFF2\_N and
-	    ACTIVE lines, which must not glitch down on a reset.
+	    ACTIVE lines, which must not glitch down on a reset.  The
+		OTHER\_HW_POWER\_OFFx\_N lines have 10k pullups on them
+		so they are ok even though they are on a pull-down at reset
+		outputs.
 
 (2) - These lines must be pulled up on reset.  They are:
 
