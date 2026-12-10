@@ -395,7 +395,7 @@ other_components = {
     ('MMCX-J-P-H-RA-TH1', 'COAX4_MMCX-J-P-H-RA-TH1_SAI'): None,
     ('CONUFL001-SMD-T', 'CONN1_CONUFL_TEC'): None,
     ('STWD100NYWY3F', 'SOT-23-5'): None,
-    ('ESQ-126-38-G-D', 'CONN_ESQ-126-39-G-D_SAI'): None,
+    ('ESQ-126-39-G-D', 'CONN_ESQ-126-39-G-D_SAI'): None,
     ('TPS62A02AQDRLRQ1', 'DRL0006A-MFG'): None,
     ('O 16,0-JT22CT-A-P-3,3-LF', 'Oscillator_SMD_SiT_PQFN-4Pin_2.5x2.0mm'): None,
     ('TG2520SMN 16.0000M-MCGNNM3', 'Oscillator_SMD_SiT_PQFN-4Pin_2.5x2.0mm'): None,
