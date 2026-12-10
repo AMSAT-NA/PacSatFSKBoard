@@ -4905,3 +4905,8 @@ the current limiter.  It wasn't wide enough for 2.6A at that length.
 
 Fix the TX output of the alternate transmits to better match what the
 AX5043 datasheet says.
+
+## 2026-12-10
+
+Changed the PC104 connectors back to the ESQ-126-39-G-D, the
+ESQ-126-38-G-D isn't quite long enough to meet the specs.

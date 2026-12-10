@@ -9470,7 +9470,7 @@
 				)
 			)
 		)
-		(property "Value" "ESQ-126-38-G-D"
+		(property "Value" "ESQ-126-39-G-D"
 			(at 144.78 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -10614,7 +10614,7 @@
 				)
 			)
 		)
-		(property "Value" "ESQ-126-38-G-D"
+		(property "Value" "ESQ-126-39-G-D"
 			(at 293.37 92.71 0)
 			(hide yes)
 			(show_name no)
