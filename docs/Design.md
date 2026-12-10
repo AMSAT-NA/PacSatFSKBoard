@@ -711,7 +711,7 @@ used as a GPIO.
 |20		|OSCOUT					|						|  | |
 |21		|VSS					|						|  | |
 |22		|GIOA[7]				|AX5043\_IRQ\_RX3		|ID|Interrupt from AX5043 RX3 |
-|23		|N2HET1[01]				|OTHER\_HW\_POWER\_OFF2\_N(1)	|OD|Yellow LED / 2nd other board power off |
+|23		|N2HET1[01]				|OTHER\_HW\_POWER\_OFF2\_N(2)	|OD|Yellow LED / 2nd other board power off |
 |24		|N2HET1[03]				|AX5043\_EN\_RX4		|OD|Power enable for AX5043 RX 4 |
 |25		|N2HET1[00]				|						|OD|Red LED |
 |26		|VCCIO					|						|  | |
@@ -809,7 +809,7 @@ used as a GPIO.
 |115	|VSS					|						|  | |
 |116	|nRST					|Processor\_Reset(6)	|  |Main reset pin for the processor |
 |117	|nERROR					|FAULT\_N				|  |Output ERROR line from the processor|
-|118	|N2HET1[10]				|OTHER\_HW\_POWER\_OFF1\_N(1)|OD|Power off the other board |
+|118	|N2HET1[10]				|OTHER\_HW\_POWER\_OFF1\_N(2)|OD|Power off the other board |
 |119	|ECLK					|PC104\_GPIO14_EN(1)	|ID|PC104 pin H2-18 |
 |120	|VCCIO					|						|  | |
 |121	|VSS					|						|  | |
@@ -845,16 +845,20 @@ used as a GPIO.
 	  * AX5043 select lines, which can feed back power when
 	    turned off and cause odd behavior.
 
-	  * The OTHER\_HW\_POWER\_OFF1\_N OTHER\_HW\_POWER\_OFF2\_N and
-	    ACTIVE lines, which must not glitch down on a reset.  The
-		OTHER\_HW_POWER\_OFFx\_N lines have 10k pullups on them
-		so they are ok even though they are on a pull-down at reset
-		outputs.
+	  * The ACTIVE line, which must not glitch up on a reset.
 
 (2) - These lines must be pulled up on reset.  They are:
 
       * Negative logic enables on things that must
 	    be turned off when reset
+
+	  * The OTHER\_HW\_POWER\_OFF1\_N and OTHER\_HW\_POWER\_OFF2\_N
+	    lines, which must be pulled down on a reset.  The
+		OTHER\_HW_POWER\_OFFx\_N lines have 10k pullups on them
+		so they are ok even though they are on a pull-down at reset
+		outputs from the TMS570.  These lines may glitch on
+		power up and power down, so a glitch filter is required on
+		the other end.
 
 	  * The ABF and umbilical lines which are negative logic.
 	    A pull up is required to avoid glitching this line
