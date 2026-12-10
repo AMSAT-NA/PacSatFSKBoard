@@ -3100,7 +3100,7 @@
 		)
 		(uuid "07be56a0-0566-440a-a8be-d4eb1b5d995c")
 	)
-	(text "-.2 dB"
+	(text "-0.2 dB"
 		(exclude_from_sim no)
 		(at 346.202 162.052 0)
 		(effects
@@ -3121,7 +3121,7 @@
 		)
 		(uuid "2e1b8997-ff08-41dd-ba86-636ef7745094")
 	)
-	(text "-.5 dB"
+	(text "-0.5 dB"
 		(exclude_from_sim no)
 		(at 261.874 141.986 0)
 		(effects
@@ -3184,7 +3184,7 @@
 		)
 		(uuid "7921cee6-3643-4410-a3a7-84417ea57323")
 	)
-	(text "-.5 dB"
+	(text "-0.5 dB"
 		(exclude_from_sim no)
 		(at 205.486 152.654 0)
 		(effects

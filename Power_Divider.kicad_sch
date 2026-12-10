@@ -2222,7 +2222,7 @@
 		)
 		(uuid "15edb036-5552-4135-b7ac-6cd958c3c355")
 	)
-	(text "-6.5 dB per port:\n  -6db for dividing power\n  -.5db for insertion loss"
+	(text "-6.5 dB per port:\n  -6db for dividing power\n  -0.5db for insertion loss"
 		(exclude_from_sim no)
 		(at 323.342 169.672 0)
 		(effects
@@ -2378,7 +2378,7 @@
 		)
 		(uuid "e1c6a0db-a39e-4620-b4bc-1d7f6cebe364")
 	)
-	(text "-.5db for the input chain."
+	(text "-0.5db for the input chain."
 		(exclude_from_sim no)
 		(at 110.998 182.626 0)
 		(effects
