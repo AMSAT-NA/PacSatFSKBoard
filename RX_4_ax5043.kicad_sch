@@ -1850,9 +1850,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Matching circuit for bringing\nTX from the AX5043 off the board.\nThis is for 435MHz, not 145MHz.\n\nSee the notes on this on the\nTX_ax5043 page for details."
+	(text "Matching circuit for bringing\nTX from the AX5043 off the board.\nThis is for 435MHz, not 145MHz,\nalthough 145MHz would only be\ncomponent changes.\n\nSee the notes on this on the\nTX_ax5043 page for details."
 		(exclude_from_sim no)
-		(at 140.208 184.912 0)
+		(at 139.954 188.468 0)
 		(effects
 			(font
 				(size 1.524 1.524)

@@ -2509,7 +2509,7 @@
 		)
 		(uuid "68f2e65a-2e5a-4cba-81df-d80b14706212")
 	)
-	(text "-.25 dB"
+	(text "-0.25 dB"
 		(exclude_from_sim no)
 		(at 159.512 83.566 0)
 		(effects
