@@ -84,12 +84,17 @@ Take a picture of the "Board Physical Stackup" under the Board Setup
 screen and send that with these files so the board stack is
 documented.  Note that the Er for the board needs to be 4.5 for the
 core and prepreg.  If it's different some things have to change.
-Use Tg ≥ 170°C and ENIG surface finish.
 
 Most of the parts on the board use tin.  A conformal coating will
 help, but we may want to re-tin parts.
 
+For flight boards, all LEDs and their resistors should be DNP.
+
 Add the following notes:
+
+* Use Tg ≥ 170°C and ENIG surface finish.
+
+* Er for the board needs to be 4.5 for the core and prepreg.
 
 * Apply solder normally to the pad under U3 (the clock chip) even
   though it doesn't have a pad on the chip itself.  The solder
@@ -103,23 +108,7 @@ Add the following notes:
   rated for -40 to 105°C instead of -40 to 125°C.
 
 * A flight build must special-order U52 (the RF splitter) with
-  low-outgassing epoxy.
-  
-* Some power supplies have a partial PC104 that one board will plug in
-  to.  If you have one of those, you may not want all the extra pins
-  hanging in space.  In this case, for each of J1 and J2, instead of
-  ordering an ESQ-126-39-G-D for J1 and J2, you would order a set of
-  smaller connectors, an ESQ-1xx-39-G-D for the places that have power
-  supply pins, and an ESQ-1xx-37-G-D for the places without pins,
-  where xx is the number of rows on the connector.  For instance, if
-  the power supply only had pins 21-32 and pins 39-52, you would
-  order: ESQ-110-37-G-D (pins 1-20), ESQ-106-39-G-D (pins 21-32),
-  ESQ-103-37-G-D (pins 33-38) and ESQ-107-39-G-D (pins 39-52).
-
-* For flight boards, U5 has the option for a space-rated part that's
-  chosen if you build the BOM for flight.  It's a critical gate where
-  the only latch up protection is in the external power supply.  If
-  you are paranoid, pick the space-rated part.
+  low-outgassing epoxy.  Contact Mini-Circuits about this.
   
 * Hole sizes are finished plated hole sizes, ±0.075 mm.
 
@@ -127,27 +116,16 @@ Add the following notes:
 
 * Vias should be filled and capped to IPC-4761 Type VII.
 
-* For flight, large inductors and the heat sink staked.
+* Shields will be added after testing, if required.  So do not install
+  yet.
 
-* For flight, after staking, add a space-rated conformal coat to the
-  board.  Mask:
+# Things to do after the board is tested:
 
-  * All the connectors: PC104, MMCX, U.FL, J7, J10, J11, and the JTAG
-    headers
-  * The bare-copper heat-sink contact area under U27, and its screw holes
-  * The mounting holes
-  * L30, C125, L33, C125, L35 and C112.  These are small capacitors
-    and inductors in parallel with those that are most affected by the
-    the increased capacitance caused by the coat.  If these cannot be
-    masked then the capacitors will need to have their values reduced
-    by 0.1pf.
+* Add shields.
 
-* For flight boards, complete flux removal and ionic cleanliness
-  tested.
+* Add the heat sink.
 
-* For flight boards, all LEDs and their resistors should be DNP.
-
-# Things to do after final programming
+# Things to do after final programming, for flight
 
 After the final programming of the TMS570, some things need to be done
 to prepare for flight:
@@ -160,7 +138,7 @@ to prepare for flight:
 * Remove R158.  This prevents a failure in the USB chip from disabling
   the watchdog timer.
 
-* Remove and Q19.  This prevents a failure in Q19 or the USB chip from
+* Remove Q19.  This prevents a failure in Q19 or the USB chip from
   holding the TMS570 in reset.  This is critical because a thick oxide
   MOSFET is more susceptible to radiation damage and it generally
   fails shorted.  You could replace it with a different part less
@@ -172,8 +150,42 @@ to prepare for flight:
   required on the board in this case.  If using USB for umbilical, you
   need Q9 to report umbilical attached to the satellite.
 
+* Complete flux removal and ionic cleanliness tested.
+
+* Large inductors and the heat sink staked.
+
+* After staking, add a space-rated conformal coat to the board.  Mask:
+
+  * All the connectors: PC104, MMCX, U.FL, J7, J10, J11, and the JTAG
+    headers
+  * The mounting holes
+  * L30, C125, L33, C125, L35 and C112.  These are small capacitors
+    and inductors in parallel with those that are most affected by the
+    the increased capacitance caused by the coat.  If these cannot be
+    masked then the capacitors will need to have their values reduced
+    by 0.1pf.
+
 After doing all this you will not be able to program the board using
 JTAG, and the watchdog cannot be disabled.
+
+# Other Build Considerations
+
+* Some power supplies have a partial PC104 that one board will plug in
+  to.  If you have one of those, you may not want all the extra pins
+  hanging in space.  In this case, for each of J1 and J2, instead of
+  ordering an ESQ-126-39-G-D for J1 and J2, you would order a set of
+  smaller connectors, an ESQ-1xx-39-G-D for the places that have power
+  supply pins, and an ESQ-1xx-37-G-D for the places without pins,
+  where xx is the number of rows on the connector.  For instance, if
+  the power supply only had pins 21-32 and pins 39-52, you would
+  order: ESQ-110-37-G-D (pins 1-20), ESQ-106-39-G-D (pins 21-32),
+  ESQ-103-37-G-D (pins 33-38) and ESQ-107-39-G-D (pins 39-52).
+
+* For flight boards, U5, U34, and U24 (if populated) have the option
+  for a space-rated part that's chosen if you build the BOM for
+  flight.  These are critical parts where the only latch up protection
+  is in the external power supply.  If you are paranoid, pick the
+  space-rated part.
 
 # Setting up the USB chip
 
