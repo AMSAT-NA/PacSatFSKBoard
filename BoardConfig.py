@@ -121,6 +121,8 @@ OPTION_DEFS = [
      "Remove receive AX5043 3"),
     ('no-ax5043-4', 'flag', False,
      "Remove receive AX5043 4"),
+    ('shields', 'flag', False,
+     "Add the shields (S1-S9) to the board"),
     ('fit', 'list', None,
      "Fit these parts (comma separated reference designators),"
      " overriding everything else."),
@@ -356,6 +358,10 @@ rule(['R72'], lambda c: not c.tx2_out)
 rule(TX2_OUT_PARTS, lambda c: c.tx2_out)
 rule(['R62'], lambda c: not c.backup_tx)
 rule(BACKUP_TX_PARTS, lambda c: c.backup_tx)
+
+# Shield parts
+SHIELD_PARTS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9']
+rule(SHIELD_PARTS, lambda c: c.shields)
 
 # Off-board receive
 rule(['P19'], lambda c: c.rx_in == 'lna')

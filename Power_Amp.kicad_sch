@@ -1064,7 +1064,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PACSAT_DEV_misc:2118714-2"
+		(symbol "PACSAT_DEV_misc:2118706-4"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1084,7 +1084,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "2118714-2"
+			(property "Value" "2118706-4"
 				(at -7.62 -22.86 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1177,7 +1177,7 @@
 					(justify bottom)
 				)
 			)
-			(symbol "2118714-2_0_0"
+			(symbol "2118706-4_0_0"
 				(rectangle
 					(start -7.62 -20.32)
 					(end 7.62 2.54)
@@ -8058,15 +8058,15 @@
 		)
 	)
 	(symbol
-		(lib_id "PACSAT_DEV_misc:2118714-2")
+		(lib_id "PACSAT_DEV_misc:2118706-4")
 		(at 55.88 26.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "3bcae8ea-7f41-4c63-b2ec-45d542ff183c")
 		(property "Reference" "S8"
@@ -8080,7 +8080,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2118714-2"
+		(property "Value" "2118706-4"
 			(at 64.77 36.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11912,15 +11912,15 @@
 		)
 	)
 	(symbol
-		(lib_id "PACSAT_DEV_misc:2118714-2")
+		(lib_id "PACSAT_DEV_misc:2118706-4")
 		(at 266.7 31.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b6eb7b5b-7b24-4e77-80cb-aabaed6efbd7")
 		(property "Reference" "S9"
@@ -11934,7 +11934,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2118714-2"
+		(property "Value" "2118706-4"
 			(at 275.59 41.9099 0)
 			(show_name no)
 			(do_not_autoplace no)

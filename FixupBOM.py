@@ -262,9 +262,6 @@ value_to_partnum_xlats_1a = {
     ('CLVC1G08BMDBVREP', 'SOT-23-5'): ('TI', 'SN54SC1G08MDBVTSEP'),
     ('SN74LV6T06PWREP', 'TSSOP14_PW_TEX'): ('TI', 'SN54SC6T06MPWTSEP'),
     ('LT3045IMSE-1-PBF', 'MSE_12_ADI'): ('Analog', 'RHP51000IMSE-CSL#PBF'),
-
-    # Shield
-    ('2118714-2', 'TE_2118714-2'): ('TE Connectivity', '2118706-4'),
 }
 
 # General passive parts.
@@ -390,8 +387,7 @@ other_components = {
     ('QPL9547', 'DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm'): ('Qorvo', 'QPL9547TR7'),
     ('AX5043', 'QFN28'): None,
     ('TMS570LS0914APGEQQ1', 'TQFP-144_20x20mm_Pitch0.5mm'): ('TI', 'TMS5700914APGEQQ1'),
-    # The following shield has a cover.  Space build uses one without a cover.
-    ('2118714-2', 'TE_2118714-2'): None,
+    ('2118706-4', 'TE_2118714-2'): None,
     ('SN3257QDYYRQ1', 'DYY0016A'): None,
     ('TCAN1044AVDDFRQ1', 'TSOT-23-8'): None,
     ('FTSH-105-01-L-DV-K', 'FTSH-105-01-L-DV-K'): None,

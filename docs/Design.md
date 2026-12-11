@@ -121,9 +121,11 @@ Add the following notes:
 
 # Things to do after the board is tested:
 
-* Add shields.
+* Add shields, if necessary (see notes be Other Build Considerations
+  on shields).
 
-* Add the heat sink.
+* Add the heat sink.  The heat sink will need to be added during
+  testing, but make sure it is properly installed.
 
 # Things to do after final programming, for flight
 
@@ -138,13 +140,16 @@ to prepare for flight:
 * Remove R158.  This prevents a failure in the USB chip from disabling
   the watchdog timer.
 
+* Make sure R161 is removed.  It is DNP by default but may have been
+  installed during testing.
+
 * Remove Q19.  This prevents a failure in Q19 or the USB chip from
   holding the TMS570 in reset.  This is critical because a thick oxide
   MOSFET is more susceptible to radiation damage and it generally
   fails shorted.  You could replace it with a different part less
   susceptible to failure, but that part still might fail or the USB
   device might fail, so it's better to remove it.
-
+  
 * If not using the USB for an umbilical, remove Q9.  Same MOSFET as
   Q19 above.  Failure of Q9 is not critical, but it is also not
   required on the board in this case.  If using USB for umbilical, you
@@ -154,16 +159,25 @@ to prepare for flight:
 
 * Large inductors and the heat sink staked.
 
-* After staking, add a space-rated conformal coat to the board.  Mask:
+* After staking, add a space-rated conformal coat may optionally be
+  added to the board.  This will help with tin whiskers and debris.
+  Mask:
 
   * All the connectors: PC104, MMCX, U.FL, J7, J10, J11, and the JTAG
     headers
   * The mounting holes
   * L30, C125, L33, C127, L35 and C112.  These are small capacitors
-    and inductors in parallel with those that are most affected by the
+    and inductors in parallel with those that are most affected by
     the increased capacitance caused by the coat.  If these cannot be
     masked then the capacitors will need to have their values reduced
     by 0.1pF.
+	
+  If using shields, that complicates things with a conformal coat.
+  The conformal coat needs to go on the areas under the shields.  The
+  shield solder areas will need to be masked.  After coating the
+  board, the shield will need to be coated inside and out, soldered
+  down, then flux removed and the coating redone in the soldered
+  areas.
 
 After doing all this you will not be able to program the board using
 JTAG, and the watchdog cannot be disabled.
@@ -186,6 +200,23 @@ JTAG, and the watchdog cannot be disabled.
   flight.  These are critical parts where the only latch up protection
   is in the external power supply.  If you are paranoid, pick the
   space-rated part.
+
+## Shields
+
+The board has places to install shields over almost all RF components.
+Desense testing has shown that the board does not really need the
+shields for protection from local noise.  However, noise from other
+boards may be an issue.  This is not likely, but the shields can be
+installed in that case.
+
+The shields are off-the-shelf components, TE Connectivity 2118706-4
+one piece aluminum shields.  They will have some effect on inductors
+near the shield do to the nickel coating, but it should be minimal.
+
+A two piece shield with a frame and cover is available with the same
+layout, 2118714-2 for the frame and 2118713-4 for the cover, but they
+are steel, and a shield with a cover has a risk of the cover coming
+off.
 
 # Setting up the USB chip
 

@@ -4910,3 +4910,6 @@ AX5043 datasheet says.
 
 Changed the PC104 connectors back to the ESQ-126-39-G-D, the
 ESQ-126-38-G-D isn't quite long enough to meet the specs.
+
+Make the shields DNP by default and add ability to add them in the
+board config scripts.
