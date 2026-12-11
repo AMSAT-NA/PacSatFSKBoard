@@ -158,7 +158,7 @@ board.  These are:
   connector switched by a power limiter.  This is derived directly
   from 3.3V\_IN.  This is for powering the antenna device and for the
   burn wire.  The limiter is a latch-off circuit breaker set to about
-  2.5A; if the limit is exceeded the limiter turns off and
+  3A; if the limit is exceeded the limiter turns off and
   ANT\_POWER\_EN (driven by the antenna control processor) must be
   cycled to reset it.  ANT\_POW\_GOOD goes to the TMS570.  This is a
   power good signal, high when the output is on and above about 2.4V,
@@ -1557,10 +1557,10 @@ After that, toggle it at least every 500 ms.
 
 ## Power Supply
 
-SSPA\_VCC has a latch-off circuit breaker.  PWR\_FLAG\_SSPA is a power
+SSPA\_VCC has a latch-off circuit breaker.  SSPA\_POW\_GOOD is a power
 good signal: if it is low while PA\_PWR\_EN is asserted, the limiter
 has tripped.  Toggle PA\_PWR\_EN to reset the limit after a fault.
-The antenna power (ANT\_POW\_FLT\_N) works the same way, but its
+The antenna power (ANT\_POW\_GOOD) works the same way, but its
 enable is driven by the antenna control processor.
 
 Only power SSPA\_VCC while transmitting.

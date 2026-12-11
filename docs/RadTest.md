@@ -90,8 +90,8 @@ latch-off or retry behavior, and recovery.
 | Device            | Load at                              | Set limit          | Flag |
 | ----------------- | ------------------------------------ | ------------------ | ---- |
 | U9 (+3.3V)        | TP1                                  | 654 mA             | Power\_Reset\_N |
-| U11 (SSPA\_VCC)   | TP3                                  | 810 mA, latch-off  | SSPA_POW\_GOOD |
-| U26 (antenna)     | J7/J9 antenna connector              | 2.56 A, latch-off  | ANT\_POW\_GOOD |
+| U11 (SSPA\_VCC)   | TP3                                  | 810 mA, latch-off  | SSPA\_POW\_GOOD |
+| U26 (antenna)     | J7/J9 antenna connector              | 3.03 A, latch-off  | ANT\_POW\_GOOD |
 | U60 (+5V)         | C164.1, 24 AWG                       | ~300 mA            | PWR\_FLAG\_5V |
 | U10 (AX5043\_3V3) | C34.1                                | ~200 mA            | PWR\_FLAG\_AX5043 |
 | U7 (LNA)          | C196.1 (note 2.2 ohm R188 in series) | ~100 mA            | PWR\_FLAG\_LNA |
@@ -107,10 +107,10 @@ retry.
 Tap on the ADC side of the 100k resistor, never at the eFuse pin.
 
 | Signal                   | Tap              | Expected gain | Read by |
-| ---                      | ---              | ---           | --- |
+| ------------------------ | ---------------- | ------------- | ------- |
 | U9 ILM (3.3V\_ILM)       | C187.1 (0402, F) | 0.93 V/A      | TMS570 pin 81 |
 | U11 ILM (SSPA\_VCC\_ILM) | C189.1 (0402, B) | 0.75 V/A      | TMS570 pin 60 |
-| U26 ILM (ANT\_POW\_ILM)  | C188.1 (0402, F) | 0.24 V/A      | U43 AIN2 |
+| U26 ILM (ANT\_POW\_ILM)  | C188.1 (0402, F) | 0.20 V/A      | U43 AIN2 |
 
 At a fixed external load, compare the load current, the voltage at the
 tap, and the firmware reading.  That separates eFuse drift from ADC
@@ -178,7 +178,8 @@ measured outside the cell.
 
 No taps are needed for these:
 
-* All PWR\_FLAG\_\* lines and ANT\_POW\_FLT\_N go to TMS570 pins.
+* All PWR\_FLAG\_\* lines, SSPA\_POW\_GOOD and ANT\_POW\_GOOD go to
+  TMS570 pins.
 * FWD\_PWR and REV\_PWR go to the TMS570 ADC.
 * Temperature sensors and BOARD\_NUM are read by the ADCs.
 * The AX5043s, MRAMs and RTC are checked functionally over SPI and
