@@ -181,6 +181,7 @@ footprint_xlats = {
     'LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder': '0603',
     'C_1206_3216Metric_Pad1.33x1.80mm_HandSolder': '1206',
     'L_1210_3225Metric_Pad1.42x2.65mm_HandSolder': '1210',
+    'C_1210_3225Metric_Pad1.33x2.70mm_HandSolder': '1210',
     'L_0402_1005Metric_Pad0.77x0.64mm_HandSolder': '0402',
     'R_0402_1005Metric_Pad0.72x0.64mm_HandSolder': '0402',
     'L_0805_2012Metric_Pad1.05x1.20mm_HandSolder': '0805',
@@ -294,8 +295,8 @@ value_to_partnum_xlats_2 = {
     ('22uF 16V',	'1210'): ('Murata',	'GCM32EC71E226KE36L'),
 
     # Part history:
-    # Was a GRT31CR61A476KE13L, an X5R part, substitute for an X6S
-    # part for the higher temperature rating.
+    # Was a GRT31CR61A476KE13L, an X5R part (85C max).  Substituted
+    # an X6S part (105C max) for the higher temperature rating.
     ('47uF 10V',	'1206'): ('TDK',	'C3216X6S1A476M160AC'),
 
     ('0.6pF ±0.05 30V',	'0402'): ('Murata',	'GCM1555C1HR60WA16D'),
@@ -350,15 +351,16 @@ value_to_partnum_xlats_2 = {
     ('330kΩ',	'0402'): ('Wurth Electronik', '560112110088'),
 
     #Part History
-    # Substituted from a ERJ-U02J514X.  The new part is 5%, but
-    # that's not important for this application.
+    # Substituted from a ERJ-U02J514X.  The new part is not
+    # anti-sulfur and is 5% instead of 1%, but those are not important
+    # for this application.
     ('510kΩ',	'0402'): ('Panasonic',	'ERJ-2GEJ514X'),
 
     ('1MΩ',	'0402'): ('Panasonic',	'ERJ-U02J105X'),
 
     # Part History
     # Was a CSFA0603ZT0R00, but that is unobtainable.
-    ('0Ω',	'0603'): ('Stackpole Electronics Inc', 'CRCW06030000Z0EAHP'),
+    ('0Ω',	'0603'): ('Vishay Dale', 'CRCW06030000Z0EAHP'),
 
     ('2.4kΩ',	'0603'): ('Wurth Electronik',	'560112116061'),
     ('3kΩ',	'0603'): ('Panasonic',	'ERJ-UP3F3001V'),
@@ -402,7 +404,7 @@ other_components = {
 
     # Part history:
     # Was a BAV116WSQ-7, but that was not obtainable.  The difference
-    # between the automotive and non-automotive part us negligible.
+    # between the automotive and non-automotive part is negligible.
     ('BAV116WSQ-7', 'D_SOD-323F'): ('Diodes, Inc', 'BAV116WS-7'),
 
     ('QPL9547', 'DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm'): ('Qorvo', 'QPL9547TR7'),
