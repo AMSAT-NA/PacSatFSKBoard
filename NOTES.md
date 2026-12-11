@@ -4919,3 +4919,10 @@ board config scripts.
 Go through some part substitutions.  Had to swap out the 22uF 1206
 part with a 1210 part, the 1206 parts were too hard to get.
 Substitute some other parts due to availability.
+
+Rework some of the current limiters.  The TPS259474ARPW and
+TPS259470LRPW appear to be not available in the near future.  Rework
+to use a TPS259474LRPW instead of the TPS259470LRPW.  The
+TPS259474LRPW can directly drop in to the TPS259474ARPW, it will
+simply latch and let the watchdog restart the system instead of doing
+the latch off for a period of time.
