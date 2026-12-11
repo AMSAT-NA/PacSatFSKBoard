@@ -116,13 +116,16 @@ Add the following notes:
 
 * Vias should be filled and capped to IPC-4761 Type VII.
 
-* Shields will be added after testing, if required.  So do not install
-  yet.
+* The shields (S1-S9) are DNP by default and are added after testing,
+  if required.  If the board will be conformal coated, do not have the
+  board shop install them even if `-shields` is used; see the
+  conformal coat notes below.
 
 # Things to do after the board is tested:
 
-* Add shields, if necessary (see notes be Other Build Considerations
-  on shields).
+* Add shields, if necessary (see the Shields section under Other
+  Build Considerations).  If the board will be conformal coated, wait
+  and install them as part of the coating step instead.
 
 * Add the heat sink.  The heat sink will need to be added during
   testing, but make sure it is properly installed.
@@ -149,7 +152,7 @@ to prepare for flight:
   fails shorted.  You could replace it with a different part less
   susceptible to failure, but that part still might fail or the USB
   device might fail, so it's better to remove it.
-  
+
 * If not using the USB for an umbilical, remove Q9.  Same MOSFET as
   Q19 above.  Failure of Q9 is not critical, but it is also not
   required on the board in this case.  If using USB for umbilical, you
@@ -159,7 +162,7 @@ to prepare for flight:
 
 * Large inductors and the heat sink staked.
 
-* After staking, add a space-rated conformal coat may optionally be
+* After staking, a space-rated conformal coat may optionally be
   added to the board.  This will help with tin whiskers and debris.
   Mask:
 
@@ -171,13 +174,15 @@ to prepare for flight:
     the increased capacitance caused by the coat.  If these cannot be
     masked then the capacitors will need to have their values reduced
     by 0.1pF.
-	
+
   If using shields, that complicates things with a conformal coat.
-  The conformal coat needs to go on the areas under the shields.  The
-  shield solder areas will need to be masked.  After coating the
-  board, the shield will need to be coated inside and out, soldered
-  down, then flux removed and the coating redone in the soldered
-  areas.
+  The conformal coat needs to go on the areas under the shields, so
+  the shields cannot be installed before coating.  Mask the shield
+  solder pads when coating the board.  Coat the shields inside and
+  out separately, masking the castellations and about 1 mm up the
+  walls.  Then solder the shields down, remove the flux locally, and
+  touch up the coating over the solder joints and the bare strip at
+  the base of the shields, using the same coating material.
 
 After doing all this you will not be able to program the board using
 JTAG, and the watchdog cannot be disabled.
@@ -211,7 +216,8 @@ installed in that case.
 
 The shields are off-the-shelf components, TE Connectivity 2118706-4
 one piece aluminum shields.  They will have some effect on inductors
-near the shield do to the nickel coating, but it should be minimal.
+near the shield due to the nickel flash under the tin plating, but
+it should be minimal.
 
 A two piece shield with a frame and cover is available with the same
 layout, 2118714-2 for the frame and 2118713-4 for the cover, but they
