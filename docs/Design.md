@@ -159,11 +159,11 @@ to prepare for flight:
   * All the connectors: PC104, MMCX, U.FL, J7, J10, J11, and the JTAG
     headers
   * The mounting holes
-  * L30, C125, L33, C125, L35 and C112.  These are small capacitors
+  * L30, C125, L33, C127, L35 and C112.  These are small capacitors
     and inductors in parallel with those that are most affected by the
     the increased capacitance caused by the coat.  If these cannot be
     masked then the capacitors will need to have their values reduced
-    by 0.1pf.
+    by 0.1pF.
 
 After doing all this you will not be able to program the board using
 JTAG, and the watchdog cannot be disabled.
@@ -176,10 +176,10 @@ JTAG, and the watchdog cannot be disabled.
   ordering an ESQ-126-39-G-D for J1 and J2, you would order a set of
   smaller connectors, an ESQ-1xx-39-G-D for the places that have power
   supply pins, and an ESQ-1xx-37-G-D for the places without pins,
-  where xx is the number of rows on the connector.  For instance, if
-  the power supply only had pins 21-32 and pins 39-52, you would
-  order: ESQ-110-37-G-D (pins 1-20), ESQ-106-39-G-D (pins 21-32),
-  ESQ-103-37-G-D (pins 33-38) and ESQ-107-39-G-D (pins 39-52).
+  where xx is the number of pins per row on the connector.  For
+  instance, if the power supply only had pins 21-32 and pins 39-52,
+  you would order: ESQ-110-37-G-D (pins 1-20), ESQ-106-39-G-D (pins
+  21-32), ESQ-103-37-G-D (pins 33-38) and ESQ-107-39-G-D (pins 39-52).
 
 * For flight boards, U5, U34, and U24 (if populated) have the option
   for a space-rated part that's chosen if you build the BOM for
