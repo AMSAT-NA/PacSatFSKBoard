@@ -4926,3 +4926,6 @@ to use a TPS259474LRPW instead of the TPS259470LRPW.  The
 TPS259474LRPW can directly drop in to the TPS259474ARPW, it will
 simply latch and let the watchdog restart the system instead of doing
 the latch off for a period of time.
+
+Added an ITIMER capacitor on U26 to help avoid it shutting down on
+the initial current surge.
