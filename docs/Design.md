@@ -801,7 +801,7 @@ used as a GPIO.
 |60		|AD1IN[00]				|SSPA\_VCC\_ILM(8)		|  |Power reading from the PA current limiter |
 |61		|AD1IN[07]				|PWR\_FLAG\_AX5043(7)	|  |Power flag from the AX5043 current limiter |
 |62		|AD1IN[18] / AD2IN[02]	|						|  | |
-|63		|AD1IN[19] / AD2IN[03]	|ANT\_POW\_FLT\_N		|  |Fault line from the antenna power supervisor |
+|63		|AD1IN[19] / AD2IN[03]	|ANT\_POW\_GOOD(9)		|  |Power good from the antenna power limiter (low while enabled = fault) |
 |64		|AD1IN[20] / AD2IN[04]	|VER\_BIT0				|  |Board version number bit 0 |
 |65		|AD1IN[21] / AD2IN[05]	|VER\_BIT1				|  |Board version number bit 1 |
 |66		|ADREFHI				|						|  | |
@@ -815,7 +815,7 @@ used as a GPIO.
 |73		|AD1IN[02]				|REV\_PWR(4)			|  |Reverse RF TX Power |
 |74		|AD1IN[03]				|FWD\_PWR(4)			|  |Forward RF TX Power |
 |75		|AD1IN[11] / AD2IN[11]	|PWR\_FLAG\_LNA(7)		|  |Power flag from the LNA current limiter |
-|76		|AD1IN[04]				|PWR\_FLAG\_SSPA(7)		|  |Power flag from the PA current limiter |
+|76		|AD1IN[04]				|SSPA\_POW\_GOOD(9)		|  |Power good from the PA current limiter (low while enabled = fault) |
 |77		|AD1IN[12] / AD2IN[12]	|						|  |+5V power measure, linear from 0-2.5V |
 |78		|AD1IN[05]				|PWR\_FLAG\_5V(7)		|  |Power flag from the +5V current limiter |
 |79		|AD1IN[13] / AD2IN[13]	|						|  |+1.2V power measure, 0-1.2V |
@@ -870,7 +870,7 @@ used as a GPIO.
 |127	|N2HET1[30]				|PC104\_SER\_EN(1)		|OD|Connect the 2nd serial port to the PC104|
 |128	|CAN2TX					|CAN\_B\_TX				|OU|CAN bus B transmit |
 |129	|CAN2RX					|CAN\_B\_RX				|IU|CAN bus B receive |
-|130	|MIBSPI1NCS[1]			|ABF0\_N(2)(7)			|IU|PC104 Pin H2-50 |
+|130	|MIBSPI1NCS[1]			|ABF0\_N(2)				|IU|PC104 Pin H2-50 |
 |131	|LINRX					|PC104\_RX				|IU|PC104 Pin H2-23 |
 |132	|LINTX					|PC104\_TX				|OU|PC104 Pin H2-24 |
 |133	|GIOB[1]				|PC104\_GPIO4			|OD| |
@@ -949,14 +949,18 @@ power problem.  As well, a power monitor sits on this line and holds
 it low for 10ms after the 3.3V power is good.  The main processor
 reset is only driven by the USB chip for access during development.
 
-(7) The power flags are the active low fault/flag outputs from various
-power converters.  These are binary outputs but read through the ADC
-due to lack of GPIOs.
+(7) These power flags are the active low fault/flag outputs from
+various power converters.  These are binary outputs but read through
+the ADC due to lack of GPIOs.
 
 (8) The 3.3V, SPPA\_VCC, and external antenna power limiters have
 an ILM output which lets you measure current draw through them.
 The 3.3V and SPPA ones are on the main processor, the external
 antenna power is on the extra ADC.
+
+(9) These power flags are the active high fault/flag outputs from
+various power converters.  These are binary outputs but read through
+the ADC due to lack of GPIOs.
 
 ## Interrupts and GPIOs
 

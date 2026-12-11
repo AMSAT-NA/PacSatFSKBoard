@@ -337,7 +337,7 @@ value_to_partnum_xlats_2 = {
     ('470Ω',	'0402'): ('Panasonic',	'ERA-2AED471X'),
     ('549Ω 1%',	'0402'): ('Panasonic',	'ERJ-3EKF5490V'),
     ('1kΩ',	'0402'): ('Panasonic',	'ERJ-PA2F1001X'),
-    ('1.3kΩ',	'0402'): ('Panasonic',	'ERA-2AED132X'),
+    ('1.1kΩ 1%','0402'): ('Panasonic',	'ERA-2AED112X'),
     ('2kΩ',     '0402'): ('Panasonic',  'ERA-2AED202X'),
     ('2.2kΩ',   '0402'): ('Wurth Electronik', '560112110087'),
     ('4.7kΩ',	'0402'): ('Panasonic',	'ERJ-PA2F4701X'),

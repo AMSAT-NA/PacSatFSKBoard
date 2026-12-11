@@ -10524,7 +10524,7 @@
 			)
 		)
 	)
-	(global_label "PWR_FLAG_SSPA"
+	(global_label "SSPA_POW_GOOD"
 		(shape input)
 		(at 252.73 68.58 90)
 		(fields_autoplaced yes)
@@ -10536,7 +10536,7 @@
 		)
 		(uuid "7906dd60-90e1-4df4-ba29-f22023e2facd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 252.73 47.6633 90)
+			(at 252.73 46.6244 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10548,7 +10548,7 @@
 			)
 		)
 	)
-	(global_label "ANT_POW_FLT_N"
+	(global_label "ANT_POW_GOOD"
 		(shape input)
 		(at 339.09 116.84 0)
 		(fields_autoplaced yes)
@@ -10560,7 +10560,7 @@
 		)
 		(uuid "7ab3d4a1-b601-4f82-8f7d-e144c66fe78d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 359.5941 116.84 0)
+			(at 359.3765 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

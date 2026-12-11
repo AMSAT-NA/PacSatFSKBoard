@@ -137,10 +137,13 @@ board.  These are:
 * SSPA\_VCC - This is +5V to the PA.  This is off by default and the
   CPU must enable it with a GPIO before it can transmit.  This is
   current limited to 810ma and derived from +5Vext.  This is a
-  latch-off limit, so if the limit is exceeded then software must
-  cycle the enable to reset it.  Software should monitor the
-  PWR\_FLAG\_SSPA fault line.  Normally software will only power this
-  when transmitting, anyway.
+  latch-off circuit breaker, so if the limit is exceeded past the
+  blanking time the limiter turns off and software must cycle the
+  enable to reset it.  Software should monitor the SSPA\_POWER\_GOOD
+  line.  This is a power good signal, high when SSPA\_VCC is on and
+  above about 3V.  It is also low whenever the limiter is disabled,
+  so it only indicates a fault while PA\_PWR\_EN is asserted.
+  Normally software will only power this when transmitting, anyway.
   
 * LNA\_VCC - This is +5V to the LNA.  This is off by default and the
   CPU must enable it with a GPIO before it can receive.  This is
@@ -149,14 +152,18 @@ board.  These are:
   
 * ANT\_3.3V - This powers the antenna control processor and the ADC
   devices it controls.  It is on a power switch hooked to +3.3V and
-  thus is current limited by that supply.  This is a latch-off limit,
-  so if the limit is exceeded then software must cycle the enable to
-  reset it.  Software should monitor the ANT\_POW\_FLT\_N fault line.
+  thus is current limited by that supply.
   
 * There is a 2A capable 3.3V power supply over the antenna control
   connector switched by a power limiter.  This is derived directly
   from 3.3V\_IN.  This is for powering the antenna device and for the
-  burn wire.
+  burn wire.  The limiter is a latch-off circuit breaker set to about
+  2.5A; if the limit is exceeded the limiter turns off and
+  ANT\_POWER\_EN (driven by the antenna control processor) must be
+  cycled to reset it.  ANT\_POW\_GOOD goes to the TMS570.  This is a
+  power good signal, high when the output is on and above about 2.4V,
+  and low whenever the limiter is disabled, so it only indicates a
+  fault while ANT\_POWER\_EN is asserted.
 
 In addition, each AX5043 has a separate power control line from the
 CPU.
@@ -1550,8 +1557,11 @@ After that, toggle it at least every 500 ms.
 
 ## Power Supply
 
-SSPA\_VCC has a latch-off current limit. Monitor PWR\_FLAG\_SSPA, and
-toggle PA\_PWR\_EN to reset the limit after a fault.
+SSPA\_VCC has a latch-off circuit breaker.  PWR\_FLAG\_SSPA is a power
+good signal: if it is low while PA\_PWR\_EN is asserted, the limiter
+has tripped.  Toggle PA\_PWR\_EN to reset the limit after a fault.
+The antenna power (ANT\_POW\_FLT\_N) works the same way, but its
+enable is driven by the antenna control processor.
 
 Only power SSPA\_VCC while transmitting.
 

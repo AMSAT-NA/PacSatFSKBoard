@@ -4631,7 +4631,7 @@
 			)
 		)
 	)
-	(global_label "ANT_POW_FLT_N"
+	(global_label "ANT_POW_GOOD"
 		(shape input)
 		(at 207.01 76.2 180)
 		(fields_autoplaced yes)
@@ -4643,7 +4643,7 @@
 		)
 		(uuid "284e2ec7-ce80-494f-9779-2186eee92c22")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 186.5059 76.2 0)
+			(at 186.7235 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7468,8 +7468,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.3kΩ"
-			(at 197.612 91.694 0)
+		(property "Value" "1.1kΩ 1%"
+			(at 193.802 91.948 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

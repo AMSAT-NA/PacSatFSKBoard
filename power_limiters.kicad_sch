@@ -3701,7 +3701,7 @@
 			)
 		)
 	)
-	(global_label "PWR_FLAG_SSPA"
+	(global_label "SSPA_POW_GOOD"
 		(shape input)
 		(at 261.62 104.14 0)
 		(fields_autoplaced yes)
@@ -3713,7 +3713,7 @@
 		)
 		(uuid "d3e99fb9-cb47-4883-a9c3-babe13bbc424")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 282.6321 104.14 0)
+			(at 283.5756 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

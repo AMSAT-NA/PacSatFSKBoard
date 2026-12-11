@@ -87,17 +87,19 @@ Load each rail with an electronic load and step the current up until
 the device trips.  Record the trip current and check the flag, the
 latch-off or retry behavior, and recovery.
 
-| Device            | Load at                              | Set limit         | Flag |
-| ---               | ---                                  | ---               | ---|
-| U9 (+3.3V)        | TP1                                  | 654 mA            | Power\_Reset\_N |
-| U11 (SSPA\_VCC)   | TP3                                  | 810 mA, latch-off | PWR\_FLAG\_SSPA |
-| U26 (antenna)     | J7/J9 antenna connector              | 2.56 A            | ANT\_POW\_FLT\_N |
-| U60 (+5V)         | C164.1, 24 AWG                       | ~300 mA           | PWR\_FLAG\_5V |
-| U10 (AX5043\_3V3) | C34.1                                | ~200 mA           | PWR\_FLAG\_AX5043 |
-| U7 (LNA)          | C196.1 (note 2.2 ohm R188 in series) | ~100 mA           | PWR\_FLAG\_LNA |
+| Device            | Load at                              | Set limit          | Flag |
+| ----------------- | ------------------------------------ | ------------------ | ---- |
+| U9 (+3.3V)        | TP1                                  | 654 mA             | Power\_Reset\_N |
+| U11 (SSPA\_VCC)   | TP3                                  | 810 mA, latch-off  | SSPA_POW\_GOOD |
+| U26 (antenna)     | J7/J9 antenna connector              | 2.56 A, latch-off  | ANT\_POW\_GOOD |
+| U60 (+5V)         | C164.1, 24 AWG                       | ~300 mA            | PWR\_FLAG\_5V |
+| U10 (AX5043\_3V3) | C34.1                                | ~200 mA            | PWR\_FLAG\_AX5043 |
+| U7 (LNA)          | C196.1 (note 2.2 ohm R188 in series) | ~100 mA            | PWR\_FLAG\_LNA |
 
-Pass: trip point within 10% of baseline.  The flag asserts.  U11
-latches off and resets when PA\_PWR\_EN is cycled.  The MAX4995 parts
+Pass: trip point within 10% of baseline.  The flag asserts (for U11
+and U26 the power good line goes low).  U11 latches off and resets
+when PA\_PWR\_EN is cycled; U26 latches off and resets when
+ANT\_POWER\_EN is cycled.  The MAX4995 parts
 retry.
 
 ## 3. Current Monitors (ILM)
