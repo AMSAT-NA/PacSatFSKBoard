@@ -4913,3 +4913,9 @@ ESQ-126-38-G-D isn't quite long enough to meet the specs.
 
 Make the shields DNP by default and add ability to add them in the
 board config scripts.
+
+## 2026-12-11
+
+Go through some part substitutions.  Had to swap out the 22uF 1206
+part with a 1210 part, the 1206 parts were too hard to get.
+Substitute some other parts due to availability.

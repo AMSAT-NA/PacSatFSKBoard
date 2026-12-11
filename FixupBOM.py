@@ -287,8 +287,16 @@ value_to_partnum_xlats_2 = {
     ('4.7uF',		'0805'): ('Murata',	'GCM21BR71C475KA73L'),
     ('10uF 16V',	'0805'): ('TDK',	'CGA4J1X7S1C106K125AE'),
     ('10uF 16V',	'1206'): ('Murata',	'GCM31CR71C106KA64L'),
-    ('22uF 16V',	'1206'): ('Murata',	'GCM31CC71C226ME36K'),
-    ('47uF 10V',	'1206'): ('Murata',	'GRT31CR61A476KE13L'),
+
+    # Part history:
+    # Was a GCM31CC71C226ME36K, which was not available.  Had to move
+    # from a 1206 to a 1210 part.
+    ('22uF 16V',	'1210'): ('Murata',	'GCM32EC71E226KE36L'),
+
+    # Part history:
+    # Was a GRT31CR61A476KE13L, an X5R part, substitute for an X6S
+    # part for the higher temperature rating.
+    ('47uF 10V',	'1206'): ('TDK',	'C3216X6S1A476M160AC'),
 
     ('0.6pF ±0.05 30V',	'0402'): ('Murata',	'GCM1555C1HR60WA16D'),
     ('1pF ±0.05',  	'0402'): ('Murata',	'GCQ1555C1H1R0WB01D'),
@@ -340,10 +348,18 @@ value_to_partnum_xlats_2 = {
     ('47kΩ',	'0402'): ('Panasonic',	'ERA-2AED473X'),
     ('100kΩ',	'0402'): ('Wurth Electronik', '560112110019'),
     ('330kΩ',	'0402'): ('Wurth Electronik', '560112110088'),
-    ('510kΩ',	'0402'): ('Panasonic',	'ERJ-U02J514X'),
+
+    #Part History
+    # Substituted from a ERJ-U02J514X.  The new part is 5%, but
+    # that's not important for this application.
+    ('510kΩ',	'0402'): ('Panasonic',	'ERJ-2GEJ514X'),
+
     ('1MΩ',	'0402'): ('Panasonic',	'ERJ-U02J105X'),
 
-    ('0Ω',	'0603'): ('Stackpole Electronics Inc', 'CSFA0603ZT0R00'),
+    # Part History
+    # Was a CSFA0603ZT0R00, but that is unobtainable.
+    ('0Ω',	'0603'): ('Stackpole Electronics Inc', 'CRCW06030000Z0EAHP'),
+
     ('2.4kΩ',	'0603'): ('Wurth Electronik',	'560112116061'),
     ('3kΩ',	'0603'): ('Panasonic',	'ERJ-UP3F3001V'),
     ('0.22Ω',	'0603'): ('Panasonic',	'ERJ-3RQFR22V'),
@@ -372,7 +388,7 @@ value_to_partnum_xlats_2 = {
     ('BLUE LED', '0603'): ('Rohm', 'SMLD12BN1WT86C'),
     ('RED LED', '0603'): ('Rohm', 'CSL0902UT1C'),
     ('YELLOW LED', '0603'): ('Rohm', 'CSL0901YT1C'),
-    ('GREEN LED', '0603'): ('Rohm', 'CSL0902ET1C'),
+    ('GREEN LED', '0603'): ('Rohm', 'CSL0902ET1'),
 
     ('32.768kHz', 'Crystal_SMD_EuroQuartz_EQ161-2Pin_3.2x1.5mm'): ('Abracon', 'ABS07AIG-32.768KHZ-6-1-T'),
 
@@ -383,7 +399,12 @@ other_components = {
     ('LMK1C1106-Q1', 'Texas_HTSSOP-14-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask3.155x3.255mm'): None,
     ('MAX31331TETB+', 'TDFN-10-1EP_3x3mm_P0.5mm_EP0.9x2mm'): None,
     ('AS3016204-0108X0PSAY', 'SOIC-8_5.3x5.3mm_P1.27mm'): None,
-    ('BAV116WSQ-7', 'D_SOD-323F'): None,
+
+    # Part history:
+    # Was a BAV116WSQ-7, but that was not obtainable.  The difference
+    # between the automotive and non-automotive part us negligible.
+    ('BAV116WSQ-7', 'D_SOD-323F'): ('Diodes, Inc', 'BAV116WS-7'),
+
     ('QPL9547', 'DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm'): ('Qorvo', 'QPL9547TR7'),
     ('AX5043', 'QFN28'): None,
     ('TMS570LS0914APGEQQ1', 'TQFP-144_20x20mm_Pitch0.5mm'): ('TI', 'TMS5700914APGEQQ1'),
