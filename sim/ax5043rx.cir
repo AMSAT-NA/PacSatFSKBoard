@@ -1,18 +1,36 @@
-* AX5043 RX circuit
-* The original circuit had 78nH inductors, I had to change to
-* 75nH because there aren't any space-capable 78nH inductors
-* that I can find.  Really, the difference isn't large
-* enough to matter.
+* AX5043 RX circuit The original circuit had 78nH inductors, I had to
+* change to 75nH because there aren't any space-capable 78nH inductors
+* that I can find.  Really, the difference isn't large enough to
+* matter.  This circuit is really strange, but it seems to work well.
+* The 1nH inductor to ground is almost a short.  But if you replace it
+* with a big inductor, like 510nH, you get almost no difference in
+* performance, and it adds a small notch around 155MHz.  Performance
+* is actually about the same with a 0nH inductor, but you can just use
+* a short trace and 0 ohm resistor to get 1nH, so it's cheap.
 
 .param m = 0
 
 .SUBCKT AX5043RX in outp outn
 
-L1	in	outp	75n
+* 75nH inductor, Q=35 @ 145MHz, Coilcraft 0603DC-75NX, SRF=1.6GHz
+
+L1	in	a2	75n
+Rl1	a2	outp	2
+Cl1	in	outp	0.13p
 C1	in	outn	15p
 C2	outp	0	15p
-L2	outn	0	75n
-L3	outp	0	1n
+L2	outn	a3	75n
+Rl2	a3	0	2
+Cl2	outn	0	0.13p
+
+L3	outp	a1	1n
+Rl3	a1	0	.01
+
+* Coilcraft 0402HL-511XJRW.  Just a guess at Q=8, the graph on it doesn't
+* go to 145MHz. SRF = 450MHz so C=0.25pF
+*L3	outp	a1	510n
+*Rl3	a1	0	58
+*Cl3	outp	0	0.25p
 
 .ENDS
 
