@@ -581,15 +581,12 @@ and it works with dual-board fault tolerance and on a single board.
 | C129   |             | board1      | board1  |                    | x                  | x |
 | L49    |             | board1      | board1  |                    | x                  | x |
 | L44    |             | board1      | board1  |                    | x                  | x |
-| L45    |             | board1      | board1  |                    | x                  | x |
 | R123   |             | board1      | board1  |                    | x                  | x |
 | P25    |             | board1      | board1  |                    | x                  | x |
 | P17    | x           | board2      | x       | x                  |                    | x |
 | P15    | x           | board2      | x       | x                  |                    | x |
 | R97    | board1      |             | board1  | x                  |                    | x |
-| L40    | board1      |             | board1  | x                  |                    | x |
 | R98    | board1      |             | board1  | x                  |                    | x |
-| L39    | board1      |             | board1  | x                  |                    | x |
 <!-- END BoardConfig diplexer -->
 
 This is selected with `-antenna separate` (the default), `-antenna

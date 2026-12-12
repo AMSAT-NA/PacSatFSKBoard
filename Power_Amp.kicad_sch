@@ -3045,9 +3045,9 @@
 		)
 		(uuid "9dee4eee-de08-4399-a410-db3371da8091")
 	)
-	(text "L40 is a trace inductor, 0.2mm wide, 9.8mm long\nand 0.612mm over ground, giving about .57nH/mm.\nIt can be tuned by changing C210.\n\nThe trace can also be cut and replaced with L38\nif the trace doesn't work."
+	(text "NT40 is a trace inductor, 0.2mm wide, 8.0mm long\nand 0.612mm over ground, giving about .57nH/mm.\nPlus the via, which will add 1nH or so.  It's\nlower than the required 6.4nH, but trace\ninductors are 10% accuracy, so it was designed\nto be tuned by changing C210.\n\nThe trace can also be cut and replaced with L38\nif the trace doesn't work."
 		(exclude_from_sim no)
-		(at 215.138 243.586 0)
+		(at 215.392 246.126 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3115,7 +3115,7 @@
 		)
 		(uuid "ef979d90-e852-490c-a0be-ddbebb8c6dae")
 	)
-	(text "Really 3.3nH, but account\nfor parasitic inductance.\n\nThe device on the left is\nfor a real part.\n\nThe device on the right is\na trace inductor, 7.4mm of\n0.2032mm trace, which is\n0.27nH/mm.  If the trace\ndoesn't work it can be cut\nand the real inductor placed."
+	(text "Really 3.3nH, but account\nfor parasitic inductance.\n\nL27 is for a real part.\n\nNT39 is a trace inductor,\n7.4mm of 0.2032mm trace,\nwhich is 0.27nH/mm.  If\nthe trace doesn't work\nit can be cut and the\nreal inductor placed."
 		(exclude_from_sim no)
 		(at 39.37 160.782 0)
 		(effects
@@ -12339,12 +12339,12 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "bf8d1553-ca6d-402c-bb06-27b357ce6074")
-		(property "Reference" "L40"
+		(property "Reference" "NT40"
 			(at 216.662 170.18 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12405,7 +12405,7 @@
 		(instances
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
-					(reference "L40")
+					(reference "NT40")
 					(unit 1)
 				)
 			)
@@ -12571,12 +12571,12 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "c35ad166-12b4-4c21-b51b-1b491ee979b7")
-		(property "Reference" "L39"
+		(property "Reference" "NT39"
 			(at 67.818 152.4 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12637,7 +12637,7 @@
 		(instances
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
-					(reference "L39")
+					(reference "NT39")
 					(unit 1)
 				)
 			)
