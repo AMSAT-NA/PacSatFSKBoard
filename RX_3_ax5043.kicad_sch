@@ -5099,7 +5099,7 @@
 				)
 			)
 		)
-		(property "Value" "1nH"
+		(property "Value" "0Ω (1nH)"
 			(at 223.774 134.366 90)
 			(show_name no)
 			(do_not_autoplace no)
