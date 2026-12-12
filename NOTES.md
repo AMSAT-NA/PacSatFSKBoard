@@ -4929,3 +4929,7 @@ the latch off for a period of time.
 
 Added an ITIMER capacitor on U26 to help avoid it shutting down on
 the initial current surge.
+
+Removed the bleed inductors and replaced the bleed resistors with
+100k.  This should result in lower noise than what was there and gets
+rid of three inductors.

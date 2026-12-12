@@ -295,10 +295,10 @@ RF_SWITCH_PARTS = ['R109', 'R128', 'C166', 'R105', 'R106',
                    'U34', 'C199', 'C141', 'R118', 'R133', 'C111',
                    'U31', 'C186', 'P26', 'U33', 'C185', 'P24']
 RF_SWITCH_BYPASS = ['R96', 'R107']
-ANT_BLEEDS = ['R97', 'L40', 'R98', 'L39']
+ANT_BLEEDS = ['R97', 'R98']
 ANT_CONNECTORS = ['P17', 'P15']
 DIPLEXER_PARTS = ['C172', 'C112', 'L35', 'C129', 'L49', 'L44',
-                  'L45', 'R123', 'P25']
+                  'R123', 'P25']
 DIPLEXER_JUMPERS = ['R138', 'R124']
 
 LED_PARTS = ['D2', 'R2', 'D3', 'R16', 'D4', 'R17', 'D5', 'R18']

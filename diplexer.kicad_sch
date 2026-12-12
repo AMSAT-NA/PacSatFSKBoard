@@ -1444,7 +1444,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Inductor to bleed off static build\nup on the antenna."
+	(text "No bleed off needed here, use\nthe transmitter's since we\nhave a DC path to that\nresistor (R97)."
 		(exclude_from_sim no)
 		(at 101.346 119.38 0)
 		(effects
@@ -1456,7 +1456,7 @@
 	)
 	(text "Place near the RF\noutput"
 		(exclude_from_sim no)
-		(at 171.704 85.852 0)
+		(at 188.214 85.344 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1517,12 +1517,6 @@
 		(uuid "c702ffd6-745b-471c-8fdd-9b039fd009e9")
 	)
 	(junction
-		(at 123.19 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cf6a2208-aeaa-48c4-80b3-fe12094f6549")
-	)
-	(junction
 		(at 123.19 80.01)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1547,16 +1541,6 @@
 			(type default)
 		)
 		(uuid "10fca447-c9f3-4d90-9e7d-798330a242dd")
-	)
-	(wire
-		(pts
-			(xy 123.19 127) (xy 123.19 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "243731ee-e33d-43fc-8374-2d6a36e3633b")
 	)
 	(wire
 		(pts
@@ -1587,16 +1571,6 @@
 			(type default)
 		)
 		(uuid "31ebf80a-14f2-4a98-93ba-ae932b90931a")
-	)
-	(wire
-		(pts
-			(xy 123.19 118.11) (xy 123.19 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3479a329-787e-4f01-9ed9-cde0808781a9")
 	)
 	(wire
 		(pts
@@ -1727,16 +1701,6 @@
 			(type default)
 		)
 		(uuid "8fc5a314-e18f-4a38-9969-cebb2fef5802")
-	)
-	(wire
-		(pts
-			(xy 123.19 109.22) (xy 123.19 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "901b1d7b-28db-4b96-987c-c37ba9f9e6f8")
 	)
 	(wire
 		(pts
@@ -1953,83 +1917,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 123.19 128.27 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "006a70fd-e6ca-40bd-a902-e606a9a2445d")
-		(property "Reference" "#PWR0314"
-			(at 123.19 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 123.19 132.334 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 123.19 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 123.19 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a90cf8cb-3ff0-48cb-9296-791382d8dbe8")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/38e3adf3-4e99-4cef-9f41-04ced85d0b69"
-					(reference "#PWR0314")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -2351,84 +2238,6 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 123.19 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "5c72026a-2937-4efe-a825-6a2739a0b0c0")
-		(property "Reference" "L45"
-			(at 121.158 114.554 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "470nH"
-			(at 126.238 114.808 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder"
-			(at 123.19 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 123.19 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7409284a-75e4-4111-aeeb-6e9be72e4fa7")
-		)
-		(pin "2"
-			(uuid "dde1d811-b7a1-41aa-980a-00340a7da514")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/38e3adf3-4e99-4cef-9f41-04ced85d0b69"
-					(reference "L45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:L")
 		(at 165.1 80.01 270)
 		(mirror x)
 		(unit 1)
@@ -2501,86 +2310,6 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/38e3adf3-4e99-4cef-9f41-04ced85d0b69"
 					(reference "L44")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 123.19 123.19 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "865abf88-0bc8-48a6-8d02-f09863516067")
-		(property "Reference" "R123"
-			(at 120.904 124.968 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10kΩ"
-			(at 125.603 125.476 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 124.968 123.19 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 123.19 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bc5b65bd-a1e9-4916-9c1b-98b576410bea")
-		)
-		(pin "2"
-			(uuid "92718c09-8fe7-469e-b18f-f54b834eb65a")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/38e3adf3-4e99-4cef-9f41-04ced85d0b69"
-					(reference "R123")
 					(unit 1)
 				)
 			)

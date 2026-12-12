@@ -169,184 +169,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:L"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "L"
-				(at -1.27 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "L"
-				(at 1.905 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Inductor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "inductor choke coil reactor magnetic"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "L_0_1"
-				(arc
-					(start 0 2.54)
-					(mid 0.6323 1.905)
-					(end 0 1.27)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 1.27)
-					(mid 0.6323 0.635)
-					(end 0 0)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 0)
-					(mid 0.6323 -0.635)
-					(end 0 -1.27)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -1.27)
-					(mid 0.6323 -1.905)
-					(end 0 -2.54)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "L_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -1990,9 +1812,9 @@
 		)
 		(uuid "250cf0d9-e75b-4cde-b852-822abe0743bb")
 	)
-	(text "Inductor to bleed off static build\nup on the antenna."
+	(text "Resistor to bleed off static build\nup on the antenna."
 		(exclude_from_sim no)
-		(at 121.666 157.48 0)
+		(at 119.126 157.988 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2363,16 +2185,6 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 156.21) (xy 143.51 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "59da89ee-c935-4dc6-acc2-eeae22ca12b6")
-	)
-	(wire
-		(pts
 			(xy 123.19 97.79) (xy 128.27 97.79)
 		)
 		(stroke
@@ -2643,7 +2455,7 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 165.1) (xy 143.51 166.37)
+			(xy 143.51 161.29) (xy 143.51 165.1)
 		)
 		(stroke
 			(width 0)
@@ -2653,7 +2465,7 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 147.32) (xy 143.51 148.59)
+			(xy 143.51 147.32) (xy 143.51 153.67)
 		)
 		(stroke
 			(width 0)
@@ -3080,7 +2892,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 143.51 161.29 0)
+		(at 143.51 157.48 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3091,7 +2903,7 @@
 		(dnp no)
 		(uuid "64005f5b-96fe-4c41-b3d1-242b59a309ee")
 		(property "Reference" "R97"
-			(at 141.224 163.068 90)
+			(at 141.224 159.258 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3101,8 +2913,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10kΩ"
-			(at 145.923 163.576 90)
+		(property "Value" "100kΩ"
+			(at 145.923 159.766 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3113,7 +2925,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 145.288 161.29 90)
+			(at 145.288 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3124,7 +2936,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 143.51 161.29 0)
+			(at 143.51 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3134,7 +2946,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 143.51 161.29 0)
+			(at 143.51 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3706,6 +3518,7 @@
 		)
 		(property "Value" "GND"
 			(at 151.13 170.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3934,7 +3747,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 143.51 166.37 0)
+		(at 143.51 165.1 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3945,7 +3758,7 @@
 		(dnp no)
 		(uuid "b577faf9-e286-4e8b-ac8a-46a749900b51")
 		(property "Reference" "#PWR0293"
-			(at 143.51 172.72 0)
+			(at 143.51 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3956,7 +3769,8 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 143.51 170.434 0)
+			(at 143.51 169.164 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3966,7 +3780,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 143.51 166.37 0)
+			(at 143.51 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3977,7 +3791,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 143.51 166.37 0)
+			(at 143.51 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3988,7 +3802,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 143.51 166.37 0)
+			(at 143.51 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4004,84 +3818,6 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/64a91b23-a882-4658-bea9-c6c8274e2ac4"
 					(reference "#PWR0293")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:L")
-		(at 143.51 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cd67f3b1-dec6-42ce-8c64-fc8fe47c2318")
-		(property "Reference" "L40"
-			(at 141.478 152.654 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "470nH"
-			(at 146.558 152.908 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder"
-			(at 143.51 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 143.51 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 143.51 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "70e59dfa-0489-4a58-9d1d-5b5c463ac64b")
-		)
-		(pin "2"
-			(uuid "4d840750-4ae8-44b4-8218-e01c66b91e80")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/64a91b23-a882-4658-bea9-c6c8274e2ac4"
-					(reference "L40")
 					(unit 1)
 				)
 			)
