@@ -1685,6 +1685,16 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "See the note on RX_1\non the 1nH inductor."
+		(exclude_from_sim no)
+		(at 215.9 111.506 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "821a16a6-91d7-41b7-9615-14ca5e565d1e")
+	)
 	(junction
 		(at 261.62 88.9)
 		(diameter 0)

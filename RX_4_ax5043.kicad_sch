@@ -1860,6 +1860,16 @@
 		)
 		(uuid "3e38586c-4441-4f3c-9953-bfbb2047004e")
 	)
+	(text "See the note on RX_1\non the 1nH inductor."
+		(exclude_from_sim no)
+		(at 160.782 115.57 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "54c4f83d-3666-4dd8-be95-3af599c0164a")
+	)
 	(text "RX4+"
 		(exclude_from_sim no)
 		(at 107.95 134.62 0)

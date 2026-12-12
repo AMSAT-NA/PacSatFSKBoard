@@ -197,7 +197,11 @@ def xlat_footprint(s):
 # Mostly Coilcraft parts.  All are automotive certified and have
 # somewhat higher Q values than the Murata parts.
 value_to_partnum_xlats_1 = {
-    ('1nH',     	'0402'): ('Coilcraft',	'0402DC-1N0XJRW'),
+    # Part History:
+    # Was a Coilcraft 0402DC-1N0XJRW, but a zero-ohm resistor along
+    # with a little trace is 1nH.
+    ('1nH',     	'0402'): ('Panasonic',	'ERJ-2GE0R00X'),
+
     ('3.0nH 2%',	'0402'): ('Coilcraft',	'0402DC-3N0XGRW'),
     ('4.7nH 2%',        '0402'): ('Coilcraft',  '0402DC-4N7XGRW'),
     ('6.2nH 2%',        '0402'): ('Coilcraft',  '0402DC-6N2XGRW'),
@@ -230,7 +234,11 @@ value_to_partnum_xlats_1 = {
 # Space rated inductors and other parts
 value_to_partnum_xlats_1a = {
 
-    ('1nH',     	'0402'): ('Coilcraft',	'AR235RAG1N0JPZ'),
+    # Part History:
+    # Was a Coilcraft AR235RAG1N0JPZ, but a zero-ohm resistor along
+    # with a little trace is 1nH.
+    ('1nH',     	'0402'): ('Panasonic',	'ERJ-2GE0R00X'),
+
     ('3.0nH 2%',	'0402'): ('Coilcraft',	'AR235RAQ3N0GPZ'),
     ('4.7nH 2%',        '0402'): ('Coilcraft',  'AR235RAG4N7GPZ'),
     ('6.2nH 2%',        '0402'): ('Coilcraft',  'AR235RAG6N2GPZ'),

@@ -1706,6 +1706,16 @@
 		)
 		(uuid "9e5afb72-0d56-4c13-802a-cfc68f5d6fec")
 	)
+	(text "The 1nH inductor is created using\na 0Ω resistor (around 0.5nH) and\n1mm of 0.154mm wide microstrip\n0.109mm over ground (.5nH)"
+		(exclude_from_sim no)
+		(at 161.544 108.712 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "e7404d29-a76b-4cc7-ae13-afbdfc96c22f")
+	)
 	(junction
 		(at 119.38 49.53)
 		(diameter 0)
