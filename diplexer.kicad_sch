@@ -1444,16 +1444,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "No bleed off needed here, use\nthe transmitter's since we\nhave a DC path to that\nresistor (R97)."
-		(exclude_from_sim no)
-		(at 101.346 119.38 0)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-		)
-		(uuid "57176680-656d-44fe-b7ce-46b3e1750ebe")
-	)
 	(text "Place near the RF\noutput"
 		(exclude_from_sim no)
 		(at 188.214 85.344 0)
@@ -1474,6 +1464,16 @@
 		)
 		(uuid "e729c22c-1983-405f-a422-ca3094a215e5")
 	)
+	(text "Resistor to bleed off static build\nup on the antenna."
+		(exclude_from_sim no)
+		(at 99.314 118.11 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "f9844f06-56d6-4ce1-80ad-c752cba25b28")
+	)
 	(junction
 		(at 110.49 80.01)
 		(diameter 0)
@@ -1485,6 +1485,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2537dbb2-1fd7-44e4-a339-40347efaaf9d")
+	)
+	(junction
+		(at 123.19 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "41101364-0c05-4e80-8ecc-3b31f4119f9c")
 	)
 	(junction
 		(at 130.81 119.38)
@@ -1541,6 +1547,16 @@
 			(type default)
 		)
 		(uuid "10fca447-c9f3-4d90-9e7d-798330a242dd")
+	)
+	(wire
+		(pts
+			(xy 123.19 121.92) (xy 123.19 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e0d197c-2638-4e65-9dec-5bfbe709f7c3")
 	)
 	(wire
 		(pts
@@ -1814,6 +1830,16 @@
 	)
 	(wire
 		(pts
+			(xy 123.19 109.22) (xy 123.19 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa533fb5-8c23-4ee7-8621-2648029a7988")
+	)
+	(wire
+		(pts
 			(xy 130.81 119.38) (xy 130.81 127)
 		)
 		(stroke
@@ -2001,6 +2027,85 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 123.19 127 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0302fabb-a309-4e21-a8c1-b42329482bd4")
+		(property "Reference" "#PWR0414"
+			(at 123.19 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 123.19 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 123.19 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 123.19 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 123.19 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "62064727-909d-4fa4-8daa-ccf4a8e2560e")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/38e3adf3-4e99-4cef-9f41-04ced85d0b69"
+					(reference "#PWR0414")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 130.81 127 0)
 		(mirror y)
 		(unit 1)
@@ -2025,6 +2130,7 @@
 		)
 		(property "Value" "GND"
 			(at 130.81 132.08 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2716,6 +2822,86 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/38e3adf3-4e99-4cef-9f41-04ced85d0b69"
 					(reference "R124")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 123.19 118.11 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "e2161779-16db-44e9-a367-f3a9da21f5d4")
+		(property "Reference" "R123"
+			(at 120.904 119.888 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100kΩ"
+			(at 125.603 120.396 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 124.968 118.11 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 123.19 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 123.19 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1d34a185-3bc0-45d6-a743-790a2b036a03")
+		)
+		(pin "2"
+			(uuid "316af1dd-f4e2-4190-b2dc-5be4b2ebb636")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/4fa888af-703c-49ed-93bb-d56d2f02c470/38e3adf3-4e99-4cef-9f41-04ced85d0b69"
+					(reference "R123")
 					(unit 1)
 				)
 			)
