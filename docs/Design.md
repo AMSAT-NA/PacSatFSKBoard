@@ -90,7 +90,7 @@ help, but we may want to re-tin parts.
 
 For flight boards, all LEDs and their resistors should be DNP.
 
-Add the following notes:
+## Notes for the board build
 
 * Use Tg ≥ 170°C and ENIG surface finish.
 
@@ -121,7 +121,7 @@ Add the following notes:
   board shop install them even if `-shields` is used; see the
   conformal coat notes below.
 
-# Things to do after the board is tested:
+## Things to do after the board is tested:
 
 * Add shields, if necessary (see the Shields section under Other
   Build Considerations).  If the board will be conformal coated, wait
@@ -130,12 +130,12 @@ Add the following notes:
 * Add the heat sink.  The heat sink will need to be added during
   testing, but make sure it is properly installed.
 
-# Things to do after final programming, for flight
+## Things to do after final programming, for flight
 
 After the final programming of the TMS570, some things need to be done
 to prepare for flight:
 
-* Remove R8, on the nTRST line to avoid going into debug in flight.
+* Remove R8 on the nTRST line to avoid going into debug in flight.
   See
   https://e2e.ti.com/support/microcontrollers/arm-based-microcontrollers-group/arm-based-microcontrollers/f/arm-based-microcontrollers-forum/1699851/tms570ls0914-how-to-pull-ntrst/6546042
   for details on why.
