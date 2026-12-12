@@ -4933,3 +4933,12 @@ the initial current surge.
 Removed the bleed inductors and replaced the bleed resistors with
 100k.  This should result in lower noise than what was there and gets
 rid of three inductors.
+
+## 2026-12-12
+
+Convert the 1nH resistors on the AX5043 RX inputs to a jumper/trace.
+1nH is really small, and a jumper and a trace would be about
+equivalent.  It doesn't have to be very accurate.
+
+Convert the PA input and output inductors to trace inductors to reduce
+the need for expensive space rated inductors.

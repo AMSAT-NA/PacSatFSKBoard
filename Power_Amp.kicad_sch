@@ -14,187 +14,6 @@
 		(comment 3 "Licensed under CERN-OHL-W version 2")
 	)
 	(lib_symbols
-		(symbol "Connector:Conn_01x02_Pin"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x02_Pin"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x02, script generated"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x02_Pin_1_1"
-				(rectangle
-					(start 0.8636 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy 0.8636 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -2.54) (xy 0.8636 -2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -3226,6 +3045,16 @@
 		)
 		(uuid "9dee4eee-de08-4399-a410-db3371da8091")
 	)
+	(text "L40 is a trace inductor, 0.2mm wide, 9.8mm long\nand 0.612mm over ground, giving about .57nH/mm.\nIt can be tuned by changing C210.\n\nThe trace can also be cut and replaced with L38\nif the trace doesn't work."
+		(exclude_from_sim no)
+		(at 215.138 243.586 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "a4dd6c28-f101-4276-930a-305a341e7d82")
+	)
 	(text "Option to directly sample the output\npower through resistor R134.  Then\nremove R141 and change R199 to 50Ω."
 		(exclude_from_sim no)
 		(at 315.214 131.572 0)
@@ -3238,7 +3067,7 @@
 	)
 	(text "Input impedance is\n1.62 - 1.05 this\nmatches to 50 ohms\nat 435MHz.  This seems\nto be right for\nClass AB operation, but\ndoens't match quite\nright for Class C. But\nit's good enough."
 		(exclude_from_sim no)
-		(at 64.262 179.578 0)
+		(at 73.914 188.468 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3286,9 +3115,9 @@
 		)
 		(uuid "ef979d90-e852-490c-a0be-ddbebb8c6dae")
 	)
-	(text "Really 3.3nH, but account\nfor parasitic inductance."
+	(text "Really 3.3nH, but account\nfor parasitic inductance.\n\nThe device on the left is\nfor a real part.\n\nThe device on the right is\na trace inductor, 7.4mm of\n0.2032mm trace, which is\n0.27nH/mm.  If the trace\ndoesn't work it can be cut\nand the real inductor placed."
 		(exclude_from_sim no)
-		(at 39.37 153.67 0)
+		(at 39.37 160.782 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3397,12 +3226,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5299e0f2-e2d2-48f9-a670-8086e53063ec")
-	)
-	(junction
-		(at 267.97 107.95)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5637a914-dbd3-4e1f-8488-23b51ff24e0b")
 	)
 	(junction
 		(at 38.1 31.75)
@@ -3549,7 +3372,7 @@
 		(uuid "936c4dbd-1b6a-4668-955e-8ed6fd8c66dd")
 	)
 	(junction
-		(at 220.98 160.02)
+		(at 212.09 160.02)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9d8411af-7416-47b6-adb5-401743119c41")
@@ -3571,6 +3394,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a68d0476-afcf-4fa6-b0a6-1ee7cd9dc726")
+	)
+	(junction
+		(at 66.04 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a76ae843-8211-4423-af3b-c4b0460f9cd8")
 	)
 	(junction
 		(at 58.42 142.24)
@@ -3649,6 +3478,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c80778a4-b609-4aea-8403-95ebe0b2faa4")
+	)
+	(junction
+		(at 218.44 160.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cf20a12f-f91e-443d-86f2-40c5d3f1e736")
 	)
 	(junction
 		(at 160.02 82.55)
@@ -3970,16 +3805,6 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 160.02) (xy 220.98 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "126abba6-10c6-4d36-8ae6-874bf11062d6")
-	)
-	(wire
-		(pts
 			(xy 111.76 80.01) (xy 116.84 80.01)
 		)
 		(stroke
@@ -3990,7 +3815,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 160.02) (xy 220.98 166.37)
+			(xy 212.09 160.02) (xy 212.09 166.37)
 		)
 		(stroke
 			(width 0)
@@ -4270,6 +4095,16 @@
 	)
 	(wire
 		(pts
+			(xy 66.04 161.29) (xy 66.04 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d1bee51-3abd-4c48-ac6d-4b8b2d671c2e")
+	)
+	(wire
+		(pts
 			(xy 83.82 152.4) (xy 83.82 154.94)
 		)
 		(stroke
@@ -4500,7 +4335,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 173.99) (xy 220.98 179.07)
+			(xy 212.09 173.99) (xy 212.09 179.07)
 		)
 		(stroke
 			(width 0)
@@ -4557,26 +4392,6 @@
 			(type default)
 		)
 		(uuid "4b6fb712-002d-452b-9c08-3c49559ec5af")
-	)
-	(wire
-		(pts
-			(xy 220.98 160.02) (xy 227.33 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4be53c65-e300-448d-9157-c007302910fe")
-	)
-	(wire
-		(pts
-			(xy 252.73 107.95) (xy 267.97 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ce759d1-ca5f-4892-8f4c-663550d4d150")
 	)
 	(wire
 		(pts
@@ -4707,6 +4522,16 @@
 			(type default)
 		)
 		(uuid "574bc184-ddf3-4e3f-9cf2-1f824ffb0b61")
+	)
+	(wire
+		(pts
+			(xy 66.04 148.59) (xy 66.04 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57c1f311-e1a8-4fb3-80a8-f635cce7a060")
 	)
 	(wire
 		(pts
@@ -4857,16 +4682,6 @@
 			(type default)
 		)
 		(uuid "61ae94d8-e77c-4e21-9638-516f66376a2c")
-	)
-	(wire
-		(pts
-			(xy 252.73 105.41) (xy 267.97 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "620b4b01-904a-4477-8a6c-5230bf783ecd")
 	)
 	(wire
 		(pts
@@ -5440,6 +5255,16 @@
 	)
 	(wire
 		(pts
+			(xy 212.09 160.02) (xy 218.44 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ead204e-a085-45d5-9a21-ef75dba42023")
+	)
+	(wire
+		(pts
 			(xy 147.32 139.7) (xy 147.32 142.24)
 		)
 		(stroke
@@ -5490,7 +5315,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 160.02) (xy 212.09 160.02)
+			(xy 194.31 160.02) (xy 204.47 160.02)
 		)
 		(stroke
 			(width 0)
@@ -5567,6 +5392,16 @@
 			(type default)
 		)
 		(uuid "adb4f9df-abdb-4cab-8f18-692eed394abb")
+	)
+	(wire
+		(pts
+			(xy 227.33 173.99) (xy 227.33 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae3d989a-a8ad-4d83-9685-0b2670096aa1")
 	)
 	(wire
 		(pts
@@ -5667,6 +5502,26 @@
 			(type default)
 		)
 		(uuid "b47d5498-0faa-4b21-bfd8-b867d05d1783")
+	)
+	(wire
+		(pts
+			(xy 218.44 160.02) (xy 227.33 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b53fa372-5996-4fd8-bd9b-1ae3a501b141")
+	)
+	(wire
+		(pts
+			(xy 218.44 173.99) (xy 218.44 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b54d51b1-7c82-4756-b26e-d86c880817af")
 	)
 	(wire
 		(pts
@@ -6080,6 +5935,16 @@
 	)
 	(wire
 		(pts
+			(xy 66.04 142.24) (xy 67.31 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddd845fd-71d2-4e59-a167-1519e3944f91")
+	)
+	(wire
+		(pts
 			(xy 160.02 72.39) (xy 160.02 82.55)
 		)
 		(stroke
@@ -6100,7 +5965,7 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 142.24) (xy 67.31 142.24)
+			(xy 58.42 142.24) (xy 66.04 142.24)
 		)
 		(stroke
 			(width 0)
@@ -6280,6 +6145,16 @@
 	)
 	(wire
 		(pts
+			(xy 227.33 160.02) (xy 227.33 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eafc33c6-adb2-4c7d-952a-b6a62103e0a1")
+	)
+	(wire
+		(pts
 			(xy 264.16 160.02) (xy 270.51 160.02)
 		)
 		(stroke
@@ -6330,16 +6205,6 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 107.95) (xy 267.97 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f609acab-a07f-4996-8018-7cc1a606abdc")
-	)
-	(wire
-		(pts
 			(xy 307.34 138.43) (xy 312.42 138.43)
 		)
 		(stroke
@@ -6377,16 +6242,6 @@
 			(type default)
 		)
 		(uuid "f9020c2b-1034-430d-b52b-25dba7acf369")
-	)
-	(wire
-		(pts
-			(xy 267.97 105.41) (xy 267.97 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f9038913-6748-4165-8d7f-feb78d711e92")
 	)
 	(wire
 		(pts
@@ -6460,6 +6315,16 @@
 	)
 	(wire
 		(pts
+			(xy 218.44 160.02) (xy 218.44 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe0c8fb1-7337-442f-8e69-20b86fd02331")
+	)
+	(wire
+		(pts
 			(xy 401.32 97.79) (xy 401.32 66.04)
 		)
 		(stroke
@@ -6509,7 +6374,7 @@
 		(uuid "86c8d39f-d8ae-4078-b49b-0aba712d3e29")
 	)
 	(label "RF-TX3"
-		(at 220.98 160.02 0)
+		(at 212.09 160.02 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -7272,82 +7137,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 267.97 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "18e5e4bb-1364-4c82-aca4-f5a9df3f01dd")
-		(property "Reference" "#PWR0257"
-			(at 267.97 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 268.097 121.2342 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 267.97 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 267.97 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 267.97 116.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bd4adef1-a245-4bc4-9705-c29c5d2f303f")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
-					(reference "#PWR0257")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 208.28 138.43 0)
 		(unit 1)
@@ -7666,10 +7455,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3368757d-75c0-4653-8b12-beb1c8aca726")
 		(property "Reference" "L27"
 			(at 60.198 152.4 90)
@@ -8461,6 +8250,7 @@
 		)
 		(property "Value" "GND"
 			(at 58.547 165.6842 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8839,6 +8629,84 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
 					(reference "R199")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 227.33 170.18 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "56e522e7-e0c7-4c15-8e92-3317200b2537")
+		(property "Reference" "C210"
+			(at 223.774 169.672 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2.3pF ±0.05 30V"
+			(at 230.632 169.926 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+			(at 226.3648 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 227.33 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 227.33 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cf06c844-cf03-4014-a39b-51500cb97498")
+		)
+		(pin "2"
+			(uuid "0bb94838-898e-4044-8000-95848ed6026e")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
+					(reference "C210")
 					(unit 1)
 				)
 			)
@@ -9641,7 +9509,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 215.9 160.02 270)
+		(at 208.28 160.02 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -9652,7 +9520,7 @@
 		(dnp no)
 		(uuid "6b87d620-ffec-4b7a-b88d-c66293c8df67")
 		(property "Reference" "C117"
-			(at 215.9 156.21 90)
+			(at 208.28 156.21 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9662,7 +9530,7 @@
 			)
 		)
 		(property "Value" "16pF 1% 30V"
-			(at 213.36 163.322 90)
+			(at 205.74 163.322 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9672,7 +9540,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
-			(at 212.09 159.0548 0)
+			(at 204.47 159.0548 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9683,7 +9551,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 160.02 0)
+			(at 208.28 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9694,7 +9562,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 160.02 0)
+			(at 208.28 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9944,86 +9812,6 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
 					(reference "#PWR0355")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x02_Pin")
-		(at 247.65 105.41 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "791ae4de-0f7c-4eef-810e-a2cde049f397")
-		(property "Reference" "J17"
-			(at 248.285 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Conn_01x02_Pin"
-			(at 248.285 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm"
-			(at 247.65 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 247.65 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 247.65 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "82d2f319-c103-4556-9c15-70c8fa6e2742")
-		)
-		(pin "2"
-			(uuid "f02d664c-892a-4d60-a9da-126f6d0bd61b")
-		)
-		(instances
-			(project "PacSat_AFSK"
-				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
-					(reference "J17")
 					(unit 1)
 				)
 			)
@@ -10504,18 +10292,18 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 220.98 170.18 0)
+		(at 212.09 170.18 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "87fbf27d-5bdf-46ad-9d2b-da15c8a43ced")
 		(property "Reference" "L38"
-			(at 219.202 170.18 90)
+			(at 210.312 170.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10525,7 +10313,7 @@
 			)
 		)
 		(property "Value" "6.2nH 2%"
-			(at 223.012 170.18 90)
+			(at 214.122 170.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10535,7 +10323,7 @@
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_0402_1005Metric_Pad0.77x0.64mm_HandSolder"
-			(at 220.98 170.18 0)
+			(at 212.09 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10546,7 +10334,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 170.18 0)
+			(at 212.09 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10557,7 +10345,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 170.18 0)
+			(at 212.09 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11677,7 +11465,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 220.98 179.07 0)
+		(at 212.09 179.07 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -11688,7 +11476,7 @@
 		(dnp no)
 		(uuid "ae111ff5-853c-4a07-8ea3-c108bfc58578")
 		(property "Reference" "#PWR0229"
-			(at 220.98 185.42 0)
+			(at 212.09 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11699,7 +11487,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 220.853 183.4642 0)
+			(at 211.963 183.4642 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11710,7 +11498,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 220.98 179.07 0)
+			(at 212.09 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11721,7 +11509,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 179.07 0)
+			(at 212.09 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11732,7 +11520,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 220.98 179.07 0)
+			(at 212.09 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12219,6 +12007,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 66.04 161.29 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ba4d9a13-7c46-4d3f-ba72-cbbd4bd4bb3e")
+		(property "Reference" "#PWR0277"
+			(at 66.04 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 66.167 165.6842 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 66.04 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d070de73-2640-451d-a2cb-d6b5ab2f9ed8")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
+					(reference "#PWR0277")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "PACSAT_ICs:ADL5501AKSZ")
 		(at 358.14 97.79 0)
 		(unit 1)
@@ -12468,6 +12333,163 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:L")
+		(at 218.44 170.18 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bf8d1553-ca6d-402c-bb06-27b357ce6074")
+		(property "Reference" "L40"
+			(at 216.662 170.18 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.6nH"
+			(at 220.472 170.18 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PacSatDev_misc:NetTie-2_SMD_Pad0.2mm"
+			(at 218.44 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 218.44 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 218.44 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b31788b6-aded-4ccd-847e-5c230442649b")
+		)
+		(pin "2"
+			(uuid "ed2726e3-cddb-4453-9967-183b095423b3")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
+					(reference "L40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 227.33 179.07 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c07686d7-693a-477f-a3a5-eda829ee2f67")
+		(property "Reference" "#PWR0279"
+			(at 227.33 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 227.203 183.4642 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 227.33 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 227.33 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 227.33 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6affbfe9-dee0-45a0-af32-b8ed1b06a95e")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
+					(reference "#PWR0279")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 283.21 179.07 0)
 		(unit 1)
@@ -12538,6 +12560,84 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
 					(reference "#PWR0291")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:L")
+		(at 66.04 152.4 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c35ad166-12b4-4c21-b51b-1b491ee979b7")
+		(property "Reference" "L39"
+			(at 67.818 152.4 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3nH"
+			(at 63.754 153.162 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PacSatDev_misc:NetTie-2_SMD_Pad0.2mm"
+			(at 66.04 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 66.04 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "32aafd82-3540-495a-8c1f-9226d0ecd683")
+		)
+		(pin "2"
+			(uuid "0bb5263c-2ac5-45fb-946a-d166053e4df5")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
+					(reference "L39")
 					(unit 1)
 				)
 			)
@@ -13167,6 +13267,84 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
 					(reference "C29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 218.44 179.07 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d5df8f4b-a342-4fdf-bae9-0a6675946b13")
+		(property "Reference" "#PWR0278"
+			(at 218.44 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 218.313 183.4642 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 218.44 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 218.44 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d4e3952-d710-4065-87f0-e27f0076b1ad")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
+					(reference "#PWR0278")
 					(unit 1)
 				)
 			)
