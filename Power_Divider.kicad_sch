@@ -8071,7 +8071,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5.6pF ±0.05"
+		(property "Value" "11pF 1%"
 			(at 214.63 152.3999 0)
 			(show_name no)
 			(do_not_autoplace no)

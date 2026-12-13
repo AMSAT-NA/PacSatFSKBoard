@@ -88,7 +88,7 @@ X3 out x1 x1 0 LNAInImpedance
 
 alterparam m = 1
 reset
-ac lin 50000 1Meg 500Meg
+ac lin 50000 1Meg 1000Meg
 * 1.185 is 2 * sqrt(Zin / Zout) = 2 * sqrt(50 / 142.4)
 plot title "Full Chain Filter Loss" db(1.185 * v(out) / v(ina))
 
@@ -110,7 +110,7 @@ plot title "Filter Only Loss" db(2 * v(out) / v(ina))
 
 alterparam m = 5
 reset
-ac lin 50000 100Meg 500Meg
+ac lin 50000 100Meg 1000Meg
 plot title "L Match Input Impedance" v(in) vi(in)
 
 alterparam m = 7
@@ -121,7 +121,7 @@ plot title "L Match only Loss" db(1.185 * v(out) / v(ina))
 
 alterparam m = 6
 reset
-ac lin 50000 100Meg 500Meg
+ac lin 50000 100Meg 1000Meg
 plot title "Full Chain Input Impedance" v(in) vi(in)
 
 .endc

@@ -260,6 +260,7 @@ Cl2	a1	out	0.1p
 Ctrap   a1	out	0.5p
 
 * 71.83p
+* This filter would be near perfect with 70pF here, but those aren't available.
 C3	out	0	68p
 * 16.57n
 L3	out	b2	16n

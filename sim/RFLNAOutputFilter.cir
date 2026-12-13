@@ -82,18 +82,18 @@ Rload out 0 50
 
 alterparam m = 1
 reset
-ac lin 50000 1Meg 500Meg
+ac lin 50000 1Meg 1000Meg
 * 2.62 = 2 * sqrt(Zin / Zout) = 2 * sqrt(86 / 50)
 plot title "Full Chain Filter Loss" db(2.62 * v(out) / v(ina))
 
 alterparam m = 2
 reset
-ac lin 50000 3Meg 500Meg
+ac lin 50000 3Meg 1000Meg
 plot title "Full Chain Output Impedance" v(out) vi(out)
 
 alterparam m = 8
 reset
-ac lin 50000 100Meg 500Meg
+ac lin 50000 100Meg 1000Meg
 plot title "Full Chain Input Impedance" v(in) vi(in)
 
 .endc
