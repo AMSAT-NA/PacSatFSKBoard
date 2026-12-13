@@ -317,7 +317,7 @@ value_to_partnum_xlats_2 = {
     # an X6S part (105C max) for the higher temperature rating.
     ('47uF 10V',	'1206'): ('TDK',	'C3216X6S1A476M160AC'),
 
-    ('0.5pF ±0.05',	'0402'): ('Murata',	'GCM1555C1HR60WA16D'),
+    ('0.5pF ±0.05',	'0402'): ('Murata',	'GCM1555C1HR50WA16D'),
     ('0.6pF ±0.05 30V',	'0402'): ('Murata',	'GCM1555C1HR60WA16D'),
     ('1pF ±0.05',  	'0402'): ('Murata',	'GCQ1555C1H1R0WB01D'),
     ('2.0pF ±0.05 30V',	'0402'): ('Murata',	'GCQ1555C1H2R0WB01D'),

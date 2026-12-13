@@ -5170,7 +5170,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5pF 1%"
+		(property "Value" "0.5pF ±0.05"
 			(at 285.75 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
