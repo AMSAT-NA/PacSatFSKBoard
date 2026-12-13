@@ -842,8 +842,8 @@ network:
 | Differential | L20-L25, C88-C92                | R102         | P6 |
 
 By default the single-ended output (ANTP1) drives the PA through
-R240, the differential network is not fitted, and L24/L25 are 0Ω to
-hold ANTP/ANTN at DC ground.  The single-ended output has about 1.5dB
+R240 and the differential network (including L24/L25) is not
+fitted.  The single-ended output has about 1.5dB
 less drive than the differential output, which still leaves plenty
 for the PA.  Use `-tx-diff` to drive the PA from the differential
 output through R102 instead, with R72 terminating ANTP1.  Firmware
@@ -902,8 +902,8 @@ tuning.  Use `-backup-tx` for this.
 | C90    |         |              | x        | x        | x                     | x                 |  |
 | C91    |         |              | x        | x        | x                     | x                 |  |
 | C92    |         |              | x        | x        | x                     | x                 |  |
-| L24    | 0Ω      | 0Ω           | 100nH    | 100nH    | 100nH                 | 100nH             | 0Ω |
-| L25    | 0Ω      | 0Ω           | 100nH    | 100nH    | 100nH                 | 100nH             | 0Ω |
+| L24    |         |              | 100nH    | 100nH    | 100nH                 | 100nH             |  |
+| L25    |         |              | 100nH    | 100nH    | 100nH                 | 100nH             |  |
 | R62    | x       | x            | x        | x        | x                     | x                 |  |
 | L47    |         |              |          |          |                       |                   | x |
 | C154   |         |              |          |          |                       |                   | x |

@@ -372,14 +372,13 @@ TX_DIFF_CONN = 'P6'
 TX_SE_PARTS = ['L48', 'C155', 'L50', 'C202', 'L52', 'C204']
 TX_DIFF_PARTS = ['L20', 'L21', 'L22', 'L23', 'C88', 'C89', 'C90',
                  'C91', 'C92']
-# DC path to ground on ANTP/ANTN.  When the differential output is
-# used these are its 100nH chokes; otherwise they are given this
-# value, which keeps ANTP/ANTN at DC ground as in the differential
-# build.  Set it to False to leave them off (pins floating).
-# FIXME: confirm with onsemi what ANTP/ANTN want when unused.
+# DC path to ground on ANTP/ANTN, the differential output's 100nH
+# chokes.  They are left off when only the single-ended output is
+# used: ANTP1 has its own PA, so the differential PA is idle and
+# ANTP/ANTN only go to the unfitted network.
 TX_ANT_DC_FEED = ['L24', 'L25']
 DIFF_ANT_DC_FEED_VALUE = '100nH'
-SE_ANT_DC_FEED_VALUE = '0Ω'
+SE_ANT_DC_FEED_VALUE = False
 
 def tx_se_used(c):
     return (not c.tx_diff) or c.tx2_out
