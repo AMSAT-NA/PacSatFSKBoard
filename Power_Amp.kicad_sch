@@ -3045,7 +3045,7 @@
 		)
 		(uuid "9dee4eee-de08-4399-a410-db3371da8091")
 	)
-	(text "NT40 is a trace inductor, 0.2mm wide, 8.0mm long\nand 0.612mm over ground, giving about .57nH/mm.\nPlus the via, which will add 1nH or so.  It's\nlower than the required 6.4nH, but trace\ninductors are 10% accuracy, so it was designed\nto be tuned by changing C210.\n\nThe trace can also be cut and replaced with L38\nif the trace doesn't work."
+	(text "NT40 is a trace inductor, through a via (1nH),\n1mm through P21's 1mm wide pad 0.109mm over\nground (.31nH), then 7mm long and 0.612mm\nover ground (4.0nH), giving 5.3nH It's\nlower than the required 6.4nH, but trace\ninductors are ~6% accurate, so it was designed\nto be tuned by changing C210.\n\nThe trace can also be cut and replaced with L38\nif the trace doesn't work."
 		(exclude_from_sim no)
 		(at 215.392 246.126 0)
 		(effects
@@ -8715,7 +8715,7 @@
 				)
 			)
 		)
-		(property "Value" "2.3pF ±0.05 30V"
+		(property "Value" "3.4pF ±0.05 30V"
 			(at 230.632 169.926 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12494,7 +12494,7 @@
 				)
 			)
 		)
-		(property "Value" "5.6nH"
+		(property "Value" "5.3nH"
 			(at 220.472 170.18 90)
 			(show_name no)
 			(do_not_autoplace no)
