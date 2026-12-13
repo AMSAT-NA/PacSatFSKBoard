@@ -1850,6 +1850,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "14.5 dBm Max Power Out @ 430 MHz\nIf the PA works as expected,\nThe maximum output here should\nbe limited in the AX5043 to 13dBm\nto avoid overdriving the PA."
+		(exclude_from_sim no)
+		(at 81.788 198.628 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "075bf414-b8f6-4eb6-bd3c-04fcdb24fd27")
+	)
 	(text "TX_DRV"
 		(exclude_from_sim no)
 		(at 123.19 105.41 0)
@@ -1863,7 +1874,7 @@
 	)
 	(text "16 dBm Max Power Out @ 430 MHz\nIf the PA works as expected,\nThe maximum output here should\nbe limited in the AX5043 to 13dBm\nto avoid overdriving the PA."
 		(exclude_from_sim no)
-		(at 84.328 183.896 0)
+		(at 139.446 125.476 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -1905,6 +1916,16 @@
 		)
 		(uuid "c98c16fc-a539-4015-a200-bb2d191b1d6a")
 	)
+	(text "You can use either of these output to drive\nthe PA or bring offboard, chosen by jumper\nresistors on the PA page."
+		(exclude_from_sim no)
+		(at 110.998 159.004 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "d8b0039a-c264-41a4-a815-83853589f6e8")
+	)
 	(junction
 		(at 184.15 139.7)
 		(diameter 0)
@@ -1934,6 +1955,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0b9b4532-5701-4999-bcb7-25ec901dfe55")
+	)
+	(junction
+		(at 139.7 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "10725f22-fc57-4905-9e70-ce9c5abd95bb")
 	)
 	(junction
 		(at 190.5 139.7)
@@ -2205,6 +2232,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 179.07) (xy 139.7 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06489fae-8006-4588-9432-51c2327283b7")
+	)
+	(wire
+		(pts
 			(xy 121.92 111.76) (xy 121.92 135.89)
 		)
 		(stroke
@@ -2232,6 +2269,16 @@
 			(type default)
 		)
 		(uuid "0eba9e3d-9788-471a-88da-82752aaf3557")
+	)
+	(wire
+		(pts
+			(xy 139.7 179.07) (xy 139.7 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fc4ae6c-fc85-479e-987e-771cff12969a")
 	)
 	(wire
 		(pts
@@ -2805,6 +2852,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 190.5) (xy 153.67 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75948ba2-67e3-4de4-9434-20168e8d0640")
+	)
+	(wire
+		(pts
 			(xy 176.53 139.7) (xy 184.15 139.7)
 		)
 		(stroke
@@ -2875,7 +2932,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 190.5) (xy 153.67 190.5)
+			(xy 137.16 190.5) (xy 139.7 190.5)
 		)
 		(stroke
 			(width 0)
@@ -3805,6 +3862,30 @@
 			)
 		)
 	)
+	(global_label "RF-TX_OUT_DRV2"
+		(shape input)
+		(at 130.81 179.07 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify right)
+		)
+		(uuid "56773fcf-206a-49a4-b901-cf51d72a1cdd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 108.2013 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "AX5043_SEL_TX_N"
 		(shape input)
 		(at 273.05 189.23 270)
@@ -3979,10 +4060,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005a014ffa")
 		(property "Reference" "C91"
 			(at 216.154 130.81 90)
@@ -4132,10 +4213,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005a014fff")
 		(property "Reference" "C92"
 			(at 210.312 141.478 90)
@@ -4667,10 +4748,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005a015008")
 		(property "Reference" "C90"
 			(at 194.056 149.86 90)
@@ -4744,10 +4825,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005a015009")
 		(property "Reference" "L21"
 			(at 182.88 150.368 90)
@@ -4898,10 +4979,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005a01500c")
 		(property "Reference" "C88"
 			(at 169.672 141.478 90)
@@ -4975,10 +5056,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "00000000-0000-0000-0000-00005a01500d")
 		(property "Reference" "C89"
 			(at 182.372 170.18 90)
@@ -5591,10 +5672,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "1268c2ca-c93b-46e4-ac88-eb6ba097d2a9")
 		(property "Reference" "C202"
 			(at 175.006 196.596 90)
@@ -5668,10 +5749,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "13423dd0-8483-473e-9c9d-2dd5b8beb6df")
 		(property "Reference" "R72"
 			(at 225.298 196.9516 0)
@@ -6439,10 +6520,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "65847112-4791-484a-8010-b5b92ea0eaef")
 		(property "Reference" "L23"
 			(at 200.66 137.16 90)
@@ -6594,10 +6675,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "67c5c954-a12d-4db1-8157-bba1a5745211")
 		(property "Reference" "L50"
 			(at 195.58 187.96 90)
@@ -6757,10 +6838,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "768d9e60-ac84-46f1-bdbc-10e04d78bc0f")
 		(property "Reference" "L25"
 			(at 223.52 119.38 90)
@@ -7004,10 +7085,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "959ed2fc-a209-40d1-a947-69be7b6bc8aa")
 		(property "Reference" "C155"
 			(at 203.454 194.056 90)
@@ -7160,10 +7241,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "a60703b6-5e69-4624-b2ee-e516e23e167b")
 		(property "Reference" "L22"
 			(at 200.66 129.54 90)
@@ -7238,10 +7319,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "b181430d-523a-4f58-9077-12981cd9d712")
 		(property "Reference" "C204"
 			(at 161.544 185.166 90)
@@ -7777,10 +7858,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d44b7011-9ca9-4418-a983-577b14350abb")
 		(property "Reference" "L24"
 			(at 215.9 157.48 90)
@@ -8169,10 +8250,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "df602483-f401-4a95-9572-30cb9df63344")
 		(property "Reference" "L20"
 			(at 173.99 128.27 90)
@@ -8247,10 +8328,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "e3514cad-8f8a-4c82-b587-cca5077c9c7f")
 		(property "Reference" "L48"
 			(at 207.01 196.85 90)
@@ -8325,10 +8406,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "e67b895e-acfb-46a6-803c-8a81758df9fa")
 		(property "Reference" "L52"
 			(at 161.29 187.96 90)

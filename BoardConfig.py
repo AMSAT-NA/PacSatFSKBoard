@@ -84,13 +84,20 @@ OPTION_DEFS = [
      " accurate 50 ohm termination on the coupler (better reverse"
      " power accuracy).  none: remove the power detectors and"
      " terminate the coupler."),
+    ('tx-diff', 'flag', False,
+     "Drive the PA from the TX AX5043's differential output through"
+     " its class E network and balun (L20-L25, C88-C92), the original"
+     " circuit.  Without this the PA is driven from the single-ended"
+     " output (ANTP1) through its class E network and R240, and"
+     " L24/L25 become the DC feed to ground for ANTP/ANTN."),
     ('tx-offboard', 'flag', False,
      "Disconnect the on-board PA (remove R102) and fit P6 to take the"
      " TX AX5043 output off board."),
     ('tx2-out', 'flag', False,
-     "Bring the TX AX5043's second single-ended output out on P7,"
-     " through its output network (remove R72).  C200 and C203 are"
-     " unvalued tuning spots; use -fit and -value to fit them."),
+     "Requires -tx-diff.  Bring the TX AX5043's single-ended output"
+     " out on P7, through its output network (remove R72).  C200 and"
+     " C203 are unvalued tuning spots; use -fit and -value to fit"
+     " them."),
     ('backup-tx', 'flag', False,
      "Bring RX AX5043 4's single-ended TX output out on P23 for a"
      " backup transmitter, through its output network (remove R62)."
@@ -347,15 +354,37 @@ rule(['R134'], lambda c: c.dir_coupler == 'forward')
 rule(['R198'], lambda c: '50Ω' if c.dir_coupler == 'none' else None)
 rule(['R199'], lambda c: '50Ω' if c.dir_coupler != 'standard' else None)
 
+# TX AX5043 output.  By default the PA is driven from the
+# single-ended output (ANTP1) through its class E network, connected
+# to the PA drive node by TX_SE_JUMPER.  With -tx-diff it is driven
+# from the differential output through the original class E network
+# and balun; the balun's series parts (L20, C88) disconnect it when
+# not fitted.
+TX_SE_JUMPER = 'R240'
+TX_SE_PARTS = ['L48', 'C155', 'L50', 'C202', 'L52', 'C204']
+TX_DIFF_PARTS = ['L20', 'L21', 'L22', 'L23', 'C88', 'C89', 'C90',
+                 'C91', 'C92']
+# The AX5043 needs a DC path to ground on ANTP/ANTN.  In the
+# differential build that is the 100nH chokes; in the single-ended
+# build they are replaced with this.  Set to None to keep the chokes.
+# FIXME: confirm with onsemi what ANTP/ANTN want when unused.
+TX_ANT_DC_FEED = ['L24', 'L25']
+SE_ANT_DC_FEED_VALUE = '0Ω'
+rule(TX_DIFF_PARTS, lambda c: c.tx_diff)
+rule(TX_ANT_DC_FEED,
+     lambda c: True if c.tx_diff else SE_ANT_DC_FEED_VALUE)
+rule(TX_SE_PARTS, lambda c: (not c.tx_diff) or c.tx2_out)
+rule([TX_SE_JUMPER], lambda c: not c.tx_diff)
+# ANTP1's 50 ohm termination, only when nothing else uses it.
+rule(['R72'], lambda c: c.tx_diff and not c.tx2_out)
+
 # Off-board transmit
 rule(['R102'], lambda c: not c.tx_offboard)
 rule(['P6'], lambda c: c.tx_offboard)
-# The single-ended outputs' class E output networks.  The unvalued
-# tuning spots (C200/C203, C201/C205) are left to -fit/-value.
-TX2_OUT_PARTS = ['L48', 'C155', 'L50', 'C202', 'L52', 'C204', 'P7']
+# The unvalued tuning spots (C200/C203, C201/C205) are left to
+# -fit/-value.
+rule(['P7'], lambda c: c.tx2_out)
 BACKUP_TX_PARTS = ['L47', 'C154', 'L51', 'C207', 'L53', 'C206', 'P23']
-rule(['R72'], lambda c: not c.tx2_out)
-rule(TX2_OUT_PARTS, lambda c: c.tx2_out)
 rule(['R62'], lambda c: not c.backup_tx)
 rule(BACKUP_TX_PARTS, lambda c: c.backup_tx)
 
@@ -500,6 +529,9 @@ def resolve(c, parts, warn=None):
         errors.append("-shared is only for boards 1 and 2")
     if c.board != 2 and c.board2_serial:
         errors.append("-board2-serial is only for board 2")
+    if c.tx2_out and not c.tx_diff:
+        errors.append("-tx2-out needs -tx-diff; without it the"
+                      " single-ended output is driving the PA")
     if c.board == 2 and c.shared and c.opt['antenna'] != 'separate':
         warn("board 2 with -shared gets its RF from board 1;"
              " ignoring -antenna " + c.opt['antenna'])
@@ -574,6 +606,13 @@ def resolve(c, parts, warn=None):
         if fit.get(a) and fit.get(b):
             errors.append("%s and %s are both fitted, which shorts"
                           " two PC104 lines together" % (a, b))
+    if fit.get(TX_SE_JUMPER) and (fit.get('L20') or fit.get('C88')):
+        errors.append("%s and the differential balun (L20/C88) are"
+                      " both fitted; both outputs would drive the PA"
+                      % TX_SE_JUMPER)
+    if fit.get(TX_SE_JUMPER) and fit.get('P7'):
+        errors.append("%s and P7 are both fitted; the single-ended"
+                      " output can only go one place" % TX_SE_JUMPER)
     if fit.get('R221') and fit.get('U5'):
         errors.append("R221 and U5 are both fitted, which shorts U5's"
                       " output to WATCHDOG_OUT_N")
@@ -688,11 +727,14 @@ TABLES = [
       ('none', dict(board='0', coupler='none'), [])]),
 
     ('offboard-tx',
-     "Off-board transmit",
-     ['R102', 'P6', 'R72'] + TX2_OUT_PARTS + ['R62'] + BACKUP_TX_PARTS,
+     "Transmit output and off-board transmit",
+     ['R102', 'P6', TX_SE_JUMPER] + TX_SE_PARTS + ['R72', 'P7']
+     + TX_DIFF_PARTS + TX_ANT_DC_FEED + ['R62'] + BACKUP_TX_PARTS,
      [('default', dict(board='0'), []),
+      ('-tx-diff', dict(board='0', tx_diff=True), []),
       ('-tx-offboard', dict(board='0', tx_offboard=True), []),
-      ('-tx2-out', dict(board='0', tx2_out=True), []),
+      ('-tx-diff -tx2-out', dict(board='0', tx_diff=True, tx2_out=True),
+       []),
       ('-backup-tx', dict(board='0', backup_tx=True), [])]),
 
     ('offboard-rx',
@@ -810,13 +852,15 @@ def check_all(parts):
                 if board == '2' and shared and antenna != 'separate':
                     continue
                 for coupler in ('standard', 'forward', 'none'):
-                    c = Config(board=board, shared=shared,
-                               antenna=antenna, coupler=coupler)
-                    n += 1
-                    try:
-                        resolve(c, parts, quiet)
-                    except ConfigError as e:
-                        bad.append((c.describe(), str(e)))
+                    for tx_diff in (False, True):
+                        c = Config(board=board, shared=shared,
+                                   antenna=antenna, coupler=coupler,
+                                   tx_diff=tx_diff)
+                        n += 1
+                        try:
+                            resolve(c, parts, quiet)
+                        except ConfigError as e:
+                            bad.append((c.describe(), str(e)))
     return (n, bad)
 
 ######################################################################

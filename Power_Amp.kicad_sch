@@ -3492,6 +3492,12 @@
 		(uuid "d163cbb4-db16-46d1-b5fd-c77ad4c3bd91")
 	)
 	(junction
+		(at 50.8 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d3d99aff-7728-4b03-b8a9-e1610b16b34e")
+	)
+	(junction
 		(at 283.21 160.02)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3705,7 +3711,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 113.03) (xy 50.8 142.24)
+			(xy 50.8 113.03) (xy 50.8 132.08)
 		)
 		(stroke
 			(width 0)
@@ -4645,6 +4651,16 @@
 	)
 	(wire
 		(pts
+			(xy 50.8 132.08) (xy 50.8 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60a4046c-f76e-47ef-8540-b3e1635cd728")
+	)
+	(wire
+		(pts
 			(xy 179.07 100.33) (xy 179.07 105.41)
 		)
 		(stroke
@@ -5402,6 +5418,16 @@
 			(type default)
 		)
 		(uuid "ae3d989a-a8ad-4d83-9685-0b2670096aa1")
+	)
+	(wire
+		(pts
+			(xy 49.53 132.08) (xy 50.8 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af237608-42ca-490b-b7b9-93e37250926b")
 	)
 	(wire
 		(pts
@@ -6175,6 +6201,16 @@
 	)
 	(wire
 		(pts
+			(xy 40.64 132.08) (xy 41.91 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1158af9-f488-472c-9c16-eb50ee89dab1")
+	)
+	(wire
+		(pts
 			(xy 160.02 82.55) (xy 172.72 82.55)
 		)
 		(stroke
@@ -6656,6 +6692,30 @@
 		(uuid "d86cd0e6-0abf-4bcf-a190-e0d58dcf5e5e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 93.796 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "RF-TX_OUT_DRV2"
+		(shape input)
+		(at 40.64 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify right)
+		)
+		(uuid "ecbcb48c-f996-4f2a-8550-53451b4b975a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 18.0313 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8967,10 +9027,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "5fc9dc0f-4239-4b6b-9373-6d99757ba6f0")
 		(property "Reference" "R102"
 			(at 45.974 139.954 90)
@@ -11536,6 +11596,86 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
 					(reference "#PWR0229")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 45.72 132.08 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "af3fb378-5094-48f3-b2d8-b6b6c5aea25e")
+		(property "Reference" "R240"
+			(at 45.974 129.794 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0Ω"
+			(at 49.53 129.794 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 45.72 133.858 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f43a090a-0614-4fa8-9dfd-12eb7fde9adc")
+		)
+		(pin "2"
+			(uuid "e5876bb6-e907-4287-981c-211f4f30e3fa")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/b85b88c3-87c5-49e2-804e-0759552ace3d"
+					(reference "R240")
 					(unit 1)
 				)
 			)

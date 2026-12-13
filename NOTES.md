@@ -4944,3 +4944,11 @@ Convert the PA input and output inductors to trace inductors to reduce
 the need for expensive space rated inductors.
 
 Rework the LNA output match/filter to remove another inductor.
+
+## 2026-12-13
+
+Switch the default output of the TX AX5043 to be the ANTP1 port.  This
+saves 3 inductors, and the only advantage the differential output has
+is it has a little more drive over the single ended one.  The
+differential output is already 3dB too hot at full power and you lose
+1.5dB going to ANTP1, so there's still plenty of drive.
