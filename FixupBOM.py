@@ -202,6 +202,9 @@ value_to_partnum_xlats_1 = {
     # with a little trace is 1nH.
     ('0Ω (1nH)',     	'0402'): ('Panasonic',	'ERJ-2GE0R00X'),
 
+    # Another jumper+trace being used for a small inductor.
+    ('0Ω (1nH)',	'0603'): ('Vishay Dale', 'CRCW06030000Z0EAHP'),
+
     ('3.0nH 2%',	'0402'): ('Coilcraft',	'0402DC-3N0XGRW'),
     ('4.7nH 2%',        '0402'): ('Coilcraft',  '0402DC-4N7XGRW'),
     ('6.2nH 2%',        '0402'): ('Coilcraft',  '0402DC-6N2XGRW'),
@@ -211,6 +214,7 @@ value_to_partnum_xlats_1 = {
     ('27nH 2%', 	'0603'): ('Coilcraft',	'0603DC-27NXGRW'),
     ('39nH 2%', 	'0603'): ('Coilcraft',	'0603DC-39NXGRW'),
     ('43nH 2%', 	'0603'): ('Coilcraft',	'0603DC-43NXGRW'),
+    ('16nH 2%', 	'0603'): ('Coilcraft',	'0603DC-16NXGRW'),
     ('18nH 2%', 	'0603'): ('Coilcraft',	'0603DC-18NXGRW'),
     ('68nH',    	'0603'): ('Coilcraft',	'0603DC-68NXJRW'),
     ('75nH 2%', 	'0603'): ('Coilcraft',	'0603DC-75NXGRW'),
@@ -220,6 +224,7 @@ value_to_partnum_xlats_1 = {
     ('91nH 2%', 	'0805'): ('Coilcraft',	'0805CS-910XGRC'),
     ('100nH 2%', 	'0805'): ('Coilcraft',	'0805CS-101XGRC'),
     ('180nH 2%',	'0805'): ('Coilcraft',	'0805CS-181XGRC'),
+    ('220nH 2%',	'0805'): ('Coilcraft',	'0805CS-221XGRC'),
     ('470nH 2%',        '0805'): ('Coilcraft',  '0805CS-471XGRC'),
     ('470nH',   	'0805'): ('Coilcraft',	'0805CS-471XGRC'),
     ('1uH',  'IND_XAL4020_COC'): ('Coilcraft',  'XAL4020-102MEC'),
@@ -239,11 +244,15 @@ value_to_partnum_xlats_1a = {
     # with a little trace is 1nH.
     ('0Ω (1nH)',     	'0402'): ('Panasonic',	'ERJ-2GE0R00X'),
 
+    # Another jumper+trace being used for a small inductor.
+    ('0Ω (1nH)',	'0603'): ('Vishay Dale', 'CRCW06030000Z0EAHP'),
+
     ('3.0nH 2%',	'0402'): ('Coilcraft',	'AR235RAQ3N0GPZ'),
     ('4.7nH 2%',        '0402'): ('Coilcraft',  'AR235RAG4N7GPZ'),
     ('6.2nH 2%',        '0402'): ('Coilcraft',  'AR235RAG6N2GPZ'),
     ('12nH 2%', 	'0402'): ('Coilcraft',	'AR235RAG12NGPZ'),
     ('16nH 2%', 	'0402'): ('Coilcraft',	'AR235RAG16NGPZ'),
+    ('16nH 2%', 	'0603'): ('Coilcraft',	'AR312RAG16NGPZ'),
     ('18nH 2%', 	'0603'): ('Coilcraft',	'AR312RAG18NGPZ'),
     ('20nH 2%', 	'0402'): ('Coilcraft',	'AR235RAG20NGPZ'),
     ('27nH 2%', 	'0603'): ('Coilcraft',	'AR312RAG27NGPZ'),
@@ -257,6 +266,7 @@ value_to_partnum_xlats_1a = {
     ('47nH I>1A',       '0805'): ('Coilcraft',	'AR336RAA470GPZ'),
     ('91nH 2%', 	'0805'): ('Coilcraft',	'AR336RAA910GPZ'),
     ('180nH 2%',	'0805'): ('Coilcraft',	'AR336RAA181GPZ'),
+    ('220nH 2%',	'0805'): ('Coilcraft',	'AR336RAA221GPZ'),
     ('470nH 2%',   	'0805'): ('Coilcraft',	'AR336RAA471GPZ'),
     ('470nH',   	'0805'): ('Coilcraft',	'AR336RAA471JPZ'),
     ('1uH',  'IND_XAL4020_COC'): ('Coilcraft',  'AE465PYA102MSZ'),
@@ -328,6 +338,7 @@ value_to_partnum_xlats_2 = {
     ('22pF 1%', 	'0402'): ('Murata',	'GCQ1555C1H220FB01D'),
     ('27pF 1%', 	'0402'): ('Murata',	'GCQ1555C1H270FB01D'),
     ('36pF 1%', 	'0402'): ('Murata',	'GRT1555C1H360FA02D'),
+    ('47pF 1%', 	'0402'): ('Murata',	'GRT1555C1H470FA02D'),
     ('68pF 1%', 	'0402'): ('Murata',	'GCM1555C1H680FA16D'),
 
     ('0Ω',	'0402'): ('Panasonic',	'ERJ-2GE0R00X'),

@@ -4942,3 +4942,5 @@ equivalent.  It doesn't have to be very accurate.
 
 Convert the PA input and output inductors to trace inductors to reduce
 the need for expensive space rated inductors.
+
+Rework the LNA output match/filter to remove another inductor.

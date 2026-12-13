@@ -2316,9 +2316,9 @@
 		)
 		(uuid "687cd5f1-fd90-4763-8932-b15e45023117")
 	)
-	(text "The output impedance of the QPL9547 is\n86.8-j1.88 ohms.  This adjusts the\nimpedance to 50 ohms at 145MHz."
+	(text "The output impedance of the QPL9547 is\n86.8-j1.88 ohms.  This adjusts the\nimpedance a bit to help the filter.\nIf you want 50 ohms at 145MHz, L34\nwould be 43nH and C110 would be 12pF."
 		(exclude_from_sim no)
-		(at 218.186 171.958 0)
+		(at 216.154 172.974 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -5916,7 +5916,7 @@
 				)
 			)
 		)
-		(property "Value" "18nH 2%"
+		(property "Value" "27nH 2%"
 			(at 252.222 152.908 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5997,6 +5997,7 @@
 		)
 		(property "Value" "GND"
 			(at 232.41 165.354 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6779,7 +6780,7 @@
 				)
 			)
 		)
-		(property "Value" "6.5pF ±0.1"
+		(property "Value" "5.6pF ±0.05"
 			(at 267.97 138.43 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7945,7 +7946,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "12pF 1%"
+		(property "Value" "5.6pF ±0.05"
 			(at 214.63 152.3999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8180,7 +8181,7 @@
 				)
 			)
 		)
-		(property "Value" "43nH 2%"
+		(property "Value" "0Ω (1nH)"
 			(at 219.202 140.462 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8338,7 +8339,7 @@
 				)
 			)
 		)
-		(property "Value" "180nH 2%"
+		(property "Value" "220nH 2%"
 			(at 285.242 140.462 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8579,6 +8580,7 @@
 		)
 		(property "Value" "GND"
 			(at 259.08 166.37 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9051,7 +9053,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "68pF 1%"
+		(property "Value" "47pF 1%"
 			(at 265.43 153.6699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9537,7 +9539,7 @@
 				)
 			)
 		)
-		(property "Value" "18nH 2%"
+		(property "Value" "16nH 2%"
 			(at 289.052 152.908 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10736,6 +10738,7 @@
 		)
 		(property "Value" "GND"
 			(at 245.364 165.608 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

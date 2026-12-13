@@ -117,12 +117,24 @@ Llna    in      0       470n
 * Decoupling cap to remove DC bias
 C0      in      in1	1n
 
-* TX LNA output matcher
+.if (1)
+* TX LNA output matcher, sort of.  This just adjusts the
+* match a bit to help the filter.  The 1nH inductor is
+* just a 0 ohm resistor and some trace, so it gets rid
+* of an inductor.
+C1	in1	0	5.6p
+L1	in1	a2	1n
+Rl1	a2	out2	.01
+.endif
+
+.if (0)
+* TX LNA output matcher, convert the output of the LNA to 50 ohms.
 C1	in1	0	12p
 * Coilcraft 0603DC series has a Q of around 35
-L1	in	a2	43n
+L1	in1	a2	43n
 Rl1	a2	out2	1.12
-Cl1	in	out2	0.186p
+Cl1	in1	out2	0.186p
+.endif
 
 * Trace inductance.  The trace from the filter input to the
 * end of the match inductor is 7mm, 0.225mm thick coplanar

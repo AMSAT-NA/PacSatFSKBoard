@@ -240,6 +240,34 @@ R3      b2	0	0.5
 .SUBCKT Filt144MHzLNAOut in  out
 
 .if (1)
+* 123-173MHz Chebychev bandpass filter, 3rd order, conventional shunt first
+* This is designed, along with the changed match, to eliminate the need for
+* an inductor in the match (just uses 1nH from a jumper and trace).
+
+* 44.54p
+C1	in	0	47p
+* 26.73n
+L1	in	b1	27n
+R1      b1	0	0.33
+
+* 6.141p
+C2	in	a1	5.6p
+* 193.8
+* CoilCraft 0805CS, Q=55 at 150MHz
+L2	a1	a2	220n
+R2	a2	out	3.00
+Cl2	a1	out	0.1p
+Ctrap   a1	out	0.5p
+
+* 71.83p
+C3	out	0	68p
+* 16.57n
+L3	out	b2	16n
+R3      b2	0	0.33
+
+.endif
+
+.if (0)
 * 123-173MHz Chebychev bandpass filter, simulated from:
 * https://markimicrowave.com/technical-resources/tools/lc-filter-design-tool/
 * 3rd order, conventional shunt first, 123MHz low cutoff, 173MHz high
@@ -258,6 +286,7 @@ C2	in	a1	6.5p
 * CoilCraft 0805CS, Q=55 at 150MHz
 L2	a1	a2	180n
 R2	a2	out	3.00
+Ctrap   a1	out	.75p
 
 C3	out	0	68p
 L3	out	b2	18n
