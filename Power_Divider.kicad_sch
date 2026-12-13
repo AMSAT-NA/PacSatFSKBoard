@@ -2306,9 +2306,9 @@
 		)
 		(uuid "683c48d1-590e-48e2-9bb5-36a07e4f3281")
 	)
-	(text "123-173MHz Chebychev bandpass filter, simulated from:\nhttps://markimicrowave.com/technical-resources/tools/lc-filter-design-tool/\n3rd order, conventional shunt first, 123MHz low cutoff, 173MHz high\ncutoff, 0.10db ripple in passband, 50 ohm input, 50 ohm output\nimpedance."
+	(text "123-173MHz Chebychev bandpass filter, 50 ohm output\nimpedance.  Designed to match the LNA output.\n\nC211 makes a 435MHz trap, 0.6pF including inductor capacitance."
 		(exclude_from_sim no)
-		(at 270.51 127 0)
+		(at 269.748 121.412 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2637,6 +2637,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c8fd17e1-a062-401d-ac08-7b2c86e643f5")
+	)
+	(junction
+		(at 280.67 143.51)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cfe4b6c5-3a6f-4704-aa01-b612e110cab1")
 	)
 	(junction
 		(at 172.72 44.45)
@@ -3420,6 +3426,16 @@
 	)
 	(wire
 		(pts
+			(xy 289.56 135.89) (xy 292.1 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5da2d5fa-30cc-4833-9359-19f8212344cb")
+	)
+	(wire
+		(pts
 			(xy 314.96 146.05) (xy 318.77 146.05)
 		)
 		(stroke
@@ -3427,6 +3443,16 @@
 			(type default)
 		)
 		(uuid "5e02c5bd-06f8-4c47-a28e-f3702b460b37")
+	)
+	(wire
+		(pts
+			(xy 271.78 143.51) (xy 281.94 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f1482db-0fed-4220-9f71-c8f53a027f53")
 	)
 	(wire
 		(pts
@@ -3507,6 +3533,16 @@
 			(type default)
 		)
 		(uuid "6d98c492-cb5f-4b0c-9831-815d4fb449c3")
+	)
+	(wire
+		(pts
+			(xy 281.94 135.89) (xy 280.67 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e4bb0ad-fa52-4451-bbc3-9b9630b54108")
 	)
 	(wire
 		(pts
@@ -3900,16 +3936,6 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 143.51) (xy 281.94 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a724e5bc-47bc-4743-8dbb-e3565d40b3a5")
-	)
-	(wire
-		(pts
 			(xy 292.1 156.21) (xy 292.1 160.02)
 		)
 		(stroke
@@ -4190,6 +4216,16 @@
 	)
 	(wire
 		(pts
+			(xy 280.67 135.89) (xy 280.67 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7c46309-ef6c-485c-9daf-e913123872ff")
+	)
+	(wire
+		(pts
 			(xy 71.12 143.51) (xy 71.12 148.59)
 		)
 		(stroke
@@ -4197,6 +4233,16 @@
 			(type default)
 		)
 		(uuid "d7f67865-35d1-4b7c-b473-710de4736d9e")
+	)
+	(wire
+		(pts
+			(xy 292.1 135.89) (xy 292.1 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d809cb8a-1581-4415-b844-da99cab57f41")
 	)
 	(wire
 		(pts
@@ -4529,12 +4575,12 @@
 		(uuid "a99ba228-ad09-4fb4-b926-970577bd2cf3")
 	)
 	(label "RF-RX6"
-		(at 273.05 143.51 0)
+		(at 279.4 143.51 180)
 		(effects
 			(font
 				(size 1.524 1.524)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "c569b3d6-8020-462d-b58f-798153f5cacd")
 	)
@@ -5097,6 +5143,85 @@
 			(project "PacSat_AFSK"
 				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/9af0eacb-5211-4e23-85d7-9c1805bbe6a4"
 					(reference "U25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 285.75 135.89 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "08af76e4-ca98-458c-b624-bccc67cbb09e")
+		(property "Reference" "C211"
+			(at 285.75 128.27 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.5pF 1%"
+			(at 285.75 130.81 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+			(at 281.94 136.8552 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 285.75 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 285.75 135.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5575735d-b1ff-4e0b-81ff-226062ba1908")
+		)
+		(pin "2"
+			(uuid "96dfa892-2b85-4218-afc2-949952b1d7c2")
+		)
+		(instances
+			(project "PacSat_AFSK"
+				(path "/cc9f42d2-6985-41ac-acab-5ab7b01c5b38/9af0eacb-5211-4e23-85d7-9c1805bbe6a4"
+					(reference "C211")
 					(unit 1)
 				)
 			)
@@ -8340,7 +8465,7 @@
 			)
 		)
 		(property "Value" "220nH 2%"
-			(at 285.242 140.462 90)
+			(at 286.258 140.462 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

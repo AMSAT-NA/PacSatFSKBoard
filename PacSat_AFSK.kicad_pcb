@@ -13862,6 +13862,176 @@
 			)
 		)
 	)
+	(footprint "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(layer "F.Cu")
+		(uuid "28d946bf-3632-4d66-8e56-b19c321630e6")
+		(at 37.445 -9.015 180)
+		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor handsolder")
+		(property "Reference" "C211"
+			(at 0 -1.16 0)
+			(layer "F.SilkS")
+			(uuid "cff70e9d-f712-4ec0-8580-d81b931bcabb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "0.5pF 1%"
+			(at 0 1.16 0)
+			(layer "F.Fab")
+			(uuid "79fea15a-293f-4fdc-8861-f7d634f6e23e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e29f080-2e6c-4e81-9df7-fd8c1da6bce4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ccc65f2-2814-4535-851e-5e70b93fb60e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
+		(path "/9af0eacb-5211-4e23-85d7-9c1805bbe6a4/08af76e4-ca98-458c-b624-bccc67cbb09e")
+		(sheetname "/Rx_Power_Divider/")
+		(sheetfile "Power_Divider.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.115835 0.36)
+			(end 0.115835 0.36)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "18b6f6ae-8c62-41af-8e30-f17c5eefe69a")
+		)
+		(fp_line
+			(start -0.115835 -0.36)
+			(end 0.115835 -0.36)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0951771a-4a6e-4423-aa51-c98107a2e815")
+		)
+		(fp_poly
+			(pts
+				(xy -1.09 -0.460001) (xy 1.09 -0.460001) (xy 1.09 0.460001) (xy -1.09 0.460001)
+			)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "0397e467-4580-47e9-b2a1-57be0f1e28a8")
+		)
+		(fp_poly
+			(pts
+				(xy -0.5 -0.25) (xy 0.5 -0.25) (xy 0.5 0.25) (xy -0.5 0.25)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c63d8aea-0266-4ff9-bb8f-d671043fcf51")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "720939de-8588-4fd3-a4c2-29b34d75234e")
+			(effects
+				(font
+					(size 0.25 0.25)
+					(thickness 0.04)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.5675 0 180)
+			(size 0.735 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Rx_Power_Divider/RF-RX7")
+			(pintype "passive")
+			(teardrops
+				(best_length_ratio 0.5)
+				(max_length 1)
+				(best_width_ratio 1)
+				(max_width 2)
+				(curved_edges no)
+				(filter_ratio 0.9)
+				(enabled yes)
+				(allow_two_segments yes)
+				(prefer_zone_connections yes)
+			)
+			(uuid "c5c31893-5db7-4861-b074-e32549a83eaf")
+		)
+		(pad "2" smd roundrect
+			(at 0.5675 0 180)
+			(size 0.735 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Rx_Power_Divider/RF-RX6")
+			(pintype "passive")
+			(teardrops
+				(best_length_ratio 0.5)
+				(max_length 1)
+				(best_width_ratio 1)
+				(max_width 2)
+				(curved_edges no)
+				(filter_ratio 0.9)
+				(enabled yes)
+				(allow_two_segments yes)
+				(prefer_zone_connections yes)
+			)
+			(uuid "51ae9188-00cc-4e13-b94c-de4c1a705ee5")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "2a12eacd-8ba1-4579-b8b5-f638b3aa5fe8")
@@ -57985,7 +58155,7 @@
 		(descr "Inductor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 80, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "inductor")
 		(property "Reference" "L42"
-			(at 0 -1.550001 0)
+			(at -2.52 -0.21 90)
 			(layer "F.SilkS")
 			(uuid "6a58af19-e6fd-40dd-94b6-cd0ff68fdedb")
 			(effects
@@ -206574,6 +206744,14 @@
 		(uuid "ddafd7d8-972a-4df9-a4ed-cec549ea8cd2")
 	)
 	(segment
+		(start 38.57465 -10.37215)
+		(end 38.5925 -10.39)
+		(width 0.2032)
+		(layer "F.Cu")
+		(net "/Rx_Power_Divider/RF-RX7")
+		(uuid "1ad9e1dc-d835-4bb4-a30a-190faee9cb11")
+	)
+	(segment
 		(start 47.96 -13.27)
 		(end 47.772204 -13.457797)
 		(width 0.1725)
@@ -206658,6 +206836,15 @@
 		(layer "F.Cu")
 		(net "/Rx_Power_Divider/RF-RX7")
 		(uuid "4ea588eb-06fd-4d30-a2c6-fcadbe317559")
+	)
+	(arc
+		(start 38.0125 -9.015)
+		(mid 38.158598 -9.749484)
+		(end 38.57465 -10.37215)
+		(width 0.2032)
+		(layer "F.Cu")
+		(net "/Rx_Power_Divider/RF-RX7")
+		(uuid "a54e7930-9410-4ffb-ba05-690dcf596fe5")
 	)
 	(arc
 		(start 38.5925 -11.644081)
@@ -211908,6 +212095,23 @@
 		(layer "F.Cu")
 		(net "/Rx_Power_Divider/RF-RX6")
 		(uuid "48105b64-7782-48db-9dea-117007029a39")
+	)
+	(segment
+		(start 36.8775 -9.015)
+		(end 36.8775 -9.400172)
+		(width 0.2032)
+		(layer "F.Cu")
+		(net "/Rx_Power_Divider/RF-RX6")
+		(uuid "f433448c-3954-4e07-ac0b-a3b437b09f54")
+	)
+	(arc
+		(start 36.8775 -9.400172)
+		(mid 36.770944 -9.935863)
+		(end 36.4675 -10.39)
+		(width 0.2032)
+		(layer "F.Cu")
+		(net "/Rx_Power_Divider/RF-RX6")
+		(uuid "499facf7-1c8e-4f97-8952-315c4d4e0551")
 	)
 	(arc
 		(start 35.4075 -12.05)
@@ -226865,7 +227069,7 @@
 		(net "Net-(R113-Pad2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30023)
+		(priority 30021)
 		(attr
 			(teardrop
 				(type padvia)
@@ -227014,7 +227218,7 @@
 		(net "/Rx_Power_Divider/RF-RX6")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30004)
+		(priority 30001)
 		(attr
 			(teardrop
 				(type padvia)
@@ -227204,10 +227408,47 @@
 		)
 	)
 	(zone
+		(net "/Rx_Power_Divider/RF-RX6")
+		(layer "F.Cu")
+		(hatch none 0.1)
+		(priority 30000)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(fill yes
+			(island_removal_mode 1)
+		)
+		(polygon
+			(pts
+				(xy 36.9791 -9.39981) (xy 36.9791 -9.400172) (xy 36.977784 -9.416471) (xy 36.97434 -9.437634) (xy 36.938789 -9.665333)
+				(xy 36.905822 -9.933281) (xy 36.889779 -10.209527) (xy 36.892585 -10.340777) (xy 36.905 -10.462119)
+				(xy 36.710053 -10.430435) (xy 36.370901 -9.79) (xy 36.464722 -9.780382) (xy 36.557541 -9.733342)
+				(xy 36.649311 -9.645406) (xy 36.730596 -9.518507) (xy 36.760699 -9.446983) (xy 36.777159 -9.384225)
+				(xy 36.777216 -9.383873) (xy 36.7759 -9.400172) (xy 36.7759 -9.39981)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 36.9791 -9.39981) (xy 36.9791 -9.400172) (xy 36.977784 -9.416471) (xy 36.97434 -9.437634) (xy 36.938789 -9.665333)
+				(xy 36.905822 -9.933281) (xy 36.889779 -10.209527) (xy 36.892585 -10.340777) (xy 36.905 -10.462119)
+				(xy 36.710053 -10.430435) (xy 36.370901 -9.79) (xy 36.464722 -9.780382) (xy 36.557541 -9.733342)
+				(xy 36.649311 -9.645406) (xy 36.730596 -9.518507) (xy 36.760699 -9.446983) (xy 36.777159 -9.384225)
+				(xy 36.777216 -9.383873) (xy 36.7759 -9.400172) (xy 36.7759 -9.39981)
+			)
+		)
+	)
+	(zone
 		(net "Net-(U12-X1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30011)
+		(priority 30009)
 		(attr
 			(teardrop
 				(type padvia)
@@ -227866,7 +228107,7 @@
 		(net "+3.3V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30046)
+		(priority 30044)
 		(attr
 			(teardrop
 				(type padvia)
@@ -228211,7 +228452,7 @@
 		(net "Net-(U25-Vb)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30048)
+		(priority 30046)
 		(attr
 			(teardrop
 				(type padvia)
@@ -228438,7 +228679,7 @@
 		(net "Net-(R113-Pad2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30024)
+		(priority 30022)
 		(attr
 			(teardrop
 				(type padvia)
@@ -228620,7 +228861,7 @@
 		(net "ACP_RX")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30051)
+		(priority 30049)
 		(attr
 			(teardrop
 				(type padvia)
@@ -229428,7 +229669,7 @@
 		(net "PC104_GPIO1")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30025)
+		(priority 30023)
 		(attr
 			(teardrop
 				(type padvia)
@@ -231271,7 +231512,7 @@
 		(net "Net-(U12-INTA_N)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30018)
+		(priority 30016)
 		(attr
 			(teardrop
 				(type padvia)
@@ -231686,7 +231927,7 @@
 		(net "/USB/USB_ACP_RX")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30049)
+		(priority 30047)
 		(attr
 			(teardrop
 				(type padvia)
@@ -237149,7 +237390,7 @@
 		(net "Net-(R179-Pad2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30026)
+		(priority 30024)
 		(attr
 			(teardrop
 				(type padvia)
@@ -240438,7 +240679,7 @@
 		(net "/USB/USB_ACP_TX")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30027)
+		(priority 30025)
 		(attr
 			(teardrop
 				(type padvia)
@@ -242105,7 +242346,7 @@
 		(net "Net-(U41-D2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30028)
+		(priority 30026)
 		(attr
 			(teardrop
 				(type padvia)
@@ -242639,7 +242880,7 @@
 		(net "+3.3V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30047)
+		(priority 30045)
 		(attr
 			(teardrop
 				(type padvia)
@@ -242793,7 +243034,7 @@
 		(net "/Rx_Power_Divider/RF-RX7")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30001)
+		(priority 30000)
 		(attr
 			(teardrop
 				(type padvia)
@@ -243261,7 +243502,7 @@
 		(net "PC104_GPIO4")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30029)
+		(priority 30027)
 		(attr
 			(teardrop
 				(type padvia)
@@ -243290,7 +243531,7 @@
 		(net "/USB/USB_CPU_TX")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30030)
+		(priority 30028)
 		(attr
 			(teardrop
 				(type padvia)
@@ -243727,7 +243968,7 @@
 		(net "I2C_SDA")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30012)
+		(priority 30010)
 		(attr
 			(teardrop
 				(type padvia)
@@ -243837,7 +244078,7 @@
 		(net "Net-(U12-Vbat)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30041)
+		(priority 30039)
 		(attr
 			(teardrop
 				(type padvia)
@@ -243868,7 +244109,7 @@
 		(net "Net-(U12-X2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30013)
+		(priority 30011)
 		(attr
 			(teardrop
 				(type padvia)
@@ -245315,7 +245556,7 @@
 		(net "ABF0_N")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30052)
+		(priority 30050)
 		(attr
 			(teardrop
 				(type padvia)
@@ -245339,6 +245580,37 @@
 			(pts
 				(xy 56.1838 -77) (xy 56.3362 -77) (xy 56.3362 -77.11) (xy 56.385 -77.125) (xy 56.26 -77.251) (xy 56.135 -77.125)
 				(xy 56.1838 -77.11)
+			)
+		)
+	)
+	(zone
+		(net "/Rx_Power_Divider/RF-RX7")
+		(layer "F.Cu")
+		(hatch none 0.1)
+		(priority 30000)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(fill yes
+			(island_removal_mode 1)
+		)
+		(polygon
+			(pts
+				(xy 38.208692 -9.599809) (xy 38.012417 -9.652402) (xy 37.705583 -9.289748) (xy 37.95822 -9.024597)
+				(xy 38.340393 -9.270934)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 38.208692 -9.599809) (xy 38.012417 -9.652402) (xy 37.705583 -9.289748) (xy 37.95822 -9.024597)
+				(xy 38.340393 -9.270934)
 			)
 		)
 	)
@@ -246627,7 +246899,7 @@
 		(net "Net-(U41-S1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30031)
+		(priority 30029)
 		(attr
 			(teardrop
 				(type padvia)
@@ -248278,6 +248550,41 @@
 		)
 	)
 	(zone
+		(net "/Rx_Power_Divider/RF-RX7")
+		(layer "F.Cu")
+		(hatch none 0.1)
+		(priority 30000)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(fill yes
+			(island_removal_mode 1)
+		)
+		(polygon
+			(pts
+				(xy 38.163064 -9.429528) (xy 38.226502 -9.549583) (xy 38.28129 -9.621106) (xy 38.347071 -9.687961)
+				(xy 38.409067 -9.735652) (xy 38.475659 -9.771379) (xy 38.530761 -9.788582) (xy 38.587122 -9.793807)
+				(xy 38.62328 -9.79) (xy 38.366545 -10.45158) (xy 38.155 -10.515657) (xy 38.154397 -10.307771) (xy 38.116576 -10.032801)
+				(xy 38.036417 -9.700853) (xy 37.966789 -9.48212)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 38.163064 -9.429528) (xy 38.226502 -9.549583) (xy 38.28129 -9.621106) (xy 38.347071 -9.687961)
+				(xy 38.409067 -9.735652) (xy 38.475659 -9.771379) (xy 38.530761 -9.788582) (xy 38.587122 -9.793807)
+				(xy 38.62328 -9.79) (xy 38.366545 -10.45158) (xy 38.155 -10.515657) (xy 38.154397 -10.307771) (xy 38.116576 -10.032801)
+				(xy 38.036417 -9.700853) (xy 37.966789 -9.48212)
+			)
+		)
+	)
+	(zone
 		(net "/Active Standby Config/OTHER_HW_POWER_OFF_N")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -248638,7 +248945,7 @@
 		(net "CPU_RX")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30045)
+		(priority 30043)
 		(attr
 			(teardrop
 				(type padvia)
@@ -248814,7 +249121,7 @@
 		(net "/Rx_Power_Divider/RF-RX3")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30019)
+		(priority 30017)
 		(attr
 			(teardrop
 				(type padvia)
@@ -249250,7 +249557,7 @@
 		(net "Net-(R113-Pad2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30021)
+		(priority 30019)
 		(attr
 			(teardrop
 				(type padvia)
@@ -250351,7 +250658,7 @@
 		(net "Clock_RX3")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30016)
+		(priority 30014)
 		(attr
 			(teardrop
 				(type padvia)
@@ -251382,7 +251689,7 @@
 		(net "Clock_RX2")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30010)
+		(priority 30008)
 		(attr
 			(teardrop
 				(type padvia)
@@ -251446,7 +251753,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30050)
+		(priority 30048)
 		(attr
 			(teardrop
 				(type padvia)
@@ -251587,7 +251894,7 @@
 		(net "+3.3V")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30020)
+		(priority 30018)
 		(attr
 			(teardrop
 				(type padvia)
@@ -252879,7 +253186,7 @@
 		(net "I2C_SCL")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30014)
+		(priority 30012)
 		(attr
 			(teardrop
 				(type padvia)
@@ -253100,7 +253407,7 @@
 		(net "ACP_TX")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30032)
+		(priority 30030)
 		(attr
 			(teardrop
 				(type padvia)
@@ -253522,7 +253829,7 @@
 		(net "Net-(R179-Pad2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30033)
+		(priority 30031)
 		(attr
 			(teardrop
 				(type padvia)
@@ -253551,7 +253858,7 @@
 		(net "Net-(C106-Pad1)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30017)
+		(priority 30015)
 		(attr
 			(teardrop
 				(type padvia)
@@ -253624,6 +253931,37 @@
 				(xy 16.717613 -13.20437) (xy 16.716847 -13.205982) (xy 16.716393 -13.214918) (xy 16.716825 -13.216132)
 				(xy 16.720004 -13.220889) (xy 17.060518 -13.528436) (xy 17.167401 -13.624971) (xy 17.171319 -13.62731)
 				(xy 17.174176 -13.628327)
+			)
+		)
+	)
+	(zone
+		(net "/Rx_Power_Divider/RF-RX6")
+		(layer "F.Cu")
+		(hatch none 0.1)
+		(priority 30001)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(fill yes
+			(island_removal_mode 1)
+		)
+		(polygon
+			(pts
+				(xy 36.968208 -9.575098) (xy 36.76751 -9.543315) (xy 36.774026 -9.509162) (xy 36.56786 -9.287928)
+				(xy 36.880655 -9.014016) (xy 37.187897 -9.287422) (xy 36.977216 -9.511224) (xy 36.97597 -9.526085)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 36.968208 -9.575098) (xy 36.76751 -9.543315) (xy 36.774026 -9.509162) (xy 36.56786 -9.287928)
+				(xy 36.880655 -9.014016) (xy 37.187897 -9.287422) (xy 36.977216 -9.511224) (xy 36.97597 -9.526085)
 			)
 		)
 	)
@@ -255030,7 +255368,7 @@
 		(net "UMBILICAL_ATTACHED_N")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30034)
+		(priority 30032)
 		(attr
 			(teardrop
 				(type padvia)
@@ -255138,7 +255476,7 @@
 		(net "Net-(R113-Pad2)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30022)
+		(priority 30020)
 		(attr
 			(teardrop
 				(type padvia)
@@ -255698,7 +256036,7 @@
 		(net "PC104_UMBILICAL_ATTACHED_N")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30035)
+		(priority 30033)
 		(attr
 			(teardrop
 				(type padvia)
@@ -256111,7 +256449,7 @@
 		(net "Net-(U12-DIN)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30015)
+		(priority 30013)
 		(attr
 			(teardrop
 				(type padvia)
@@ -256883,7 +257221,7 @@
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30040)
+		(priority 30038)
 		(attr
 			(teardrop
 				(type padvia)
@@ -257995,7 +258333,7 @@
 		(net "/USB/USB_CPU_RX")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30039)
+		(priority 30037)
 		(attr
 			(teardrop
 				(type padvia)
@@ -258288,7 +258626,7 @@
 		(net "Net-(U12-INTB_N)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30042)
+		(priority 30040)
 		(attr
 			(teardrop
 				(type padvia)
@@ -258405,7 +258743,7 @@
 		(net "/PC104_IO/PC104_ABF0_N")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30036)
+		(priority 30034)
 		(attr
 			(teardrop
 				(type padvia)
@@ -259488,7 +259826,7 @@
 		(net "CPU_TX")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30044)
+		(priority 30042)
 		(attr
 			(teardrop
 				(type padvia)
@@ -261372,7 +261710,7 @@
 		(net "PC104_GPIO14_EN")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30037)
+		(priority 30035)
 		(attr
 			(teardrop
 				(type padvia)
@@ -263084,7 +263422,7 @@
 		(net "PC104_GPIO14_EN")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30038)
+		(priority 30036)
 		(attr
 			(teardrop
 				(type padvia)
@@ -263608,7 +263946,7 @@
 		(net "Net-(D6-K)")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30043)
+		(priority 30041)
 		(attr
 			(teardrop
 				(type padvia)
