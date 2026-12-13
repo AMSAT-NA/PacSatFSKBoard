@@ -18,22 +18,30 @@ Vmout out1 out DC 0 AC 0
 Rload out 0    50
 .endif
 
-* Measure the input impedance
+* Measure the full chain output impedance
 .if (m == 2)
+X0 0 m1 m1 in LNAOutImpedance
+X1 in  a1 ImpMatchLNAOut
+X2 a1 out Filt144MHzLNAOut
+I1 0  out  dc 0 ac 1
+.endif
+
+* Measure the filter input impedance
+.if (m == 3)
 I1 0    in  dc 0 ac 1
 X1 in out Filt144MHzLNAOut
 Rout out 0 50
 .endif
 
-* Now the output impedance
-.if (m == 3)
+* Now the filter output impedance
+.if (m == 4)
 I1 0  out  dc 0 ac 1
 X1 in out Filt144MHzLNAOut
 Rin in 0 50
 .endif
 
-* Now just the filter
-.if (m == 4)
+* Now the loss in the filter.
+.if (m == 5)
 Vin ina 0 dc 0 AC 1 sin(0 1 146MEG 0 0 0)
 Rsrc ina in 50
 * Used for current measurement.
@@ -44,7 +52,7 @@ Rload out2 0    50
 .endif
 
 * Input impedance of the L match
-.if (m == 5)
+.if (m == 6)
 I1 0  out  dc 0 ac 1
 X0 0 x1 x1 a1 LNAOutImpedance
 X1 a1 out ImpMatchLNAOut
@@ -61,11 +69,11 @@ Rload out2 0 50
 .endif
 
 * Measure the full chain input impedance
-.if (m == 6)
+.if (m == 8)
 I1  0  in  dc 0 ac 1
-X1 in a1 Filt144MHzLNAOut
-X2 a1 out ImpMatchLNAOut
-X3 out x1 x1 0 LNAOutImpedance
+X1 in a1 ImpMatchLNAOut
+X2 a1 out Filt144MHzLNAOut
+Rload out 0 50
 .endif
 
 .control
@@ -81,31 +89,9 @@ plot title "Full Chain Filter Loss" db(2.62 * v(out) / v(ina))
 alterparam m = 2
 reset
 ac lin 50000 3Meg 500Meg
-plot title "Filter Only Input Impedance" v(in) vi(in)
+plot title "Full Chain Output Impedance" v(out) vi(out)
 
-alterparam m = 3
-reset
-ac lin 50000 3Meg 500Meg
-plot title "Filter Only Output Impedance" v(out) vi(out)
-
-alterparam m = 4
-reset
-ac lin 50000 3Meg 500Meg
-plot title "Filter Loss" db(2 * v(out) / v(ina))
-*plot vr(out) vi(out) vp(out)
-
-alterparam m = 5
-reset
-ac lin 50000 100Meg 500Meg
-plot title "L Match Output Impedance" v(out) vi(out)
-
-alterparam m = 7
-reset
-ac lin 50000 3Meg 1000Meg
-* 2.62 = 2 * sqrt(Zin / Zout) = 2 * sqrt(86 / 50)
-plot title "L Match only Loss" db(2.62 * v(out) / v(ina))
-
-alterparam m = 6
+alterparam m = 8
 reset
 ac lin 50000 100Meg 500Meg
 plot title "Full Chain Input Impedance" v(in) vi(in)
@@ -113,3 +99,34 @@ plot title "Full Chain Input Impedance" v(in) vi(in)
 .endc
 
 .end
+
+
+.if (0)
+* Extra measurements if you want to look at specific things.
+alterparam m = 3
+reset
+ac lin 50000 3Meg 500Meg
+plot title "Filter Only Input Impedance" v(in) vi(in)
+
+alterparam m = 4
+reset
+ac lin 50000 3Meg 500Meg
+plot title "Filter Only Output Impedance" v(out) vi(out)
+
+alterparam m = 5
+reset
+ac lin 50000 3Meg 500Meg
+plot title "Filter Only Loss" db(2 * v(out) / v(ina))
+*plot vr(out) vi(out) vp(out)
+
+alterparam m = 6
+reset
+ac lin 50000 100Meg 500Meg
+plot title "L Match Only Output Impedance" v(out) vi(out)
+
+alterparam m = 7
+reset
+ac lin 50000 3Meg 1000Meg
+* 2.62 = 2 * sqrt(Zin / Zout) = 2 * sqrt(86 / 50)
+plot title "L Match only Loss" db(2.62 * v(out) / v(ina))
+.endif
