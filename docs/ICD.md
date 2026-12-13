@@ -713,9 +713,7 @@ The following are for the antenna switches:
 | R96    | x      |           | x         | x         | x |
 | R107   | x      |           | x         | x         | x |
 | R97    | x      | x         |           | x         | x |
-| L40    | x      | x         |           | x         | x |
 | R98    | x      | x         |           | x         | x |
-| L39    | x      | x         |           | x         | x |
 <!-- END BoardConfig antenna-switch -->
 
 Instead of removing all the blank items below R109, you can simply
@@ -833,22 +831,42 @@ forward`, or `-coupler none`.
 | R199   | x        | 50Ω     | 50Ω |
 <!-- END BoardConfig coupler -->
 
+## Transmit Output Selection
+
+The transmit AX5043 has two outputs, each with its own class E output
+network:
+
+| Output       | Network                         | Jumper to PA | Connector |
+| ---          | ---                             | ---          | ---       |
+| Single-ended | L48, C155, L50, C202, L52, C204 | R240         | P7 |
+| Differential | L20-L25, C88-C92                | R102         | P6 |
+
+By default the single-ended output (ANTP1) drives the PA through
+R240, the differential network is not fitted, and L24/L25 are 0Ω to
+hold ANTP/ANTN at DC ground.  The single-ended output has about 1.5dB
+less drive than the differential output, which still leaves plenty
+for the PA.  Use `-tx-diff` to drive the PA from the differential
+output through R102 instead, with R72 terminating ANTP1.  Firmware
+must select the output that matches the build.
+
 ## Off Board Upconversion or PA
 
-The transmit line out of the transmit AX5043 has a U.FL connector on
-it, you can remove R102.  If you do this, you can remove the whole
-transmit section after that.  Then you can solder a cable on where P6
-is and run that to another board.  You can upconvert to a different
-frequency or provide a different power amplifier.
+The main transmit output can be taken off board instead of driving
+the PA.  Remove its jumper (R240, or R102 with `-tx-diff`) and fit its
+U.FL connector (P7, or P6 with `-tx-diff`).  If you do this, you can
+remove the whole transmit section after that.  Then you can run a
+cable to another board.  You can upconvert to a different frequency or
+provide a different power amplifier.
 
 Use `-tx-offboard` for this.
 
-The second single-ended transmit output from the AX5043 is also
-available for running to another board.  You could have a second PA or
-the ability to transmit on two different frequencies.  To do this,
-remove R72 and add the output network (L48, C155, L50, C202, L52, C204)
-and P7.  C200 and C203 are unvalued spots for tuning.  Use `-tx2-out`
-for this.
+The other transmit output is also available for running to another
+board.  You could have a second PA or the ability to transmit on two
+different frequencies.  To do this, fit the other output's network and
+connector: the differential network and P6 by default, or with
+`-tx-diff` the single-ended network and P7 (removing R72).  C200 and
+C203 are unvalued spots for tuning the single-ended network.  Use
+`-tx2-out` for this.
 
 ## Backup Transmitter
 
@@ -862,26 +880,38 @@ C207, L53, C206) and P23.  C201 and C205 are unvalued spots for
 tuning.  Use `-backup-tx` for this.
 
 <!-- BEGIN BoardConfig offboard-tx -->
-| Device | default | -tx-offboard | -tx2-out | -backup-tx |
-| ---    | ---     | ---          | ---      | ---        |
-| R102   | x       |              | x        | x |
-| P6     |         | x            |          |  |
-| R72    | x       | x            |          | x |
-| L48    |         |              | x        |  |
-| C155   |         |              | x        |  |
-| L50    |         |              | x        |  |
-| C202   |         |              | x        |  |
-| L52    |         |              | x        |  |
-| C204   |         |              | x        |  |
-| P7     |         |              | x        |  |
-| R62    | x       | x            | x        |  |
-| L47    |         |              |          | x |
-| C154   |         |              |          | x |
-| L51    |         |              |          | x |
-| C207   |         |              |          | x |
-| L53    |         |              |          | x |
-| C206   |         |              |          | x |
-| P23    |         |              |          | x |
+| Device | default | -tx-offboard | -tx2-out | -tx-diff | -tx-diff -tx-offboard | -tx-diff -tx2-out | -backup-tx |
+| ---    | ---     | ---          | ---      | ---      | ---                   | ---               | ---        |
+| R240   | x       |              | x        |          |                       |                   | x |
+| P7     |         | x            |          |          |                       | x                 |  |
+| R72    |         |              |          | x        | x                     |                   |  |
+| L48    | x       | x            | x        |          |                       | x                 | x |
+| C155   | x       | x            | x        |          |                       | x                 | x |
+| L50    | x       | x            | x        |          |                       | x                 | x |
+| C202   | x       | x            | x        |          |                       | x                 | x |
+| L52    | x       | x            | x        |          |                       | x                 | x |
+| C204   | x       | x            | x        |          |                       | x                 | x |
+| R102   |         |              |          | x        |                       | x                 |  |
+| P6     |         |              | x        |          | x                     |                   |  |
+| L20    |         |              | x        | x        | x                     | x                 |  |
+| L21    |         |              | x        | x        | x                     | x                 |  |
+| L22    |         |              | x        | x        | x                     | x                 |  |
+| L23    |         |              | x        | x        | x                     | x                 |  |
+| C88    |         |              | x        | x        | x                     | x                 |  |
+| C89    |         |              | x        | x        | x                     | x                 |  |
+| C90    |         |              | x        | x        | x                     | x                 |  |
+| C91    |         |              | x        | x        | x                     | x                 |  |
+| C92    |         |              | x        | x        | x                     | x                 |  |
+| L24    | 0Ω      | 0Ω           | 100nH    | 100nH    | 100nH                 | 100nH             | 0Ω |
+| L25    | 0Ω      | 0Ω           | 100nH    | 100nH    | 100nH                 | 100nH             | 0Ω |
+| R62    | x       | x            | x        | x        | x                     | x                 |  |
+| L47    |         |              |          |          |                       |                   | x |
+| C154   |         |              |          |          |                       |                   | x |
+| L51    |         |              |          |          |                       |                   | x |
+| C207   |         |              |          |          |                       |                   | x |
+| L53    |         |              |          |          |                       |                   | x |
+| C206   |         |              |          |          |                       |                   | x |
+| P23    |         |              |          |          |                       |                   | x |
 <!-- END BoardConfig offboard-tx -->
 
 ## Off Board Receive Input
