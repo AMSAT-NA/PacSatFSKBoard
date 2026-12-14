@@ -2995,7 +2995,7 @@
 	)
 	(text "2W (33dBm) into 50 ohms is 10V RMS, ~14.3V peak\nto peak on the right side of the impedance converter.\nPick appropriate devices."
 		(exclude_from_sim no)
-		(at 246.38 226.822 0)
+		(at 288.544 210.312 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3045,9 +3045,9 @@
 		)
 		(uuid "9dee4eee-de08-4399-a410-db3371da8091")
 	)
-	(text "NT40 is a trace inductor, through a via (1nH)\nthen 7.6mm long and 0.612mm\nover ground (4.3nH), giving 5.3nH. It's\nlower than the required 6.4nH, but trace\ninductors are ~6% accurate, so it was designed\nto be tuned by changing C210.\n\nThe trace can also be cut and replaced with L38\nif the trace doesn't work."
+	(text "NT40 is a trace inductor, through a via (1nH)\nthen 7.6mm long and 0.612mm\nover ground (4.3nH), giving 5.3nH. It's\nlower than the required 6.4nH, but trace\ninductors are ~6% accurate, so it was designed\nto be tuned by changing C210.\n\nNearest ground via to the via is 2mm, giving\nit that inductance.  A closer via would reduce\nthat a bit.\n\nGround vias are available near the end of the\ntrace to shorten it, if necessary.\n\nThe trace can also be cut and replaced with L38\nif the trace doesn't work."
 		(exclude_from_sim no)
-		(at 215.392 246.126 0)
+		(at 212.852 243.586 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -3115,9 +3115,9 @@
 		)
 		(uuid "ef979d90-e852-490c-a0be-ddbebb8c6dae")
 	)
-	(text "Really 3.3nH, but account\nfor parasitic inductance.\n\nL27 is for a real part.\n\nNT39 is a trace inductor,\n7.4mm of 0.2032mm trace,\nwhich is 0.27nH/mm.  If\nthe trace doesn't work\nit can be cut and the\nreal inductor placed."
+	(text "Really 3.3nH, but account for \nparasitic inductance on L27.\n\nL27 is for a real part.\n\nNT39 is a trace inductor, 0.64mm\nof trace, a via, 7.46mm of\n0.2032mm trace.  Trace is \n0.27nH/mm and the via is .5nH\nsince it has a very close ground\nvia.  So that's 3.23nH and some\neffects of nearby ground will\nprobably increase that a bit.\n\nGround via near the end of the\ntrace can be uncovered and a\nsolder bridge used to reduce\nthe length.\n\nIf the trace doesn't work it\ncan be cut and the real\ninductor placed."
 		(exclude_from_sim no)
-		(at 39.37 160.782 0)
+		(at 34.29 175.768 0)
 		(effects
 			(font
 				(size 1.524 1.524)
