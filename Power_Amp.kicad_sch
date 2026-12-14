@@ -3115,7 +3115,7 @@
 		)
 		(uuid "ef979d90-e852-490c-a0be-ddbebb8c6dae")
 	)
-	(text "Really 3.3nH, but account for \nparasitic inductance on L27.\n\nL27 is for a real part.\n\nNT39 is a trace inductor from the\nC27 pad 1 to the via to the bottom\nof the board (0.26nH), through the\nvia (0.5nH), it has a close ground\nvia) and then 9mm of track\n(2.43nH) working out to 3.19nH.\nTracks are 0.109mm over ground,\ngiving 0.27nH/mm for the bottom\ntrace (0.2mm wide) and around\n0.2nH/mm for the top trace\n(estimated at around 0.4mm wide).\nSome effects of nearby ground\nand stubs will probably increase\nthat a bit.\n\nGround via near the end of the\ntrace can be uncovered and a\nsolder bridge used to reduce\nthe length.\n\nIf the trace doesn't work it\ncan be cut and the real\ninductor placed."
+	(text "Really 3.3nH, but account for \nparasitic inductance on L27.\n\nL27 is for a real part.\n\nNT39 is a trace inductor from the\nC27 pad 1 to the via to the bottom\nof the board (0.26nH), through the\nvia (0.5nH, it has a close ground\nvia) and then 9.4mm of track\n(2.54nH) working out to 3.30nH.\nTracks are 0.109mm over ground,\ngiving 0.27nH/mm for the bottom\ntrace (0.2mm wide) and around\n0.2nH/mm for the top trace\n(estimated at around 0.4mm wide).\nSome effects of nearby ground and\nthe P13 stub shift it by a few\npercent.\n\nGround via near the end of the\ntrace can be uncovered and a\nsolder bridge used to reduce\nthe length.\n\nIf the trace doesn't work it\ncan be cut and the real\ninductor placed."
 		(exclude_from_sim no)
 		(at 34.29 182.88 0)
 		(effects
