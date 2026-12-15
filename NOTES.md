@@ -4952,3 +4952,8 @@ saves 3 inductors, and the only advantage the differential output has
 is it has a little more drive over the single ended one.  The
 differential output is already 3dB too hot at full power and you lose
 1.5dB going to ANTP1, so there's still plenty of drive.
+
+## 2026-12-15
+
+Ground via cleanup, make sure signal vias and critical ground pads
+have nearby ground vias.
