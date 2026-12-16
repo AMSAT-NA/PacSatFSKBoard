@@ -323,6 +323,7 @@ value_to_partnum_xlats_2 = {
     ('2.0pF ±0.05 30V',	'0402'): ('Murata',	'GCQ1555C1H2R0WB01D'),
     ('2.3pF ±0.05 30V',	'0402'): ('Murata',	'GCQ1555C1H2R3WB01D'),
     ('3.4pF ±0.05',	'0402'): ('Murata',	'GCQ1555C1H3R4WB01D'),
+    ('3.4pF ±0.05 30V',	'0402'): ('Murata',	'GCQ1555C1H3R4WB01D'),
     ('4.3pF ±0.05',	'0402'): ('Murata',	'GCQ1555C1H4R3WB01D'),
     ('5.1pF ±0.05',	'0402'): ('Murata',	'GCQ1555C1H5R1WB01D'),
     ('5.4pF ±0.05 30V',	'0402'): ('Murata',	'GCQ1555C1H5R4WB01D'),
