@@ -841,32 +841,35 @@ network:
 | Single-ended | L48, C155, L50, C202, L52, C204 | R240         | P7 |
 | Differential | L20-L25, C88-C92                | R102         | P6 |
 
-By default the single-ended output (ANTP1) drives the PA through
-R240 and the differential network (including L24/L25) is not
-fitted.  The single-ended output has about 1.5dB
-less drive than the differential output, which still leaves plenty
-for the PA.  Use `-tx-diff` to drive the PA from the differential
-output through R102 instead, with R72 terminating ANTP1.  Firmware
-must select the output that matches the build.
+Use `-tx-se` and `-tx-diff` to fit an output's network; if neither
+is given, only the single-ended output (ANTP1) is fitted.  The
+output chosen with `-pa-drive se` or `-pa-drive diff` drives the PA
+through its jumper.  If `-pa-drive` isn't given, the single-ended
+output drives the PA if it is fitted.  With only `-tx-diff`, the
+differential output drives the PA through R102, the single-ended
+network is not fitted, and R72 terminates ANTP1.  L24/L25 are only
+fitted with the differential network.
+
+The single-ended output has about 1.5dB less drive than the
+differential output, which still leaves plenty for the PA.  Firmware
+must select the output that drives the PA.
 
 ## Off Board Upconversion or PA
 
-The main transmit output can be taken off board instead of driving
-the PA.  Remove its jumper (R240, or R102 with `-tx-diff`) and fit its
-U.FL connector (P7, or P6 with `-tx-diff`).  If you do this, you can
-remove the whole transmit section after that.  Then you can run a
-cable to another board.  You can upconvert to a different frequency or
-provide a different power amplifier.
+The PA drive output can be taken off board instead of driving the PA.
+Its jumper (R240 or R102) is removed and its U.FL connector (P7 or
+P6) is fitted.  If you do this, you can remove the whole transmit
+section after that.  Then you can run a cable to another board.  You
+can upconvert to a different frequency or provide a different power
+amplifier.  Use `-tx-offboard` for this.
 
-Use `-tx-offboard` for this.
-
-The other transmit output is also available for running to another
-board.  You could have a second PA or the ability to transmit on two
-different frequencies.  To do this, fit the other output's network and
-connector: the differential network and P6 by default, or with
-`-tx-diff` the single-ended network and P7 (removing R72).  C200 and
-C203 are unvalued spots for tuning the single-ended network.  Use
-`-tx2-out` for this.
+Both transmit outputs can be fitted with `-tx-se -tx-diff`.  The one
+not driving the PA goes off board on its connector, for a second PA
+or the ability to transmit on two different frequencies.  For
+example, `-tx-se -tx-diff` drives the PA from the single-ended output
+and brings the differential output out on P6, and adding
+`-pa-drive diff` swaps them.  C200 and C203 are unvalued spots for
+tuning the single-ended network.
 
 ## Backup Transmitter
 
@@ -880,38 +883,38 @@ C207, L53, C206) and P23.  C201 and C205 are unvalued spots for
 tuning.  Use `-backup-tx` for this.
 
 <!-- BEGIN BoardConfig offboard-tx -->
-| Device | default | -tx-offboard | -tx2-out | -tx-diff | -tx-diff -tx-offboard | -tx-diff -tx2-out | -backup-tx |
-| ---    | ---     | ---          | ---      | ---      | ---                   | ---               | ---        |
-| R240   | x       |              | x        |          |                       |                   | x |
-| P7     |         | x            |          |          |                       | x                 |  |
-| R72    |         |              |          | x        | x                     |                   |  |
-| L48    | x       | x            | x        |          |                       | x                 | x |
-| C155   | x       | x            | x        |          |                       | x                 | x |
-| L50    | x       | x            | x        |          |                       | x                 | x |
-| C202   | x       | x            | x        |          |                       | x                 | x |
-| L52    | x       | x            | x        |          |                       | x                 | x |
-| C204   | x       | x            | x        |          |                       | x                 | x |
-| R102   |         |              |          | x        |                       | x                 |  |
-| P6     |         |              | x        |          | x                     |                   |  |
-| L20    |         |              | x        | x        | x                     | x                 |  |
-| L21    |         |              | x        | x        | x                     | x                 |  |
-| L22    |         |              | x        | x        | x                     | x                 |  |
-| L23    |         |              | x        | x        | x                     | x                 |  |
-| C88    |         |              | x        | x        | x                     | x                 |  |
-| C89    |         |              | x        | x        | x                     | x                 |  |
-| C90    |         |              | x        | x        | x                     | x                 |  |
-| C91    |         |              | x        | x        | x                     | x                 |  |
-| C92    |         |              | x        | x        | x                     | x                 |  |
-| L24    |         |              | 100nH    | 100nH    | 100nH                 | 100nH             |  |
-| L25    |         |              | 100nH    | 100nH    | 100nH                 | 100nH             |  |
-| R62    | x       | x            | x        | x        | x                     | x                 |  |
-| L47    |         |              |          |          |                       |                   | x |
-| C154   |         |              |          |          |                       |                   | x |
-| L51    |         |              |          |          |                       |                   | x |
-| C207   |         |              |          |          |                       |                   | x |
-| L53    |         |              |          |          |                       |                   | x |
-| C206   |         |              |          |          |                       |                   | x |
-| P23    |         |              |          |          |                       |                   | x |
+| Device | default | -tx-offboard | -tx-diff | -tx-diff -tx-offboard | -tx-se -tx-diff | -tx-se -tx-diff -pa-drive diff | -backup-tx |
+| ---    | ---     | ---          | ---      | ---                   | ---             | ---                            | ---        |
+| R240   | x       |              |          |                       | x               |                                | x |
+| P7     |         | x            |          |                       |                 | x                              |  |
+| R72    |         |              | x        | x                     |                 |                                |  |
+| L48    | x       | x            |          |                       | x               | x                              | x |
+| C155   | x       | x            |          |                       | x               | x                              | x |
+| L50    | x       | x            |          |                       | x               | x                              | x |
+| C202   | x       | x            |          |                       | x               | x                              | x |
+| L52    | x       | x            |          |                       | x               | x                              | x |
+| C204   | x       | x            |          |                       | x               | x                              | x |
+| R102   |         |              | x        |                       |                 | x                              |  |
+| P6     |         |              |          | x                     | x               |                                |  |
+| L20    |         |              | x        | x                     | x               | x                              |  |
+| L21    |         |              | x        | x                     | x               | x                              |  |
+| L22    |         |              | x        | x                     | x               | x                              |  |
+| L23    |         |              | x        | x                     | x               | x                              |  |
+| C88    |         |              | x        | x                     | x               | x                              |  |
+| C89    |         |              | x        | x                     | x               | x                              |  |
+| C90    |         |              | x        | x                     | x               | x                              |  |
+| C91    |         |              | x        | x                     | x               | x                              |  |
+| C92    |         |              | x        | x                     | x               | x                              |  |
+| L24    |         |              | 100nH    | 100nH                 | 100nH           | 100nH                          |  |
+| L25    |         |              | 100nH    | 100nH                 | 100nH           | 100nH                          |  |
+| R62    | x       | x            | x        | x                     | x               | x                              |  |
+| L47    |         |              |          |                       |                 |                                | x |
+| C154   |         |              |          |                       |                 |                                | x |
+| L51    |         |              |          |                       |                 |                                | x |
+| C207   |         |              |          |                       |                 |                                | x |
+| L53    |         |              |          |                       |                 |                                | x |
+| C206   |         |              |          |                       |                 |                                | x |
+| P23    |         |              |          |                       |                 |                                | x |
 <!-- END BoardConfig offboard-tx -->
 
 ## Off Board Receive Input

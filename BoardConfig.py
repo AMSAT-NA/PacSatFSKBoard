@@ -84,23 +84,29 @@ OPTION_DEFS = [
      " accurate 50 ohm termination on the coupler (better reverse"
      " power accuracy).  none: remove the power detectors and"
      " terminate the coupler."),
+    ('tx-se', 'flag', False,
+     "Fit the TX AX5043's single-ended output (ANTP1) and its class E"
+     " network (L48, C155, L50, C202, L52, C204).  Its jumper to the"
+     " PA is R240 and its off-board connector is P7.  If neither"
+     " -tx-se nor -tx-diff is given, -tx-se is assumed.  C200 and C203"
+     " are unvalued tuning spots for this network; use -fit and -value"
+     " to fit them."),
     ('tx-diff', 'flag', False,
-     "Use the TX AX5043's differential output (class E network and"
-     " balun, L20-L25 and C88-C92, the original circuit; jumper R102,"
-     " connector P6) as the main transmit output.  Without this the"
-     " main output is the single-ended output, ANTP1 (L48, C155, L50,"
-     " C202, L52, C204; jumper R240, connector P7).  Firmware must"
-     " select the matching output."),
+     "Fit the TX AX5043's differential output and its class E network"
+     " and balun (L20-L25, C88-C92, the original circuit).  Its jumper"
+     " to the PA is R102 and its off-board connector is P6."),
+    ('pa-drive', ('se', 'diff'), None,
+     "Which TX AX5043 output drives the PA, through its jumper: se"
+     " (single-ended, R240) or diff (differential, R102).  This also"
+     " fits that output's network.  If not given, the PA is driven by"
+     " the single-ended output if it is fitted, otherwise by the"
+     " differential output.  When both outputs are fitted, the one not"
+     " driving the PA goes off board on its connector.  Firmware must"
+     " select the output that drives the PA."),
     ('tx-offboard', 'flag', False,
-     "Disconnect the on-board PA (remove the main output's jumper,"
-     " R240 or with -tx-diff R102) and fit the main output's"
-     " connector (P7, or with -tx-diff P6) to take it off board."),
-    ('tx2-out', 'flag', False,
-     "Also bring the TX AX5043's other output out on its connector,"
-     " through its output network: the differential output on P6, or"
-     " with -tx-diff the single-ended output on P7 (remove R72).  C200"
-     " and C203 are unvalued tuning spots for the single-ended"
-     " network; use -fit and -value to fit them."),
+     "Disconnect the on-board PA: remove the PA drive output's jumper"
+     " (R240 or R102) and fit its connector (P7 or P6) instead, to take"
+     " it off board."),
     ('backup-tx', 'flag', False,
      "Bring RX AX5043 4's single-ended TX output out on P23 for a"
      " backup transmitter, through its output network (remove R62)."
@@ -149,7 +155,7 @@ class Config:
     """A board configuration.  The option values as given are in
     self.opt (keyed by option name, with "-" changed to "_").  Most
     options can also be read directly as attributes (c.shared,
-    c.tx2_out, ...); the properties below give the forms the rules
+    c.tx_offboard, ...); the properties below give the forms the rules
     use for the rest."""
 
     def __init__(self, **kw):
@@ -182,6 +188,25 @@ class Config:
     def board(self):
         "The board number, as an integer."
         return int(self.opt['board'])
+
+    @property
+    def tx_se_used(self):
+        "The TX AX5043's single-ended output network is fitted."
+        return (self.opt['tx_se'] or self.opt['pa_drive'] == 'se'
+                or not (self.opt['tx_diff']
+                        or self.opt['pa_drive'] == 'diff'))
+
+    @property
+    def tx_diff_used(self):
+        "The TX AX5043's differential output network is fitted."
+        return self.opt['tx_diff'] or self.opt['pa_drive'] == 'diff'
+
+    @property
+    def pa_source(self):
+        "Which TX AX5043 output drives the PA: 'se' or 'diff'."
+        if self.opt['pa_drive']:
+            return self.opt['pa_drive']
+        return 'se' if self.tx_se_used else 'diff'
 
     @property
     def share1_antenna(self):
@@ -361,10 +386,10 @@ rule(['R199'], lambda c: '50Ω' if c.dir_coupler != 'standard' else None)
 # jumper and off-board connector:
 #   single-ended (ANTP1): TX_SE_PARTS -> RF-TX_OUT_DRV2 -> R240 / P7
 #   differential:         TX_DIFF_PARTS -> RF-TX_OUT_DRV -> R102 / P6
-# The main output (single-ended by default, differential with
-# -tx-diff) drives the PA through its jumper, or with -tx-offboard
-# goes out its connector instead.  -tx2-out brings the other output
-# out its connector.
+# -tx-se and -tx-diff fit an output's network (single-ended if
+# neither is given).  The output chosen by -pa-drive drives the PA
+# through its jumper, or with -tx-offboard goes out its connector
+# instead.  Any other fitted output goes out its connector.
 TX_SE_JUMPER = 'R240'
 TX_DIFF_JUMPER = 'R102'
 TX_SE_CONN = 'P7'
@@ -380,26 +405,24 @@ TX_ANT_DC_FEED = ['L24', 'L25']
 DIFF_ANT_DC_FEED_VALUE = '100nH'
 SE_ANT_DC_FEED_VALUE = False
 
-def tx_se_used(c):
-    return (not c.tx_diff) or c.tx2_out
-
-def tx_diff_used(c):
-    return c.tx_diff or c.tx2_out
-
-rule(TX_SE_PARTS, tx_se_used)
-rule(TX_DIFF_PARTS, tx_diff_used)
+rule(TX_SE_PARTS, lambda c: c.tx_se_used)
+rule(TX_DIFF_PARTS, lambda c: c.tx_diff_used)
 rule(TX_ANT_DC_FEED,
-     lambda c: DIFF_ANT_DC_FEED_VALUE if tx_diff_used(c)
+     lambda c: DIFF_ANT_DC_FEED_VALUE if c.tx_diff_used
      else SE_ANT_DC_FEED_VALUE)
 # ANTP1's 50 ohm termination, only when the single-ended output is
 # not used.
-rule(['R72'], lambda c: not tx_se_used(c))
-rule([TX_SE_JUMPER], lambda c: not c.tx_diff and not c.tx_offboard)
-rule([TX_DIFF_JUMPER], lambda c: c.tx_diff and not c.tx_offboard)
+rule(['R72'], lambda c: not c.tx_se_used)
+rule([TX_SE_JUMPER],
+     lambda c: c.pa_source == 'se' and not c.tx_offboard)
+rule([TX_DIFF_JUMPER],
+     lambda c: c.pa_source == 'diff' and not c.tx_offboard)
 rule([TX_SE_CONN],
-     lambda c: c.tx_offboard if not c.tx_diff else c.tx2_out)
+     lambda c: c.tx_se_used
+     and (c.pa_source != 'se' or c.tx_offboard))
 rule([TX_DIFF_CONN],
-     lambda c: c.tx_offboard if c.tx_diff else c.tx2_out)
+     lambda c: c.tx_diff_used
+     and (c.pa_source != 'diff' or c.tx_offboard))
 
 # Backup transmit.  The unvalued tuning spots (C200/C203, C201/C205)
 # are left to -fit/-value.
@@ -755,12 +778,12 @@ TABLES = [
      + ['R62'] + BACKUP_TX_PARTS,
      [('default', dict(board='0'), []),
       ('-tx-offboard', dict(board='0', tx_offboard=True), []),
-      ('-tx2-out', dict(board='0', tx2_out=True), []),
       ('-tx-diff', dict(board='0', tx_diff=True), []),
       ('-tx-diff -tx-offboard', dict(board='0', tx_diff=True,
                                      tx_offboard=True), []),
-      ('-tx-diff -tx2-out', dict(board='0', tx_diff=True, tx2_out=True),
-       []),
+      ('-tx-se -tx-diff', dict(board='0', tx_se=True, tx_diff=True), []),
+      ('-tx-se -tx-diff -pa-drive diff',
+       dict(board='0', tx_se=True, tx_diff=True, pa_drive='diff'), []),
       ('-backup-tx', dict(board='0', backup_tx=True), [])]),
 
     ('offboard-rx',
@@ -878,13 +901,15 @@ def check_all(parts):
                 if board == '2' and shared and antenna != 'separate':
                     continue
                 for coupler in ('standard', 'forward', 'none'):
-                    for (tx_diff, tx_offboard, tx2_out) in \
-                        itertools.product((False, True), repeat=3):
+                    for (tx_se, tx_diff, tx_offboard, pa_drive) in \
+                        itertools.product((False, True), (False, True),
+                                          (False, True),
+                                          (None, 'se', 'diff')):
                         c = Config(board=board, shared=shared,
                                    antenna=antenna, coupler=coupler,
-                                   tx_diff=tx_diff,
+                                   tx_se=tx_se, tx_diff=tx_diff,
                                    tx_offboard=tx_offboard,
-                                   tx2_out=tx2_out)
+                                   pa_drive=pa_drive)
                         n += 1
                         try:
                             resolve(c, parts, quiet)
