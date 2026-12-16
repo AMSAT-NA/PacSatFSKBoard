@@ -106,7 +106,15 @@ OPTION_DEFS = [
     ('tx-offboard', 'flag', False,
      "Disconnect the on-board PA: remove the PA drive output's jumper"
      " (R240 or R102) and fit its connector (P7 or P6) instead, to take"
-     " it off board."),
+     " it off board.  With -tx-se -tx-diff both outputs go off board."
+     "  Nothing then drives the PA, so the PA and everything after it"
+     " to the transmit output are removed: the Power_Amp sheet, and"
+     " R107, R98, P15 and the diplexer's TX arm (R124, L44, L49, C129)."
+     "  With -shared the output parts are kept: on board 1 they carry"
+     " board 2's transmitter, and on board 2 P15 is the cable to"
+     " board 1."),
+    ('keep-pa', 'flag', False,
+     "With -tx-offboard, keep the PA and its output parts fitted."),
     ('backup-tx', 'flag', False,
      "Bring RX AX5043 4's single-ended TX output out on P23 for a"
      " backup transmitter, through its output network (remove R62)."
@@ -200,6 +208,11 @@ class Config:
     def tx_diff_used(self):
         "The TX AX5043's differential output network is fitted."
         return self.opt['tx_diff'] or self.opt['pa_drive'] == 'diff'
+
+    @property
+    def pa_removed(self):
+        "Nothing drives the PA, so it and its output parts come off."
+        return self.opt['tx_offboard'] and not self.opt['keep_pa']
 
     @property
     def pa_source(self):
@@ -454,6 +467,13 @@ rule(CANB_TERM_PARTS, lambda c: False if c.no_canB_term else None)
 # The USB section is handled by sheet in resolve(), not by a rule.
 USB_SHEET = ['usb.kicad_sch']
 
+# The PA, and the transmit-only parts between it and the antenna.
+# Removed when nothing drives the PA (-tx-offboard without -keep-pa).
+# With -shared the output parts stay: on board 1 U33 routes board 2's
+# transmitter through them, and on board 2 P15 is the cable to board 1.
+PA_SHEET = ['Power_Amp.kicad_sch']
+TX_OUTPUT_PARTS = ['R107', 'R98', 'P15', 'R124', 'L44', 'L49', 'C129']
+
 # The ACP section is handled by sheet plus some extra parts.
 ACP_SHEETS = ['antenna_control.kicad_sch', 'extraADC.kicad_sch']
 ACP_PARTS = ['U62', 'R164', 'R216', 'R215', 'U61', 'R218', 'R217', 'C41']
@@ -563,6 +583,8 @@ def resolve(c, parts, warn=None):
         if ref not in parts:
             errors.append("Rule for %s, which is not on the board"
                           " (renamed or removed?)" % ref)
+    if c.keep_pa and not c.tx_offboard:
+        warn("-keep-pa only matters with -tx-offboard")
     if c.board != 0 and c.dual_hw:
         warn("-dual-hw is always on for boards 1 and 2")
     if c.board != 0 and c.power_off:
@@ -616,6 +638,15 @@ def resolve(c, parts, warn=None):
         for ref, p in parts.items():
             if p.sheet in AX5043_4_SHEET and ref in fit:
                 fit[ref] = False
+
+    if c.pa_removed:
+        for ref, p in parts.items():
+            if p.sheet in PA_SHEET and ref in fit:
+                fit[ref] = False
+        if c.has_antenna and not c.share1_antenna:
+            for ref in TX_OUTPUT_PARTS:
+                if ref in fit:
+                    fit[ref] = False
 
     # User overrides
     for ref in c.fit + c.omit:
@@ -784,6 +815,8 @@ TABLES = [
       ('-tx-se -tx-diff', dict(board='0', tx_se=True, tx_diff=True), []),
       ('-tx-se -tx-diff -pa-drive diff',
        dict(board='0', tx_se=True, tx_diff=True, pa_drive='diff'), []),
+      ('-tx-se -tx-diff -tx-offboard',
+       dict(board='0', tx_se=True, tx_diff=True, tx_offboard=True), []),
       ('-backup-tx', dict(board='0', backup_tx=True), [])]),
 
     ('offboard-rx',
@@ -901,14 +934,18 @@ def check_all(parts):
                 if board == '2' and shared and antenna != 'separate':
                     continue
                 for coupler in ('standard', 'forward', 'none'):
-                    for (tx_se, tx_diff, tx_offboard, pa_drive) in \
+                    for (tx_se, tx_diff, tx_offboard, keep_pa,
+                         pa_drive) in \
                         itertools.product((False, True), (False, True),
-                                          (False, True),
+                                          (False, True), (False, True),
                                           (None, 'se', 'diff')):
+                        if keep_pa and not tx_offboard:
+                            continue
                         c = Config(board=board, shared=shared,
                                    antenna=antenna, coupler=coupler,
                                    tx_se=tx_se, tx_diff=tx_diff,
                                    tx_offboard=tx_offboard,
+                                   keep_pa=keep_pa,
                                    pa_drive=pa_drive)
                         n += 1
                         try:
